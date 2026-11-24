@@ -1795,17 +1795,17 @@ button.btn-header-logout { cursor: pointer; font: inherit; }
 @keyframes crownGlow {
     0%, 100% {
         transform: translateY(0) scale(1) rotate(0deg);
-        filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.4));
     }
     50% {
-        transform: translateY(-4px) scale(1.12) rotate(4deg);
-        filter: drop-shadow(0 6px 14px rgba(245, 158, 11, 0.7));
+        transform: translateY(-4px) scale(1.08) rotate(3deg);
     }
 }
 
 .podium-crown {
+    filter: drop-shadow(0 3px 6px rgba(245, 158, 11, 0.5));
     animation: crownGlow 2.8s ease-in-out infinite;
     display: inline-block;
+    will-change: transform;
 }
 
 .podium-gold {
@@ -1817,17 +1817,17 @@ button.btn-header-logout { cursor: pointer; font: inherit; }
 @keyframes flameSparkPulse {
     0%, 100% {
         transform: scale(1);
-        filter: drop-shadow(0 0 0 rgba(239, 68, 68, 0));
     }
     50% {
-        transform: scale(1.18);
-        filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.6));
+        transform: scale(1.15);
     }
 }
 
 #streakStatTile:hover .flame-spark,
 .flame-spark.is-sparking {
+    filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.6));
     animation: flameSparkPulse 0.8s ease-in-out infinite;
+    will-change: transform;
 }
 
 /* Interactive Mascot Bounce */

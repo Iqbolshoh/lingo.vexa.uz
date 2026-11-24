@@ -77,6 +77,14 @@ class LingoPDO extends PDO
         // 11. RANDOM() -> RAND()
         $sql = preg_replace('/\bRANDOM\(\)/i', 'RAND()', $sql);
 
+        // 12. ON CONFLICT(...) DO UPDATE SET -> ON DUPLICATE KEY UPDATE
+        if (preg_match('/ON\s+CONFLICT\s*\([^)]*\)\s*DO\s*UPDATE\s*SET\s*(.+)$/is', $sql, $matches)) {
+            $clause = $matches[1];
+            $clause = preg_replace('/excluded\.(\w+)/i', 'VALUES($1)', $clause);
+            $clause = preg_replace('/MAX\s*\(\s*best_score\s*,\s*VALUES\(best_score\)\s*\)/i', 'GREATEST(COALESCE(best_score, 0), VALUES(best_score))', $clause);
+            $sql = preg_replace('/ON\s+CONFLICT\s*\([^)]*\)\s*DO\s*UPDATE\s*SET\s*(.+)$/is', 'ON DUPLICATE KEY UPDATE ' . $clause, $sql);
+        }
+
         return $sql;
     }
 
@@ -99,7 +107,7 @@ class LingoPDO extends PDO
     }
 }
 
-const LINGO_ASSET_VERSION = 1795356000;
+const LINGO_ASSET_VERSION = 1795356001;
 
 function redis_client(): ?Redis
 {
@@ -191,10 +199,12 @@ function cache_delete_pattern(string $pattern): void
         return;
     }
     try {
-        $keys = $r->keys($pattern);
-        if (!empty($keys)) {
+        $prefix = 'lingo:app:';
+        $fullPattern = str_starts_with($pattern, $prefix) ? $pattern : $prefix . $pattern;
+        $iterator = NULL;
+        while ($keys = $r->scan($iterator, $fullPattern, 50)) {
             foreach ($keys as $k) {
-                $rawKey = str_starts_with($k, 'lingo:app:') ? substr($k, strlen('lingo:app:')) : $k;
+                $rawKey = str_starts_with($k, $prefix) ? substr($k, strlen($prefix)) : $k;
                 $r->del($rawKey);
             }
         }

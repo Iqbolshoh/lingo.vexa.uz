@@ -486,11 +486,11 @@ function action_submit_quiz(int $lessonId): void
     $status = ($wasCompleted || $passed) ? 'completed' : 'available';
     $pdo->prepare('
         INSERT INTO lesson_progress (user_id, lesson_id, status, best_score, completed_at)
-        VALUES (?, ?, ?, ?, CASE WHEN ? = \'completed\' THEN datetime(\'now\') END)
-        ON CONFLICT(user_id, lesson_id) DO UPDATE SET
-            status = excluded.status,
-            best_score = MAX(best_score, excluded.best_score),
-            completed_at = COALESCE(completed_at, excluded.completed_at)
+        VALUES (?, ?, ?, ?, CASE WHEN ? = \'completed\' THEN NOW() END)
+        ON DUPLICATE KEY UPDATE
+            status = VALUES(status),
+            best_score = GREATEST(COALESCE(best_score, 0), VALUES(best_score)),
+            completed_at = COALESCE(completed_at, VALUES(completed_at))
     ')->execute([$user['id'], $lessonId, $status, $percent, $status]);
 
     $reward = reward_user((int) $user['id'], $xp);

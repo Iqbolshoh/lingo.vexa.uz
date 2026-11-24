@@ -11,7 +11,7 @@ $user = auth_user();
 
     <!-- Open Graph (OG) & Social Card Metadata -->
     <meta property="og:site_name" content="LingoUz">
-    <meta property="og:title" content="<?= e($ogTitle ?? ($title ?? 'LingoUz — O‘zbek Tilini O‘rganing')) ?>">
+    <meta property="og:title" content="<?= e($ogTitle ?? ($title ?? 'LingoUz — Özbek Tilini Örganing')) ?>">
     <meta property="og:description" content="<?= e($ogDescription ?? t('O‘zbek tilini interaktiv, qiziqarli va professional tarzda o‘rganish platformasi.')) ?>">
     <meta property="og:image" content="<?= e($ogImage ?? 'https://lingo.vexa.uz/og/default.png') ?>">
     <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@ $user = auth_user();
     <meta property="og:url" content="<?= e($ogUrl ?? 'https://lingo.vexa.uz') ?>">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= e($ogTitle ?? ($title ?? 'LingoUz — O‘zbek Tilini O‘rganing')) ?>">
+    <meta name="twitter:title" content="<?= e($ogTitle ?? ($title ?? 'LingoUz — Özbek Tilini Örganing')) ?>">
     <meta name="twitter:description" content="<?= e($ogDescription ?? t('O‘zbek tilini interaktiv, qiziqarli va professional tarzda o‘rganish platformasi.')) ?>">
     <meta name="twitter:image" content="<?= e($ogImage ?? 'https://lingo.vexa.uz/og/default.png') ?>">
 

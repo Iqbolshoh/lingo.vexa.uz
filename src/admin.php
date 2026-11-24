@@ -576,7 +576,7 @@ function action_admin_unlock(): void
     if ($userId > 0 && find_lesson($lessonId)) {
         db()->prepare('
             INSERT INTO lesson_progress (user_id, lesson_id, status, manual_override) VALUES (?, ?, \'available\', 1)
-            ON CONFLICT(user_id, lesson_id) DO UPDATE SET manual_override = 1
+            ON DUPLICATE KEY UPDATE manual_override = 1
         ')->execute([$userId, $lessonId]);
         flash('success', 'Dars o‘quvchi uchun qo‘lda ochildi.');
     }

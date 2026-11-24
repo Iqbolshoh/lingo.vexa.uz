@@ -456,16 +456,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 1. Mobile Menu Toggle
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    if (menuToggle && mainNav) {
-        menuToggle.addEventListener('click', () => {
-            mainNav.classList.toggle('open');
-            SoundFX.click();
-        });
-    }
-
     // 2. Play sound when clicking interactive buttons
     document.querySelectorAll('.btn, .nav-pill, .badge-status').forEach(el => {
         el.addEventListener('mouseenter', () => {

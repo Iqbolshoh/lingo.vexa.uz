@@ -552,6 +552,7 @@ a:hover {
 .mascot-floating-img {
     filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
     animation: floatLingo 3s ease-in-out infinite;
+    will-change: transform;
 }
 
 @keyframes floatLingo {
@@ -2171,7 +2172,7 @@ body.registon-theme {
 .lesson-track-card.status-completed:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 
 /* Lesson scene player keeps the mascot */
-.scene-avatar img { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35)); animation: floatLingo 3s ease-in-out infinite; }
+.scene-avatar img { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35)); animation: floatLingo 3s ease-in-out infinite; will-change: transform; }
 
 /* Footer ornament */
 .site-footer { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--lapis-700) 0%, var(--lapis-900) 100%); }
