@@ -99,7 +99,7 @@ class LingoPDO extends PDO
     }
 }
 
-const LINGO_ASSET_VERSION = 1795355000;
+const LINGO_ASSET_VERSION = 1795356000;
 
 function redis_client(): ?Redis
 {

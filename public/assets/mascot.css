@@ -116,8 +116,18 @@
 /* the lower beak only shows while talking */
 .owl-beak-low { transform: scaleY(.3); }
 
-/* Small sizes: keep it calm and readable */
+/* Small sizes: keep it calm, light, and readable without GPU overhead */
 .owl.owl--mini .owl-fx, .owl.owl--mini .owl-confetti { display: none; }
+.owl.owl--mini .owl-breath,
+.owl.owl--mini .owl-head,
+.owl.owl--mini .owl-pupils,
+.owl.owl--mini .owl-lid,
+.owl.owl--mini .owl-wing--l,
+.owl.owl--mini .owl-wing--r,
+.owl.owl--mini .owl-scarf-tail,
+.owl.owl--mini .owl-shadow {
+    animation: none !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
     .owl *, .owl-svg * { animation: none !important; }
