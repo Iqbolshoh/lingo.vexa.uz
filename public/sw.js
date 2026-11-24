@@ -1,5 +1,5 @@
-// LingoUz Progressive Web App (PWA) Service Worker - v10 (Design & UI Polish)
-const CACHE_NAME = 'lingouz-pwa-v10';
+// LingoUz Progressive Web App (PWA) Service Worker - v11 (High Performance & Cache Optimization)
+const CACHE_NAME = 'lingouz-pwa-v11';
 const PRECACHE_ASSETS = [
     '/',
     '/assets/style.css',
@@ -60,7 +60,7 @@ self.addEventListener('fetch', (event) => {
     // Static assets: cache-first with network fallback
     if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/favicon') || url.pathname === '/manifest.webmanifest') {
         event.respondWith(
-            caches.match(req).then((cached) => {
+            caches.match(req, { ignoreSearch: true }).then((cached) => {
                 if (cached) {
                     // Update cache in background
                     fetch(req).then((res) => {
@@ -77,7 +77,7 @@ self.addEventListener('fetch', (event) => {
                     }
                     return res;
                 }).catch(() => {
-                    return caches.match(req);
+                    return caches.match(req, { ignoreSearch: true });
                 });
             })
         );

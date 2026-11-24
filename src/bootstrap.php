@@ -99,6 +99,108 @@ class LingoPDO extends PDO
     }
 }
 
+const LINGO_ASSET_VERSION = 1795355000;
+
+function redis_client(): ?Redis
+{
+    static $redis = null;
+    static $failed = false;
+    if ($failed) {
+        return null;
+    }
+    if ($redis !== null) {
+        return $redis;
+    }
+    if (!class_exists('Redis')) {
+        $failed = true;
+        return null;
+    }
+    try {
+        $r = new Redis();
+        $ok = $r->pconnect('127.0.0.1', 6379, 1.0);
+        if (!$ok) {
+            $failed = true;
+            return null;
+        }
+        $r->auth(['lingo', 'f82a93c71b054e2098b965e631df40a7d903e1cb24a87b12']);
+        $r->setOption(Redis::OPT_PREFIX, 'lingo:app:');
+        $r->setOption(Redis::OPT_SERIALIZER, Redis::SERIALIZER_PHP);
+        $redis = $r;
+        return $redis;
+    } catch (\Throwable $e) {
+        $failed = true;
+        return null;
+    }
+}
+
+function cache_get(string $key, mixed $default = null): mixed
+{
+    $r = redis_client();
+    if (!$r) {
+        return $default;
+    }
+    try {
+        $val = $r->get($key);
+        return ($val !== false) ? $val : $default;
+    } catch (\Throwable $e) {
+        return $default;
+    }
+}
+
+function cache_set(string $key, mixed $value, int $ttl = 300): bool
+{
+    $r = redis_client();
+    if (!$r) {
+        return false;
+    }
+    try {
+        return (bool) $r->setex($key, $ttl, $value);
+    } catch (\Throwable $e) {
+        return false;
+    }
+}
+
+function cache_remember(string $key, int $ttl, callable $callback): mixed
+{
+    $cached = cache_get($key);
+    if ($cached !== null) {
+        return $cached;
+    }
+    $value = $callback();
+    cache_set($key, $value, $ttl);
+    return $value;
+}
+
+function cache_forget(string $key): bool
+{
+    $r = redis_client();
+    if (!$r) {
+        return false;
+    }
+    try {
+        return (bool) $r->del($key);
+    } catch (\Throwable $e) {
+        return false;
+    }
+}
+
+function cache_delete_pattern(string $pattern): void
+{
+    $r = redis_client();
+    if (!$r) {
+        return;
+    }
+    try {
+        $keys = $r->keys($pattern);
+        if (!empty($keys)) {
+            foreach ($keys as $k) {
+                $rawKey = str_starts_with($k, 'lingo:app:') ? substr($k, strlen('lingo:app:')) : $k;
+                $r->del($rawKey);
+            }
+        }
+    } catch (\Throwable $e) {}
+}
+
 function db(): PDO
 {
     static $pdo = null;
@@ -150,9 +252,13 @@ function db(): PDO
             $pdo->exec('PRAGMA synchronous = NORMAL');
         }
 
-        // migrate() also seeds an empty database (see seed_v2_content()).
-        require_once __DIR__ . '/schema.php';
-        migrate($pdo);
+        // Only run migrate() if not previously migrated (checked via lockfile)
+        $lockFile = __DIR__ . '/../storage/framework/schema_v5.ok';
+        if (!file_exists($lockFile)) {
+            require_once __DIR__ . '/schema.php';
+            migrate($pdo);
+            @file_put_contents($lockFile, date('c'));
+        }
     }
     return $pdo;
 }

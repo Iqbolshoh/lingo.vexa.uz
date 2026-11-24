@@ -23,12 +23,12 @@ $user = auth_user();
     <meta name="twitter:description" content="<?= e($ogDescription ?? t('O‘zbek tilini interaktiv, qiziqarli va professional tarzda o‘rganish platformasi.')) ?>">
     <meta name="twitter:image" content="<?= e($ogImage ?? 'https://lingo.vexa.uz/og/default.png') ?>">
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=<?= filemtime(__DIR__ . '/../../public/favicon.svg') ?>">
-    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=<?= filemtime(__DIR__ . '/../../public/assets/icon-192.png') ?>">
-    <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png?v=<?= filemtime(__DIR__ . '/../../public/assets/icon-512.png') ?>">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=<?= filemtime(__DIR__ . '/../../public/favicon.ico') ?>">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=<?= filemtime(__DIR__ . '/../../public/assets/apple-touch-icon.png') ?>">
-    <link rel="manifest" href="/manifest.webmanifest?v=<?= filemtime(__DIR__ . '/../../public/manifest.webmanifest') ?>">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=<?= LINGO_ASSET_VERSION ?>">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=<?= LINGO_ASSET_VERSION ?>">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png?v=<?= LINGO_ASSET_VERSION ?>">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=<?= LINGO_ASSET_VERSION ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=<?= LINGO_ASSET_VERSION ?>">
+    <link rel="manifest" href="/manifest.webmanifest?v=<?= LINGO_ASSET_VERSION ?>">
     <meta name="theme-color" content="#0284c7">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,10 +36,12 @@ $user = auth_user();
     <meta name="apple-mobile-web-app-title" content="LingoUz">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/style.css?v=<?= filemtime(__DIR__ . '/../../public/assets/style.css') ?>">
-    <link rel="stylesheet" href="/assets/app-v3.css?v=<?= filemtime(__DIR__ . '/../../public/assets/app-v3.css') ?>">
-    <link rel="stylesheet" href="/assets/mascot.css?v=<?= filemtime(__DIR__ . '/../../public/assets/mascot.css') ?>">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+    <link rel="stylesheet" href="/assets/style.css?v=<?= LINGO_ASSET_VERSION ?>">
+    <link rel="stylesheet" href="/assets/app-v3.css?v=<?= LINGO_ASSET_VERSION ?>">
+    <link rel="stylesheet" href="/assets/mascot.css?v=<?= LINGO_ASSET_VERSION ?>">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 </head>
 <body class="registon-theme">
@@ -370,7 +372,7 @@ $user = auth_user();
     </footer>
 
     <?php if (is_en()): ?><script>window.I18N = <?= json_encode(js_translations(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script><?php endif; ?>
-    <script src="/assets/app.js?v=<?= filemtime(__DIR__ . '/../../public/assets/app.js') ?>"></script>
+    <script src="/assets/app.js?v=<?= LINGO_ASSET_VERSION ?>"></script>
     <script>
     // PWA Service Worker & Install Prompt Flow
     if ('serviceWorker' in navigator) {

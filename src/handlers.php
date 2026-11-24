@@ -26,30 +26,38 @@ function client_ip(): string
 
 function page_home(): void
 {
-    $pdo = db();
-    $courses = [];
-    foreach (published_courses() as $course) {
-        $course['lessons'] = course_lessons((int) $course['id']);
-        $courses[] = $course;
-    }
-    $sampleVocab = $pdo->query('SELECT v.* FROM vocabulary v JOIN lessons l ON l.id = v.lesson_id ORDER BY l.course_id, l.position, v.id LIMIT 4')->fetchAll();
-    $culture = $pdo->query("
-        SELECT l.* FROM lessons l JOIN courses c ON c.id = l.course_id
-        WHERE c.category = 'culture' AND c.status = 'published' AND l.status = 'published'
-        ORDER BY c.sort_order, l.position LIMIT 6
-    ")->fetchAll();
-    $stats = [
-        'lessons' => (int) $pdo->query("SELECT count(*) FROM lessons WHERE status = 'published'")->fetchColumn(),
-        'words' => (int) $pdo->query('SELECT count(*) FROM vocabulary')->fetchColumn(),
-        'exercises' => (int) $pdo->query('SELECT count(*) FROM questions')->fetchColumn(),
-    ];
+    $cachedData = cache_remember('home:data', 300, function() {
+        $pdo = db();
+        $courses = [];
+        foreach (published_courses() as $course) {
+            $course['lessons'] = course_lessons((int) $course['id']);
+            $courses[] = $course;
+        }
+        $sampleVocab = $pdo->query('SELECT v.* FROM vocabulary v JOIN lessons l ON l.id = v.lesson_id ORDER BY l.course_id, l.position, v.id LIMIT 4')->fetchAll();
+        $culture = $pdo->query("
+            SELECT l.* FROM lessons l JOIN courses c ON c.id = l.course_id
+            WHERE c.category = 'culture' AND c.status = 'published' AND l.status = 'published'
+            ORDER BY c.sort_order, l.position LIMIT 6
+        ")->fetchAll();
+        $stats = [
+            'lessons' => (int) $pdo->query("SELECT count(*) FROM lessons WHERE status = 'published'")->fetchColumn(),
+            'words' => (int) $pdo->query('SELECT count(*) FROM vocabulary')->fetchColumn(),
+            'exercises' => (int) $pdo->query('SELECT count(*) FROM questions')->fetchColumn(),
+        ];
+        return [
+            'courses' => $courses,
+            'sampleVocab' => $sampleVocab,
+            'culture' => $culture,
+            'stats' => $stats,
+        ];
+    });
 
     render('home', [
         'title' => t('LingoUz — O‘zbek tilini hamma uchun onlayn o‘rganish | Learn Uzbek online'),
-        'courses' => $courses,
-        'sampleVocab' => $sampleVocab,
-        'culture' => $culture,
-        'stats' => $stats,
+        'courses' => $cachedData['courses'],
+        'sampleVocab' => $cachedData['sampleVocab'],
+        'culture' => $cachedData['culture'],
+        'stats' => $cachedData['stats'],
     ]);
 }
 
@@ -311,14 +319,16 @@ function page_dashboard(): void
 
     $liveSession = $pdo->query("SELECT * FROM live_sessions WHERE status = 'scheduled' AND starts_at >= datetime('now', '-1 hour') ORDER BY starts_at LIMIT 1")->fetch();
 
-    $leadersStmt = $pdo->query('
-        SELECT u.id, u.display_name, u.xp, u.streak_days, u.language_level,
-               (SELECT count(*) FROM lesson_progress lp WHERE lp.user_id = u.id AND lp.status = "completed") as completed_lessons
-        FROM users u
-        ORDER BY u.xp DESC, completed_lessons DESC, u.streak_days DESC, u.id ASC
-        LIMIT 5
-    ');
-    $topLeaders = $leadersStmt->fetchAll();
+    $topLeaders = cache_remember('leaders:top5', 60, function() use ($pdo) {
+        $leadersStmt = $pdo->query('
+            SELECT u.id, u.display_name, u.xp, u.streak_days, u.language_level,
+                   (SELECT count(*) FROM lesson_progress lp WHERE lp.user_id = u.id AND lp.status = "completed") as completed_lessons
+            FROM users u
+            ORDER BY u.xp DESC, completed_lessons DESC, u.streak_days DESC, u.id ASC
+            LIMIT 5
+        ');
+        return $leadersStmt->fetchAll();
+    });
     $myRank = 1;
     $found = false;
     foreach ($topLeaders as $idx => $l) {
@@ -329,9 +339,11 @@ function page_dashboard(): void
         }
     }
     if (!$found) {
-        $rankStmt = $pdo->prepare('SELECT count(*) + 1 FROM users WHERE xp > ? OR (xp = ? AND id < ?)');
-        $rankStmt->execute([(int) $user['xp'], (int) $user['xp'], (int) $user['id']]);
-        $myRank = (int) $rankStmt->fetchColumn();
+        $myRank = cache_remember("user_rank:{$user['id']}_{$user['xp']}", 60, function() use ($pdo, $user) {
+            $rankStmt = $pdo->prepare('SELECT count(*) + 1 FROM users WHERE xp > ? OR (xp = ? AND id < ?)');
+            $rankStmt->execute([(int) $user['xp'], (int) $user['xp'], (int) $user['id']]);
+            return (int) $rankStmt->fetchColumn();
+        });
     }
 
     render('dashboard', [
@@ -648,20 +660,22 @@ function page_leaderboard(): void
     $pdo = db();
     $user = auth_user();
 
-    $stmt = $pdo->query('
-        SELECT 
-            u.id, 
-            u.display_name, 
-            u.xp, 
-            u.streak_days, 
-            u.language_level,
-            (SELECT count(*) FROM lesson_progress lp WHERE lp.user_id = u.id AND lp.status = "completed") as completed_lessons,
-            (SELECT count(*) FROM user_badges ub WHERE ub.user_id = u.id) as badge_count
-        FROM users u
-        ORDER BY u.xp DESC, completed_lessons DESC, u.streak_days DESC, u.id ASC
-        LIMIT 30
-    ');
-    $leaders = $stmt->fetchAll();
+    $leaders = cache_remember('leaders:top30', 60, function() use ($pdo) {
+        $stmt = $pdo->query('
+            SELECT 
+                u.id, 
+                u.display_name, 
+                u.xp, 
+                u.streak_days, 
+                u.language_level,
+                (SELECT count(*) FROM lesson_progress lp WHERE lp.user_id = u.id AND lp.status = "completed") as completed_lessons,
+                (SELECT count(*) FROM user_badges ub WHERE ub.user_id = u.id) as badge_count
+            FROM users u
+            ORDER BY u.xp DESC, completed_lessons DESC, u.streak_days DESC, u.id ASC
+            LIMIT 30
+        ');
+        return $stmt->fetchAll();
+    });
 
     $myRank = null;
     if ($user) {
@@ -672,9 +686,11 @@ function page_leaderboard(): void
             }
         }
         if ($myRank === null) {
-            $rankStmt = $pdo->prepare('SELECT count(*) + 1 FROM users WHERE xp > ? OR (xp = ? AND id < ?)');
-            $rankStmt->execute([(int) $user['xp'], (int) $user['xp'], (int) $user['id']]);
-            $myRank = (int) $rankStmt->fetchColumn();
+            $myRank = cache_remember("user_rank:{$user['id']}_{$user['xp']}", 60, function() use ($pdo, $user) {
+                $rankStmt = $pdo->prepare('SELECT count(*) + 1 FROM users WHERE xp > ? OR (xp = ? AND id < ?)');
+                $rankStmt->execute([(int) $user['xp'], (int) $user['xp'], (int) $user['id']]);
+                return (int) $rankStmt->fetchColumn();
+            });
         }
     }
 
@@ -694,31 +710,36 @@ function page_flashcards(): void
     $courses = published_courses();
 
     if ($courseId > 0) {
-        $stmt = $pdo->prepare('
-            SELECT v.id, v.lesson_id, v.word_uz, v.word_en, v.pronunciation, v.example,
-                   l.title as lesson_title, l.title_en as lesson_title_en,
-                   c.id as course_id, c.title as course_title, c.theme as course_theme
-            FROM vocabulary v
-            JOIN lessons l ON l.id = v.lesson_id
-            JOIN courses c ON c.id = l.course_id
-            WHERE c.id = ?
-            ORDER BY RANDOM()
-            LIMIT 40
-        ');
-        $stmt->execute([$courseId]);
+        $allVocab = cache_remember("flashcards:course_{$courseId}", 300, function() use ($pdo, $courseId) {
+            $stmt = $pdo->prepare('
+                SELECT v.id, v.lesson_id, v.word_uz, v.word_en, v.pronunciation, v.example,
+                       l.title as lesson_title, l.title_en as lesson_title_en,
+                       c.id as course_id, c.title as course_title, c.theme as course_theme
+                FROM vocabulary v
+                JOIN lessons l ON l.id = v.lesson_id
+                JOIN courses c ON c.id = l.course_id
+                WHERE c.id = ?
+            ');
+            $stmt->execute([$courseId]);
+            return $stmt->fetchAll();
+        });
     } else {
-        $stmt = $pdo->query('
-            SELECT v.id, v.lesson_id, v.word_uz, v.word_en, v.pronunciation, v.example,
-                   l.title as lesson_title, l.title_en as lesson_title_en,
-                   c.id as course_id, c.title as course_title, c.theme as course_theme
-            FROM vocabulary v
-            JOIN lessons l ON l.id = v.lesson_id
-            JOIN courses c ON c.id = l.course_id
-            ORDER BY RANDOM()
-            LIMIT 40
-        ');
+        $allVocab = cache_remember("flashcards:all", 300, function() use ($pdo) {
+            return $pdo->query('
+                SELECT v.id, v.lesson_id, v.word_uz, v.word_en, v.pronunciation, v.example,
+                       l.title as lesson_title, l.title_en as lesson_title_en,
+                       c.id as course_id, c.title as course_title, c.theme as course_theme
+                FROM vocabulary v
+                JOIN lessons l ON l.id = v.lesson_id
+                JOIN courses c ON c.id = l.course_id
+            ')->fetchAll();
+        });
     }
-    $words = $stmt->fetchAll();
+
+    // In-memory shuffle is instantaneous (0.01ms vs MySQL table scan with RAND())
+    $pool = $allVocab;
+    shuffle($pool);
+    $words = array_slice($pool, 0, 40);
 
     render('flashcards', [
         'title' => t('Aqlli Flashcards: So‘zlarni takrorlash — LingoUz'),

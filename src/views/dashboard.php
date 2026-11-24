@@ -106,12 +106,17 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
             (function() {
                 var btn = document.getElementById('btnTgConnect');
                 if (!btn) return;
-                var pollTimer = setInterval(function() {
+                var pollTimer = null;
+                var pollCount = 0;
+                var maxPolls = 25;
+
+                function checkStatus() {
                     fetch('/api/telegram/status', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
                     .then(function(res) { return res.json(); })
                     .then(function(data) {
+                        pollCount++;
                         if (data && data.linked) {
-                            clearInterval(pollTimer);
+                            if (pollTimer) clearInterval(pollTimer);
                             if (typeof window.SoundFX !== 'undefined') window.SoundFX.fanfare();
                             if (typeof window.triggerConfetti === 'function') window.triggerConfetti();
                             var banner = document.getElementById('tgBanner');
@@ -127,10 +132,23 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                                 '</div>';
                                 setTimeout(function() { window.location.reload(); }, 2200);
                             }
+                        } else if (pollCount >= maxPolls) {
+                            if (pollTimer) clearInterval(pollTimer);
                         }
                     })
                     .catch(function() {});
-                }, 3000);
+                }
+
+                btn.addEventListener('click', function() {
+                    if (pollTimer) return;
+                    pollCount = 0;
+                    pollTimer = setInterval(checkStatus, 3000);
+                    setTimeout(checkStatus, 1500);
+                });
+
+                window.addEventListener('focus', function() {
+                    if (pollTimer) checkStatus();
+                });
             })();
             </script>
         <?php endif; ?>

@@ -28,7 +28,10 @@ function published_courses(): array
     if ($cache !== null) {
         return $cache;
     }
-    return $cache = db()->query("SELECT * FROM courses WHERE status = 'published' ORDER BY sort_order, id")->fetchAll();
+    $res = cache_remember('courses:published', 600, function() {
+        return db()->query("SELECT * FROM courses WHERE status = 'published' ORDER BY sort_order, id")->fetchAll();
+    });
+    return $cache = $res;
 }
 
 function find_course(int $id): ?array
@@ -37,9 +40,12 @@ function find_course(int $id): ?array
     if (isset($cache[$id])) {
         return $cache[$id];
     }
-    $stmt = db()->prepare('SELECT * FROM courses WHERE id = ?');
-    $stmt->execute([$id]);
-    return $cache[$id] = ($stmt->fetch() ?: null);
+    $res = cache_remember("course:{$id}", 600, function() use ($id) {
+        $stmt = db()->prepare('SELECT * FROM courses WHERE id = ?');
+        $stmt->execute([$id]);
+        return $stmt->fetch() ?: null;
+    });
+    return $cache[$id] = $res;
 }
 
 function find_lesson(int $id): ?array
@@ -48,9 +54,12 @@ function find_lesson(int $id): ?array
     if (isset($cache[$id])) {
         return $cache[$id];
     }
-    $stmt = db()->prepare('SELECT * FROM lessons WHERE id = ?');
-    $stmt->execute([$id]);
-    return $cache[$id] = ($stmt->fetch() ?: null);
+    $res = cache_remember("lesson:{$id}", 600, function() use ($id) {
+        $stmt = db()->prepare('SELECT * FROM lessons WHERE id = ?');
+        $stmt->execute([$id]);
+        return $stmt->fetch() ?: null;
+    });
+    return $cache[$id] = $res;
 }
 
 function course_lessons(int $courseId, bool $publishedOnly = true): array
@@ -60,10 +69,31 @@ function course_lessons(int $courseId, bool $publishedOnly = true): array
     if (isset($cache[$key])) {
         return $cache[$key];
     }
-    $sql = 'SELECT * FROM lessons WHERE course_id = ?' . ($publishedOnly ? " AND status = 'published'" : '') . ' ORDER BY position, id';
-    $stmt = db()->prepare($sql);
-    $stmt->execute([$courseId]);
-    return $cache[$key] = $stmt->fetchAll();
+    $cacheKey = "course:{$courseId}:lessons:" . ($publishedOnly ? 'pub' : 'all');
+    $res = cache_remember($cacheKey, 600, function() use ($courseId, $publishedOnly) {
+        $sql = 'SELECT * FROM lessons WHERE course_id = ?' . ($publishedOnly ? " AND status = 'published'" : '') . ' ORDER BY position, id';
+        $stmt = db()->prepare($sql);
+        $stmt->execute([$courseId]);
+        return $stmt->fetchAll();
+    });
+    return $cache[$key] = $res;
+}
+
+function invalidate_course_cache(?int $courseId = null): void
+{
+    cache_forget('courses:published');
+    cache_forget('home:data');
+    cache_forget('flashcards:all');
+    if ($courseId) {
+        cache_forget("course:{$courseId}");
+        cache_forget("course:{$courseId}:lessons:pub");
+        cache_forget("course:{$courseId}:lessons:all");
+        cache_forget("flashcards:course_{$courseId}");
+    } else {
+        cache_delete_pattern('course:*');
+        cache_delete_pattern('lesson:*');
+        cache_delete_pattern('flashcards:*');
+    }
 }
 
 function user_progress_map(int $userId): array

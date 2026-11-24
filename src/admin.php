@@ -187,6 +187,7 @@ function action_admin_course_save(?int $courseId = null): void
         $courseId = (int) $pdo->lastInsertId();
         flash('success', 'Kurs yaratildi. Endi unga dars qo‘shing.');
     }
+    invalidate_course_cache($courseId);
     app_redirect("/admin/courses/{$courseId}");
 }
 
@@ -198,6 +199,7 @@ function action_admin_course_delete(int $courseId): void
     $pdo->prepare('DELETE FROM lessons WHERE course_id = ?')->execute([$courseId]);
     $pdo->prepare('DELETE FROM courses WHERE id = ?')->execute([$courseId]);
     $pdo->commit();
+    invalidate_course_cache($courseId);
     flash('success', 'Kurs va uning barcha darslari o‘chirildi.');
     app_redirect('/admin/courses');
 }
@@ -387,6 +389,7 @@ function action_admin_lesson_update(int $lessonId): void
         WHERE id = ?
     ')->execute([...array_values($d), $lessonId]);
     db()->prepare('UPDATE quizzes SET pass_score = ? WHERE lesson_id = ?')->execute([$d['passing_score'], $lessonId]);
+    invalidate_course_cache((int) ($lesson['course_id'] ?? null));
     flash($raw !== '' && $d['video_url'] === '' ? 'error' : 'success', $raw !== '' && $d['video_url'] === ''
         ? 'Dars saqlandi, lekin video havolasi tanilmadi (YouTube, Vimeo yoki https://….mp4).'
         : 'Dars saqlandi.');
@@ -400,6 +403,7 @@ function action_admin_lesson_delete(int $lessonId): void
     if ($lesson) {
         db()->prepare('DELETE FROM lessons WHERE id = ?')->execute([$lessonId]);
         renumber_lessons((int) $lesson['course_id']);
+        invalidate_course_cache((int) $lesson['course_id']);
         flash('success', '«' . $lesson['title'] . '» darsi o‘chirildi.');
     }
     app_redirect('/admin/courses/' . ($lesson['course_id'] ?? ''));

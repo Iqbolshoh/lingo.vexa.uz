@@ -14,11 +14,13 @@ require_once base_path('src/og.php');
 require_once base_path('src/stories.php');
 
 // Helper wrapper for request handling
-function run_action(callable $fn, ...$args) {
-    start_session();
-    resolve_locale();
-    track_activity();
-    $fn(...$args);
+if (!function_exists('run_action')) {
+    function run_action(callable $fn, ...$args) {
+        start_session();
+        resolve_locale();
+        track_activity();
+        $fn(...$args);
+    }
 }
 
 // ---------------- Public & Learner Routes ----------------
@@ -63,8 +65,11 @@ Route::get('/stories/{id}', function ($id) { run_action('page_story', (string) $
 Route::post('/stories/{id}/complete', function ($id) { run_action('action_story_complete', (string) $id); });
 
 // Telegram Bot
-Route::post('/api/telegram/webhook', function () { run_action('action_telegram_webhook'); });
-Route::get('/api/telegram/status', function () { run_action('action_telegram_status'); });
+Route::post('/api/telegram/webhook', function () { action_telegram_webhook(); });
+Route::get('/api/telegram/status', function () {
+    start_session();
+    action_telegram_status();
+});
 Route::post('/api/telegram/unlink', function () { run_action('action_telegram_unlink'); });
 Route::get('/telegram/connect', function () { run_action('page_telegram_connect'); });
 
