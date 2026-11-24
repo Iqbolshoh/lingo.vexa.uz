@@ -154,7 +154,8 @@ function telegram_send_message(
     ?array $replyMarkup = null,
     string $parseMode = 'HTML',
     string $lang = 'uz',
-    ?int $messageThreadId = null
+    ?int $messageThreadId = null,
+    ?int $replyToMessageId = null
 ): ?array {
     $formattedText = $lang === 'uz' ? to_new_latin($text) : $text;
     $params = [
@@ -165,6 +166,9 @@ function telegram_send_message(
     ];
     if ($messageThreadId !== null && $messageThreadId > 0) {
         $params['message_thread_id'] = $messageThreadId;
+    }
+    if ($replyToMessageId !== null && $replyToMessageId > 0) {
+        $params['reply_parameters'] = ['message_id' => $replyToMessageId];
     }
     if ($replyMarkup !== null) {
         $params['reply_markup'] = $replyMarkup;
@@ -369,6 +373,58 @@ function telegram_random_quiz(): ?array
 }
 
 /**
+ * Warm auto-responder for family / couple chat or dedicated topic.
+ * Sends sweet, heartfelt wishes, blessings, and duas for Iqbolshoh and Anora (@bintukhakim).
+ */
+function handle_family_chat_auto_reply(array $message): bool
+{
+    $from = $message['from'] ?? [];
+    if (!empty($from['is_bot'])) {
+        return false;
+    }
+
+    $chat = $message['chat'] ?? [];
+    $chatId = (string) ($chat['id'] ?? '');
+    $familyChatId = (string) (getenv('TELEGRAM_FAMILY_CHAT_ID') ?: '');
+    $devChatId = (string) (getenv('TELEGRAM_DEV_CHAT_ID') ?: '-1003979299740');
+
+    // Only allow designated family chat or dev chat (if enabled)
+    $allowDevAutoReply = getenv('TELEGRAM_LOVE_AUTO_REPLY') === 'true';
+    if ($chatId !== $familyChatId && (!$allowDevAutoReply || $chatId !== $devChatId)) {
+        return false;
+    }
+
+    $threadId = !empty($message['message_thread_id']) ? (int) $message['message_thread_id'] : null;
+    $messageId = (int) ($message['message_id'] ?? 0);
+
+    // Cooldown check (prevent flood in same chat, max 1 reply every 3 seconds)
+    $coolKey = 'tg_family_reply_cooldown_' . md5($chatId . '_' . ($threadId ?? 0));
+    if (function_exists('cache_get') && cache_get($coolKey)) {
+        return false;
+    }
+    if (function_exists('cache_set')) {
+        cache_set($coolKey, 1, 3);
+    }
+
+    // Heartfelt wishes and duas for Iqbolshoh aka & Anora opa
+    $wishes = [
+        "🤲 <b>Alloh taolo oilangizga cheksiz baxt, xotirjamlik va fayz-u baraka bersin!</b>\n\nIqbolshoh aka & Anora opa — sizlar bir-biringiz uchun yaratilgan eng baxtli va go‘zal juftliksizlar! Har doim mehr va muhabbatda qo‘sha qaringlar! ❤️✨",
+        "💍 <b>Ko‘z tegmasin, ماشاء الله!</b>\n\nIqbolshoh aka va Anora opa, xonadoningizdan quvonch, mehr va tabassum hech qachon arimasin! Yulduzlardek porlab, bir-biringizni asrab yashanglar! 🌟💐",
+        "🕊 <b>Ikkala dunyo saodatini bersin Robbim!</b>\n\nSizlarning muhabbatingiz va mehr-oqibatingiz barchaga o‘rnak bo‘lsin. Har bir kuningiz baxtli lahzalarga to‘lsin! 🤲🤍",
+        "🌸 <b>Iqbolshoh aka & Anora opajon!</b>\n\nHayot yo‘llaringiz doim gulzor, qalblaringiz doim shodlikka to‘la bo‘lsin. Bir-biringizga suyukli va munosib yor bo‘lib, barcha orzu-umidlaringizga birga yetinglar! 🧿💞",
+        "✨ <b>Sizlar eng mos va eng chiroyli juftliksizlar!</b>\n\nQanday sinov yoki qiyinchilik bo‘lmasin, qo‘llaringiz doim bir-biriga mahkam bo‘lsin. O‘rtangizdagi mehr-muhabbat va hurmat yildan-yilga ziyoda bo‘lsin! 🤲❤️",
+        "🌟 <b>Har kuningiz bayram, har onlariz totli bo‘lsin!</b>\n\nIqbolshoh akam bilan Anora opamga havas qilamiz! Alloh yomon ko‘zlardan asrasin, baxtingizga aslo ko‘z tegmasin! 🧿🎉",
+        "🤍 <b>«O‘ziga yaxshilikni ravo ko‘rgan inson, jufti haloliga undan-da ko‘prog‘ini ravo ko‘radi.»</b>\n\nIqbolshoh aka va Anora opa, qalblaringiz doim birga urishdan to‘xtamasin. Sizlarga dunyodagi eng samimiy va pokiza sevgini tilaymiz! 🕊❤️",
+        "🌹 <b>Iqbolshoh akam va Anora opam!</b>\n\nAlloh xonadoningizga tinchlik, dasturxoningizga to‘kin-sochinlik, qalblaringizga halovat bersin. Eng yaxshi niyatlar faqat sizlar uchun! 🤲💫",
+        "🥰 <b>Dunyodagi eng shirin va baxtli juftlik!</b>\n\nIqbolshoh aka, opamizni doim xursand qiling, Anora opa esa akamizga tog‘dek suyanch bo‘lsin! Sizlar birga bo‘lsangiz, barcha cho‘qqilar zabt etiladi! 🏔️✨"
+    ];
+
+    $chosenWish = $wishes[array_rand($wishes)];
+    telegram_send_message($chatId, $chosenWish, null, 'HTML', 'uz', $threadId, $messageId);
+    return true;
+}
+
+/**
  * Main Webhook Handler for Telegram updates.
  */
 function handle_telegram_webhook(array $update): void
@@ -420,8 +476,9 @@ function handle_telegram_webhook(array $update): void
     $chatType = (string) ($chat['type'] ?? 'private');
 
     // In groups, supergroups, and channels: NEVER send private greetings, reply keyboards, or fallback menus!
-    // The developer group is strictly reserved for automated system notifications & reports.
+    // If the chat is configured as a family / couple chat, trigger the warm auto-reply.
     if ($chatType !== 'private') {
+        handle_family_chat_auto_reply($message);
         return;
     }
 
