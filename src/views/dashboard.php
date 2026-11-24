@@ -205,7 +205,7 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
 
                 <h2 class="section-h"><?= icon('target', '', 24) ?> <?= t('So‘nggi natijalar') ?></h2>
                 <div class="card">
-                    <?php if (!$recent): ?>
+                    <?php if (!$recent && ($user['placement_score'] === null)): ?>
                         <div class="empty">
                             <?= mascot('sleeping', 90) ?>
                             <?= t('Hali test topshirilmagan. Birinchi darsni boshlang — natijalar shu yerda ko‘rinadi!') ?>
@@ -224,6 +224,18 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                                     </div>
                                 </a>
                             <?php endforeach; ?>
+                            <?php if ($user['placement_score'] !== null): ?>
+                                <a class="review-item" href="/onboarding/done" style="color:inherit">
+                                    <span class="mark"><?= icon('check-circle', '', 18) ?></span>
+                                    <div class="row-between">
+                                        <div>
+                                            <h4><?= t('Darajani aniqlash testi') ?> <span class="tag tag-gold" style="margin-left:6px;font-size:11px;"><?= e($user['language_level']) ?></span></h4>
+                                            <div class="small muted"><?= t('Boshlang‘ich daraja testi') ?> · +20 XP</div>
+                                        </div>
+                                        <span class="heat heat-<?= mastery_label((int) $user['placement_score'])[1] ?>"><?= (int) $user['placement_score'] ?>%</span>
+                                    </div>
+                                </a>
+                            <?php endif; ?>
                         </div>
                     <?php endif; ?>
                 </div>

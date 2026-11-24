@@ -185,9 +185,11 @@ function action_placement(): void
 {
     $user = require_student_login();
     $questions = $_SESSION['placement'] ?? [];
-    unset($_SESSION['placement']);
     if (!$questions) {
-        app_redirect('/onboarding/placement');
+        $questions = build_placement();
+    }
+    if (!$questions) {
+        app_redirect('/onboarding/done');
     }
 
     $correct = 0;
@@ -197,7 +199,8 @@ function action_placement(): void
         $correct += $ok ? 1 : 0;
         $perLesson[$q['lesson_id']] = ($perLesson[$q['lesson_id']] ?? true) && $ok;
     }
-    $percent = (int) round($correct / count($questions) * 100);
+    $total = count($questions);
+    $percent = $total > 0 ? (int) round($correct / $total * 100) : 0;
     $level = $percent >= 80 ? 'A2' : ($percent >= 40 ? 'A1' : 'A0');
 
     // Lessons answered fully right, in order from the first, are known: open the next one.
@@ -218,19 +221,29 @@ function action_placement(): void
         }
     }
 
-    $pdo->prepare('UPDATE users SET placement_score = ?, language_level = ? WHERE id = ?')->execute([$percent, $level, $user['id']]);
-    $_SESSION['placement_result'] = ['percent' => $percent, 'correct' => $correct, 'total' => count($questions), 'level' => $level, 'unlocked' => $unlocked];
+    $pdo->prepare('UPDATE users SET placement_score = ?, language_level = ?, onboarded_at = COALESCE(onboarded_at, NOW()) WHERE id = ?')->execute([$percent, $level, $user['id']]);
+    $_SESSION['placement_result'] = ['percent' => $percent, 'correct' => $correct, 'total' => $total, 'level' => $level, 'unlocked' => $unlocked];
     app_redirect('/onboarding/done');
 }
 
 function page_onboarding_done(): void
 {
     $user = require_student_login();
+    db()->prepare("UPDATE users SET onboarded_at = COALESCE(onboarded_at, NOW()) WHERE id = ?")->execute([$user['id']]);
     $stmt = db()->prepare('SELECT * FROM users WHERE id = ?');
     $stmt->execute([$user['id']]);
     $user = $stmt->fetch();
     $result = $_SESSION['placement_result'] ?? null;
-    unset($_SESSION['placement_result']);
+    if (!$result && isset($user['placement_score']) && $user['placement_score'] !== null) {
+        $pct = (int) $user['placement_score'];
+        $result = [
+            'percent' => $pct,
+            'correct' => (int) round($pct / 10),
+            'total' => 10,
+            'level' => $user['language_level'] ?: ($pct >= 80 ? 'A2' : ($pct >= 40 ? 'A1' : 'A0')),
+            'unlocked' => $pct >= 40 ? 1 : 0,
+        ];
+    }
     render('onboarding_done', [
         'title' => t('Tayyor! — LingoUz'),
         'user' => $user,

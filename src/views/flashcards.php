@@ -198,12 +198,18 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
                     <button type="button" class="btn btn-primary btn-lg" id="btnRestartWorkout">
                         <?= icon('rotate-cw', '', 18) ?> <?= t('Qayta mashq qilish') ?>
                     </button>
-                    <a href="/leaderboard" class="btn btn-gold btn-lg">
-                        <?= icon('trophy', '', 18) ?> <?= t('Reytingdagi o‘rningiz') ?>
-                    </a>
-                    <a href="/dashboard" class="btn btn-ghost btn-lg">
-                        <?= icon('layers', '', 18) ?> <?= t('Mening sahifam') ?>
-                    </a>
+                    <?php if (!$currentUser): ?>
+                        <a href="/register" class="btn btn-gold btn-lg">
+                            <?= icon('sparkles', '', 18) ?> <?= t('Ballarni saqlash — Ro‘yxatdan o‘tish') ?>
+                        </a>
+                    <?php else: ?>
+                        <a href="/leaderboard" class="btn btn-gold btn-lg">
+                            <?= icon('trophy', '', 18) ?> <?= t('Reytingdagi o‘rningiz') ?>
+                        </a>
+                        <a href="/dashboard" class="btn btn-ghost btn-lg">
+                            <?= icon('layers', '', 18) ?> <?= t('Mening sahifam') ?>
+                        </a>
+                    <?php endif; ?>
                 </div>
             </div>
         <?php endif; ?>

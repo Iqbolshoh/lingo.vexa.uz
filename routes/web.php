@@ -33,12 +33,14 @@ Route::get('/register', function () { run_action('page_register'); });
 Route::post('/register', function () { run_action('action_register'); });
 Route::get('/dashboard', function () { run_action('page_dashboard'); });
 
-// Onboarding
+// Onboarding & Placement Test
 Route::get('/onboarding', function () { run_action('page_onboarding'); });
 Route::post('/onboarding', function () { run_action('action_onboarding'); });
 Route::post('/onboarding/skip', function () { run_action('action_onboarding_skip'); });
 Route::get('/onboarding/placement', function () { run_action('page_placement'); });
 Route::post('/onboarding/placement', function () { run_action('action_placement'); });
+Route::get('/placement', function () { run_action('page_placement'); });
+Route::post('/placement', function () { run_action('action_placement'); });
 Route::get('/onboarding/done', function () { run_action('page_onboarding_done'); });
 
 // Courses & Lessons

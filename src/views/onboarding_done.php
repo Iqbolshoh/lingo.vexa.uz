@@ -13,8 +13,13 @@ $goal = ONB_GOALS[(int) $user['daily_goal_xp']] ?? ONB_GOALS[50];
             <div class="xp-strip" style="justify-content:center">
                 <span class="xp-chip"><?= icon('target', '', 16) ?> <?= t('Daraja: :level', ['level' => $user['language_level']]) ?></span>
                 <span class="xp-chip"><span class="ico-flame"><?= icon('flame', '', 16) ?></span> <?= t('Kunlik maqsad: :goal', ['goal' => t($goal[0])]) ?></span>
-                <?php if ($result): ?><span class="xp-chip"><?= icon('check-circle', '', 16) ?> <?= t('Test') ?>: <?= (int) $result['correct'] ?>/<?= (int) $result['total'] ?></span><?php endif; ?>
+                <?php if ($result): ?><span class="xp-chip" style="background:#ccfbf1;color:#115e59;border-color:#5eead4"><?= icon('check-circle', '', 16) ?> <?= t('Test natijasi') ?>: <strong><?= (int) $result['percent'] ?>%</strong> (<?= (int) $result['correct'] ?>/<?= (int) $result['total'] ?>)</span><?php endif; ?>
             </div>
+            <?php if ($result): ?>
+                <div class="ring" style="--p: <?= (int) $result['percent'] ?>; margin: 18px auto 0;">
+                    <div><strong><?= (int) $result['percent'] ?>%</strong><span><?= (int) $result['correct'] ?>/<?= (int) $result['total'] ?> <?= t('to‘g‘ri') ?></span></div>
+                </div>
+            <?php endif; ?>
         </section>
 
         <?php if ($result && $result['unlocked'] > 0): ?>
@@ -49,3 +54,11 @@ $goal = ONB_GOALS[(int) $user['daily_goal_xp']] ?? ONB_GOALS[50];
         <?php endif; ?>
     </div>
 </div>
+<?php if ($result): ?>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof window.SoundFX !== 'undefined') window.SoundFX.fanfare();
+    if (typeof window.triggerConfetti === 'function') window.triggerConfetti({ particleCount: 80 });
+});
+</script>
+<?php endif; ?>

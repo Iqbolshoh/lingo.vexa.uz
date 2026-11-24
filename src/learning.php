@@ -230,11 +230,15 @@ function build_tiles(array $q): array
     return $tiles;
 }
 
-/** Lowercase, unify the many o‘/g‘ apostrophes, strip punctuation and extra spaces. */
+/** Lowercase, unify o‘/g‘/sh/ch variants, strip punctuation and extra spaces. */
 function normalize_answer(string $text): string
 {
     $text = mb_strtolower(trim($text), 'UTF-8');
-    $text = str_replace(['‘', '’', 'ʻ', 'ʼ', '`', '´', "'"], "'", $text);
+    $apos = "['\x{2018}\x{2019}\x{02BB}\x{02BC}\x{0060}\x{00B4}]";
+    $text = preg_replace("/o{$apos}/u", 'ö', $text);
+    $text = preg_replace("/g{$apos}/u", 'ğ', $text);
+    $text = str_replace(['sh', 'ch'], ['ş', 'ç'], $text);
+    $text = str_replace(["'", '‘', '’', 'ʻ', 'ʼ', '`', '´'], '', $text);
     $text = preg_replace('/[.,!?«»"“”:;]/u', '', $text);
     return trim(preg_replace('/\s+/u', ' ', $text));
 }
@@ -244,7 +248,14 @@ function grade_question(array $q, mixed $submitted): array
 {
     if (in_array($q['type'], ['build', 'fill'], true)) {
         $given = trim((string) $submitted);
-        $ok = $given !== '' && normalize_answer($given) === normalize_answer((string) $q['answer_text']);
+        $normGiven = normalize_answer($given);
+        $normExpected = normalize_answer((string) $q['answer_text']);
+        // Exact normalized match OR relaxed accent match (e.g. o/ö, g/ğ, s/ş, c/ç)
+        $ok = $given !== '' && (
+            $normGiven === $normExpected ||
+            str_replace(['ö', 'ğ', 'ş', 'ç'], ['o', 'g', 's', 'c'], $normGiven) ===
+            str_replace(['ö', 'ğ', 'ş', 'ç'], ['o', 'g', 's', 'c'], $normExpected)
+        );
         return [$ok, $given !== '' ? $given : 'Javob berilmadi', (string) $q['answer_text']];
     }
     $idx = is_numeric($submitted) ? (int) $submitted : -1;

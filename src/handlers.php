@@ -752,10 +752,21 @@ function page_flashcards(): void
 
 function action_flashcards_done(): void
 {
-    $user = require_login();
+    $user = auth_user();
     $data = json_decode(file_get_contents('php://input'), true) ?: $_POST;
     $knownCount = max(0, min(100, (int) ($data['known_count'] ?? 0)));
     $earnedXp = $knownCount * 2; // 2 XP per mastered word
+
+    if (!$user) {
+        json_response([
+            'ok' => true,
+            'is_guest' => true,
+            'earned_xp' => $earnedXp,
+            'total_xp' => 0,
+            'streak' => 0,
+        ]);
+        return;
+    }
 
     $res = ['streak' => (int) $user['streak_days'], 'xp' => (int) $user['xp']];
     if ($earnedXp > 0) {
@@ -764,6 +775,7 @@ function action_flashcards_done(): void
 
     json_response([
         'ok' => true,
+        'is_guest' => false,
         'earned_xp' => $earnedXp,
         'total_xp' => $res['xp'],
         'streak' => $res['streak'],
