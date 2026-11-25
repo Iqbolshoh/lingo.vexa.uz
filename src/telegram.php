@@ -180,6 +180,21 @@ function telegram_send_message(
 }
 
 /**
+ * Sets an emoji reaction on a specific message.
+ */
+function telegram_send_reaction(string|int $chatId, int $messageId, string $emoji = '❤️'): bool
+{
+    $res = telegram_api('setMessageReaction', [
+        'chat_id' => $chatId,
+        'message_id' => $messageId,
+        'reaction' => [
+            ['type' => 'emoji', 'emoji' => $emoji]
+        ]
+    ]);
+    return !empty($res['ok']);
+}
+
+/**
  * Sends a photo message (e.g. dynamic OG share card) with caption and buttons.
  */
 function telegram_send_photo(
@@ -446,6 +461,19 @@ function handle_family_chat_auto_reply(array $message): bool
 
     telegram_log("[Family Chat Auto-Reply] From: {$fromId} (@{$fromUsername}, {$fromFirstName}) | Text: {$text}");
 
+    $words = preg_split('/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+    $wordCount = count($words);
+    $isShort = ($wordCount <= 2 && mb_strlen($text, 'UTF-8') <= 20);
+
+    // Uzbekistan local time (UTC+5)
+    $tzHour = (int) gmdate('H', time() + 5 * 3600);
+    $timeGreeting = match (true) {
+        $tzHour >= 5 && $tzHour < 11 => 'Xayrli tong',
+        $tzHour >= 11 && $tzHour < 17 => 'Kuningiz xayrli bo‘lsin',
+        $tzHour >= 17 && $tzHour < 23 => 'Xayrli oqshom',
+        default => 'Xayrli tun',
+    };
+
     // --- Contextual Semantic Intent Detection ---
     $hasWord = function (array $words) use ($lowerText): bool {
         foreach ($words as $w) {
@@ -522,10 +550,18 @@ function handle_family_chat_auto_reply(array $message): bool
                 "😅 <b>Chi gufas in bot? Bot faqat haqiqatni aytyapti, akajon! 🤣</b>\n\nSizdek quvnoq inson bilan Anora opamizning turmushi doim kulgi va quvonchga to‘la bo‘lishi aniq! Ko‘z tegmasin, to‘g‘risi zo‘r juftliksizlar! 🌟🧿"
             ];
         } elseif ($isLaughterOrFun) {
-            $wishes = [
-                "😂 <b>Kulgingizdan aylanay, Iqbolshoh aka!</b>\n\nXonadoningizdan tabassum va qahqaha hech qachon arimasin! To‘g‘risi siz va @bintukhakim opa — eng zo‘r juftliksizlar! Kulgi sizlarga juda yarashadi! 🌟🎉",
-                "🥰 <b>Iqbolshoh aka &</b> @bintukhakim <b>opajon!</b>\n\nDoim mana shunday bir-biringizni kuldirib, xushchaqchaq bo‘lib yuringlar! To‘g‘risi juda zo‘r juftliksizlar, barchamiz sizlarga havas qilamiz! 🧿💖"
-            ];
+            if ($isShort) {
+                $wishes = [
+                    "😂 Kulgingizdan aylanay, akajon! Xonadoningizdan tabassum hech qachon arimasin! ❤️✨",
+                    "😄 Kuling, Iqbolshoh aka! To‘g‘risi siz va @bintukhakim opa — eng zo‘r juftliksizlar! 🧿🎉",
+                    "🤣 Doim mana shunday kulib, birga baxtli yashanglar! 🌟❤️"
+                ];
+            } else {
+                $wishes = [
+                    "😂 <b>Kulgingizdan aylanay, Iqbolshoh aka!</b>\n\nXonadoningizdan tabassum va qahqaha hech qachon arimasin! To‘g‘risi siz va @bintukhakim opa — eng zo‘r juftliksizlar! Kulgi sizlarga juda yarashadi! 🌟🎉",
+                    "🥰 <b>Iqbolshoh aka &</b> @bintukhakim <b>opajon!</b>\n\nDoim mana shunday bir-biringizni kuldirib, xushchaqchaq bo‘lib yuringlar! To‘g‘risi juda zo‘r juftliksizlar, barchamiz sizlarga havas qilamiz! 🧿💖"
+                ];
+            }
         } elseif ($isBotHumor) {
             $wishes = [
                 "😂 <b>Iqbolshoh aka, BotFatherni aralashtirmaylik! 😅</b>\n\nMen baribir siz va Anora opamizning baxtingiz tarafidaman! Sizlardek xushchaqchaq, bir-birini kuldirib yashaydigan juftlikni ko‘rib har qanday bot ham quvonadi! Mayli, o‘chirsangiz ham dildan baxt tilayman! 🤲❤️",
@@ -571,7 +607,7 @@ function handle_family_chat_auto_reply(array $message): bool
             ];
         } elseif ($isGreeting) {
             $wishes = [
-                "☀️ <b>Vaalaykum assalom, hurmatli Iqbolshoh akam!</b>\n\nKuningiz xayrli, rejalaringiz o‘ngidan kelsin! Siz va Anora opamizning xonadoniga doim fayz va baraka tilayman! 🤲✨",
+                "☀️ <b>{$timeGreeting}, hurmatli Iqbolshoh akam!</b>\n\nKuningiz xayrli, rejalaringiz o‘ngidan kelsin! Siz va Anora opamizning xonadoniga doim fayz va baraka tilayman! 🤲✨",
                 "🌸 <b>Assalomu alaykum va rahmatulloh, akajon!</b>\n\nBugungi kuningiz ulkan muvaffaqiyatlar va quvonchli lahzalarga to‘lsin! Anora opamizga ham samimiy salomlarimizni yetkazing! 🌟💐"
             ];
         } elseif ($isGratitudeOrDua) {
@@ -606,10 +642,17 @@ function handle_family_chat_auto_reply(array $message): bool
                 "🕊️ @bintukhakim <b>opajon, asabiylashib xabarlarni o‘chirmang, to‘g‘risi sizlarga faqat havas qilish kerak!</b>\n\nIqbolshoh akam bilan shunday chiroyli yarashasizlar! Taningiz doim sog‘, yuzingiz doim kulib tursin! 🌸🤲"
             ];
         } elseif ($isLaughterOrFun) {
-            $wishes = [
-                "😂 @bintukhakim <b>opajon, doim mana shunday kulib, xushchaqchaq bo‘lib yuring!</b>\n\nKulgi sizga juda yarashadi! To‘g‘risi siz va Iqbolshoh aka eng zo‘r juftliksizlar, xonadoningizdan quvonch arimasin! 🌸❤️",
-                "🥰 @bintukhakim <b>opajon & Iqbolshoh aka!</b>\n\nTabassum va baxt sizlarni aslo tark etmasin! To‘g‘risi juda zo‘r juftliksizlar! 🧿💖"
-            ];
+            if ($isShort) {
+                $wishes = [
+                    "😄 Kulgi sizga juda yarashadi, @bintukhakim opajon! Doim shunday xushchaqchaq bo‘ling! 🌸❤️",
+                    "😂 Tabassum yuzingizdan hech qachon arimasin, @bintukhakim opajon! To‘g‘risi zo‘r juftliksizlar! 🧿✨"
+                ];
+            } else {
+                $wishes = [
+                    "😂 @bintukhakim <b>opajon, doim mana shunday kulib, xushchaqchaq bo‘lib yuring!</b>\n\nKulgi sizga juda yarashadi! To‘g‘risi siz va Iqbolshoh aka eng zo‘r juftliksizlar, xonadoningizdan quvonch arimasin! 🌸❤️",
+                    "🥰 @bintukhakim <b>opajon & Iqbolshoh aka!</b>\n\nTabassum va baxt sizlarni aslo tark etmasin! To‘g‘risi juda zo‘r juftliksizlar! 🧿💖"
+                ];
+            }
         } elseif ($isBotHumor) {
             $wishes = [
                 "😂 @bintukhakim <b>opajon, Iqbolshoh akamning bu hazillariga qoyilman! 😅</b>\n\nLekin xonadonda shunday kulgi va samimiyat bo‘lishi — haqiqiy baxt! Taningiz doim sog‘ bo‘lsin, tabassum yuzingizdan hech qachon arimasin! 🌸❤️",
@@ -651,7 +694,7 @@ function handle_family_chat_auto_reply(array $message): bool
             ];
         } elseif ($isGreeting) {
             $wishes = [
-                "☀️ <b>Assalomu alaykum va rahmatulloh,</b> @bintukhakim <b>opajon! Xush ko‘rdik!</b>\n\nKuningiz xayrli, taningiz sog‘, qalbingiz shodlikka to‘la bo‘lsin! Iqbolshoh akam bilan doim sog‘-omon va baxtli bo‘ling! 🌸💐",
+                "☀️ <b>{$timeGreeting},</b> @bintukhakim <b>opajon! Xush ko‘rdik!</b>\n\nKuningiz xayrli, taningiz sog‘, qalbingiz shodlikka to‘la bo‘lsin! Iqbolshoh akam bilan doim sog‘-omon va baxtli bo‘ling! 🌸💐",
                 "🤲 <b>Vaalaykum assalom,</b> @bintukhakim <b>opajon!</b>\n\nAlloh sizga mustahkam salomatlik, xonadoningizga tinchlik va fayz-u baraka bersin! 🤍✨"
             ];
         } elseif ($isGratitudeOrDua) {
@@ -719,6 +762,18 @@ function handle_family_chat_auto_reply(array $message): bool
         }
         cache_set($historyKey, $recentHashes, 86400);
     }
+
+    // Send an appropriate emoji reaction directly onto the user's message
+    $reactionEmoji = match (true) {
+        $isLaughterOrFun || $isBotHumor => '🤣',
+        $isLoveOrAffection || $isMarriageOrFuture => '❤️',
+        $isWorkOrTired => '🔥',
+        $isCareOrFood => '🥰',
+        $isHealth => '🙏',
+        $isDeleteOrJahl => '🕊️',
+        default => '❤️',
+    };
+    telegram_send_reaction($chatId, $messageId, $reactionEmoji);
 
     // Reply directly to the message in General topic (threadId is null in General)
     telegram_send_message($chatId, $chosenWish, null, 'HTML', 'uz', null, $messageId);
