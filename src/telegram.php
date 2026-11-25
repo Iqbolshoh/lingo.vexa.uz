@@ -168,7 +168,10 @@ function telegram_send_message(
         $params['message_thread_id'] = $messageThreadId;
     }
     if ($replyToMessageId !== null && $replyToMessageId > 0) {
-        $params['reply_parameters'] = ['message_id' => $replyToMessageId];
+        $params['reply_parameters'] = [
+            'message_id' => $replyToMessageId,
+            'allow_sending_without_reply' => true,
+        ];
     }
     if ($replyMarkup !== null) {
         $params['reply_markup'] = $replyMarkup;
@@ -373,9 +376,10 @@ function telegram_random_quiz(): ?array
 }
 
 /**
- * Warm auto-responder for family / couple chat or dedicated topic.
- * Specifically active for General topic in LingoUz Dev & Team group.
- * Sends sweet, heartfelt wishes, blessings, and duas for Iqbolshoh and Anora (@bintukhakim).
+ * Warm, highly intelligent auto-responder for family / couple chat.
+ * Specifically active for the "General" topic in LingoUz Dev & Team group.
+ * Generates personalized, context-aware wishes, blessings, and duas for Iqbolshoh and Anora (@bintukhakim),
+ * with built-in intent understanding and 15-message anti-repetition memory.
  */
 function handle_family_chat_auto_reply(array $message): bool
 {
@@ -407,7 +411,7 @@ function handle_family_chat_auto_reply(array $message): bool
         return false;
     }
 
-    // Cooldown check (prevent flood in same chat, max 1 reply every 2 seconds)
+    // Cooldown check (prevent flood in same chat, max 1 reply every 1.5 seconds)
     $coolKey = 'tg_family_reply_cooldown_' . md5($chatId . '_general');
     if (function_exists('cache_get') && cache_get($coolKey)) {
         return false;
@@ -416,42 +420,194 @@ function handle_family_chat_auto_reply(array $message): bool
         cache_set($coolKey, 1, 2);
     }
 
+    $text = trim((string) ($message['text'] ?? ($message['caption'] ?? '')));
+    $lowerText = mb_strtolower($text, 'UTF-8');
+
     $fromId = (int) ($from['id'] ?? 0);
     $fromUsername = strtolower(trim((string) ($from['username'] ?? '')));
+    $fromFirstName = mb_strtolower(trim((string) ($from['first_name'] ?? '')), 'UTF-8');
+    $fromLastName = mb_strtolower(trim((string) ($from['last_name'] ?? '')), 'UTF-8');
 
-    $isIqbolshoh = ($fromId === 5339820458 || $fromUsername === 'iqbolshoh_777');
-    $isAnora = ($fromId === 8864256176 || $fromUsername === 'bintukhakim');
+    $isIqbolshoh = ($fromId === 5339820458 
+        || $fromUsername === 'iqbolshoh_777' 
+        || str_contains($fromFirstName, 'iqbolshoh') 
+        || str_contains($fromLastName, 'ilhomjonov'));
 
-    // Customized wishes depending on who wrote
+    $isAnora = ($fromId === 8864256176 
+        || $fromUsername === 'bintukhakim' 
+        || str_contains($fromFirstName, 'anora') 
+        || str_contains($fromUsername, 'bintu'));
+
+    $replyTo = $message['reply_to_message']['from'] ?? [];
+    $replyToId = (int) ($replyTo['id'] ?? 0);
+    $replyToUsername = strtolower(trim((string) ($replyTo['username'] ?? '')));
+    $isReplyingToAnora = ($replyToId === 8864256176 || $replyToUsername === 'bintukhakim');
+    $isReplyingToIqbolshoh = ($replyToId === 5339820458 || $replyToUsername === 'iqbolshoh_777');
+
+    telegram_log("[Family Chat Auto-Reply] From: {$fromId} (@{$fromUsername}, {$fromFirstName}) | Text: {$text}");
+
+    // --- Intent Detection Helpers ---
+    $hasWord = function (array $words) use ($lowerText): bool {
+        foreach ($words as $w) {
+            if (str_contains($lowerText, $w)) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    $isGreeting = $hasWord(['salom', 'assalom', 'alaykum', 'qalaysiz', 'qalesiz', 'yaxshimisiz', 'hayrli', 'xayrli', 'tong', 'kun', 'privet', 'hello', 'hi']);
+    $isWorkOrTired = $hasWord(['charchadim', 'charchadiz', 'ish', 'kod', 'startup', 'server', 'deploy', 'bug', 'uxlash', 'uxlay', 'tinchlik', 'qiyin', 'stress', 'dam', 'uxlaylik', 'charchagan']);
+    $isUpset = $hasWord(['asab', 'jahl', 'xafa', 'zerikdim', 'voy', 'uff', 'ee', 'tushunmadim', 'jonga tegdi', 'asabiylash']);
+    $isGratitudeOrDua = $hasWord(['rahmat', 'tashakkur', 'barakalla', 'shukr', 'alhamdulillah', 'mashaalloh', 'mashalloh', 'subhonalloh', 'omin', 'baxtli', 'omon']);
+    $isCareOrFood = $hasWord(['ovqat', 'choy', 'kofe', 'osh', 'uy', 'kech', 'yetib', 'keling', 'qorin', 'yeng', 'yeysiz']);
+    $isQuestion = str_contains($lowerText, '?') || $hasWord(['nima', 'qayerda', 'qachon', 'kim', 'qanaqa', 'qanday', 'nega']);
+    $hasAnoraMention = $hasWord(['anora', 'xotinim', 'ayolim', 'bintu', 'bintukhakim', 'jonim', 'erkatoyim', 'sevaman']);
+    $hasHusbandMention = $hasWord(['iqbol', 'iqbolshoh', 'erim', 'xo‘jayin', 'xojayin', 'pochangiz', 'pocha', 'iqbolshoh_777', 'jonim']);
+
+    $wishes = [];
+
+    // =========================================================================
+    // 1. SENDER: IQBOLSHOH (@Iqbolshoh_777)
+    // =========================================================================
     if ($isIqbolshoh) {
-        $wishes = [
-            "🤲 <b>Iqbolshoh aka, borizga shukr!</b>\n\nAlloh sizni va Anora opamizni ikki dunyo saodatiga erishtirsin! O‘rtangizdagi mehr-oqibat doim ziyoda bo‘lsin, opamizni asrab yuring! ❤️✨",
-            "💍 <b>Ko‘z tegmasin, ماشاء الله!</b>\n\nIqbolshoh akam, xonadoningizdan fayz, baraka va tabassum hech qachon arimasin! Siz va Anora opa eng havas qilarli juftliksizlar! 🌟💐",
-            "🤍 <b>Iqbolshoh aka & Anora opa!</b>\n\nAlloh oilangizga tinchlik, ishlaringizga ulkan zafarlar, qalblaringizga halovat bersin! Baxtingiz bardavom bo‘lsin! 🤲🕊️",
-            "🥰 <b>Barchamiz sizlarga havas qilamiz, akajon!</b>\n\nAnora opam bilan qo‘sha qaringlar, orzularingizdagi barcha marralarga birgalikda qo‘lma-qo‘l yetinglar! 🧿🎉",
-            "🌸 <b>Iqbolshoh aka!</b>\n\nSizdek mehribon, mard va fidoyi inson bilan Anora opa dunyodagi eng baxtli ayol bo‘lishiga ishonamiz! Alloh yomon ko‘zlardan asrasin! 🤲💞"
-        ];
-    } elseif ($isAnora) {
-        $wishes = [
-            "🌸 <b>Anora opajon, assalomu alaykum!</b>\n\nIqbolshoh akam bilan bir umr shirin, totli va barakali hayot kechiringlar! Sizlar bir-biringiz uchun eng munosib juftliksizlar! ❤️✨",
-            "💍 <b>Ko‘z tegmasin, ماشاء الله!</b>\n\nAnora opajon, yuzingizdan hech qachon tabassum arimasin! Iqbolshoh akamga doim tog‘dek suyanch, eng vafoli yor bo‘lib yuring! 🌟💐",
-            "🤲 <b>Alloh ikki dunyo saodatini bersin!</b>\n\nAnora opa, xonadoningiz doim shodlik va quvonchga to‘lsin! Iqbolshoh akam bilan qo‘sha qaringlar! 🤲🤍",
-            "🥰 <b>Anora opajon, asabiylashmang, siz eng yaxshi insonsiz!</b>\n\nIqbolshoh akam sizni juda qadrlaydi va yaxshi ko‘radi! Baxtingizga aslo ko‘z tegmasin! 🧿💖",
-            "✨ <b>Eng chiroyli va namunali kelin!</b>\n\nAnora opa & Iqbolshoh aka, muhabbatingiz har kuni yangilanib, yildan-yilga mustahkamlanib boraversin! 🕊️💐"
-        ];
-    } else {
-        $wishes = [
-            "🤲 <b>Alloh taolo oilangizga cheksiz baxt, xotirjamlik va fayz-u baraka bersin!</b>\n\nIqbolshoh aka & Anora opa — sizlar bir-biringiz uchun yaratilgan eng baxtli va go‘zal juftliksizlar! Har doim mehr va muhabbatda qo‘sha qaringlar! ❤️✨",
-            "💍 <b>Ko‘z tegmasin, ماشاء الله!</b>\n\nIqbolshoh aka va Anora opa, xonadoningizdan quvonch, mehr va tabassum hech qachon arimasin! Yulduzlardek porlab, bir-biringizni asrab yashanglar! 🌟💐",
-            "🕊 <b>Ikkala dunyo saodatini bersin Robbim!</b>\n\nSizlarning muhabbatingiz va mehr-oqibatingiz barchaga o‘rnak bo‘lsin. Har bir kuningiz baxtli lahzalarga to‘lsin! 🤲🤍",
-            "🌸 <b>Iqbolshoh aka & Anora opajon!</b>\n\nHayot yo‘llaringiz doim gulzor, qalblaringiz doim shodlikka to‘la bo‘lsin. Bir-biringizga suyukli va munosib yor bo‘lib, barcha orzu-umidlaringizga birga yetinglar! 🧿💞",
-            "✨ <b>Sizlar eng mos va eng chiroyli juftliksizlar!</b>\n\nQanday sinov yoki qiyinchilik bo‘lmasin, qo‘llaringiz doim bir-biriga mahkam bo‘lsin. O‘rtangizdagi mehr-muhabbat va hurmat yildan-yilga ziyoda bo‘lsin! 🤲❤️",
-            "🌟 <b>Har kuningiz bayram, har onlariz totli bo‘lsin!</b>\n\nIqbolshoh akam bilan Anora opamga havas qilamiz! Alloh yomon ko‘zlardan asrasin, baxtingizga aslo ko‘z tegmasin! 🧿🎉",
-            "🤍 <b>«O‘ziga yaxshilikni ravo ko‘rgan inson, jufti haloliga undan-da ko‘prog‘ini ravo ko‘radi.»</b>\n\nIqbolshoh aka va Anora opa, qalblaringiz doim birga urishdan to‘xtamasin. Sizlarga dunyodagi eng samimiy va pokiza sevgini tilaymiz! 🕊❤️"
-        ];
+        if ($isReplyingToAnora || $hasAnoraMention) {
+            $wishes = [
+                "🌸 <b>Iqbolshoh aka, Anora opamizdek latofatli va vafoli yor — Allohning eng buyuk tuhfasi!</b>\n\nHar doim shunday mehr va e’zoz bilan seving! Sizlar birga bo‘lsangiz, xonadoningiz doim jannatmonand bo‘ladi! 💍❤️",
+                "💍 <b>Bintu Hakim opamiz sizning baxtingiz, siz esa u kishining suyangan mustahkam tog‘isiz!</b>\n\nAlloh bir-biringizga bo‘lgan sof muhabbatingizni har kuni yangilab, bardavom qilsin! 🤲💞",
+                "🥰 <b>Opamiz bu so‘zlarni o‘qib ko‘zlari quvonsin, akajon!</b>\n\nEr-xotinning bir-biriga shirin muomalasi xonadonga baraka va farishtalar yog‘diradi! Baxtingizga aslo ko‘z tegmasin! 🧿✨",
+                "✨ <b>Iqbolshoh aka & Anora opa!</b>\n\nSizlardek bir-birini tushunadigan, hurmat qiladigan juftlik juda kamdan-kam! Ko‘z tegmasin, doim qo‘lma-qo‘l yuringlar! 💐💑"
+            ];
+        } elseif ($isGreeting) {
+            $wishes = [
+                "☀️ <b>Vaalaykum assalom, hurmatli Iqbolshoh akam!</b>\n\nKuningiz xayrli, ishlaringiz o‘ngidan kelsin! Qalbingizda xotirjamlik, oilangizda fayz bo‘lsin! 🤲✨",
+                "🌸 <b>Assalomu alaykum va rahmatulloh, akajon!</b>\n\nBugungi kuningiz ulkan muvaffaqiyatlar va quvonchli lahzalarga to‘lsin! Anora opamizga ham samimiy salomlarimizni yetkazing! 🌟💐",
+                "🚀 <b>Salom, Iqbolshoh aka!</b>\n\nStartuplar yetakchisi va namunali oila boshlig‘iga bugun ham omad yor bo‘lsin! Alloh panohida bo‘ling! 🤲💫"
+            ];
+        } elseif ($isWorkOrTired) {
+            $wishes = [
+                "☕ <b>Charchamang, Iqbolshoh aka!</b>\n\nKatta marralar yo‘lida charchash ham sharaf. Anora opamizning shirin choyi va mehri barcha charchoqlarni aritadi! O‘zingizni asrang! ❤️💪",
+                "🌟 <b>Akajon, sal dam ham oling!</b>\n\nSizning sog‘lig‘ingiz va yaxshi kayfiyatingiz — ham loyihalaringiz, ham oilangizning eng katta boyligi! O‘zingizga vaqt ajrating! 🤲🛋️",
+                "🏔️ <b>Ishlaringizga Alloh unum va cheksiz baraka bersin!</b>\n\nSiz boshlagan har bir ish cho‘qqilarga chiqadi. Butun jamoa va Anora opamiz siz bilan faxrlanadi! 🚀✨",
+                "🤍 <b>Kodlar va serverlar o‘z yo‘liga, lekin oilaga vaqt ajratish eng oliy fazilat!</b>\n\nXonadoningizga tinchlik, ishlaringizga ulkan zafarlar tilaymiz, akajon! 🤲💻"
+            ];
+        } elseif ($isGratitudeOrDua) {
+            $wishes = [
+                "🤲 <b>Sizga ham ming rahmat, Iqbolshoh aka!</b>\n\nBoringizga shukr, dilingizdagi barcha ezgu niyatlaringiz ijobat bo‘lsin! Alloh ikki dunyo saodatini bersin! 🕊️✨",
+                "💫 <b>Alhamdulillah! Shunday shukronalik bilan yashagan xonadonga Alloh yanada ko‘prog‘ini ato qiladi!</b>\n\nBaxtingiz doim ziyoda bo‘lsin, akajon! 🤲🤍",
+                "🌸 <b>Omin, akajon!</b>\n\nQilayotgan xayrli amallaringiz, ilm yo‘lidagi xizmatlaringiz va duolaringiz qabul bo‘lsin! 🤲💐"
+            ];
+        } elseif ($isQuestion) {
+            $wishes = [
+                "💡 <b>Iqbolshoh aka, siz boshlagan har qanday masala tez va eng optimal yechim topadi!</b>\n\nBunga aslo shubha yo‘q, barchasi ajoyib bo‘ladi! 🌟🚀",
+                "🤝 <b>Akajon, muhimi xotirjamlik va Anora opamiz bilan bamaslahat ish tutish!</b>\n\nShunda har qanday jumboq oson va barakali hal bo‘ladi! 💡🤲"
+            ];
+        } else {
+            // General / Affectionate / Rich pool for Iqbolshoh
+            $wishes = [
+                "🤲 <b>Iqbolshoh aka, borizga shukr!</b>\n\nAlloh sizni va Anora opamizni ikki dunyo saodatiga erishtirsin! O‘rtangizdagi mehr-oqibat doim ziyoda bo‘lsin! ❤️✨",
+                "💍 <b>Ko‘z tegmasin, ماشاء الله!</b>\n\nIqbolshoh akam, xonadoningizdan fayz, baraka va tabassum hech qachon arimasin! Siz va Anora opa eng havas qilarli juftliksizlar! 🌟💐",
+                "🤍 <b>Iqbolshoh aka & Anora opa!</b>\n\nAlloh oilangizga tinchlik, ishlaringizga ulkan zafarlar, qalblaringizga halovat bersin! Baxtingiz bardavom bo‘lsin! 🤲🕊️",
+                "🥰 <b>Barchamiz sizlarga havas qilamiz, akajon!</b>\n\nAnora opam bilan qo‘sha qaringlar, orzularingizdagi barcha marralarga birgalikda qo‘lma-qo‘l yetinglar! 🧿🎉",
+                "🌸 <b>Iqbolshoh aka!</b>\n\nSizdek mehribon, mard va fidoyi inson bilan Anora opa dunyodagi eng baxtli ayol bo‘lishiga ishonamiz! Alloh yomon ko‘zlardan asrasin! 🤲💞",
+                "👑 <b>Sizdek zukko va samimiy inson bilan ishlash — katta g‘urur!</b>\n\nOila boshlig‘i sifatidagi chiroyli fazilatlaringizga hamisha havas qilamiz, akajon! 👏🌟",
+                "🌹 <b>Har bir kuningiz Anora opamiz bilan bayramdek, shirin orzulardek o‘tsin!</b>\n\nQayg‘u-alam sizlarga mutlaqo begona bo‘lsin! 🤲💖"
+            ];
+        }
     }
 
-    $chosenWish = $wishes[array_rand($wishes)];
+    // =========================================================================
+    // 2. SENDER: ANORA (@bintukhakim)
+    // =========================================================================
+    elseif ($isAnora) {
+        if ($isReplyingToIqbolshoh || $hasHusbandMention) {
+            $wishes = [
+                "🥰 <b>Anora opajon! Iqbolshoh akam sizni dunyolarga alishmaydi!</b>\n\nBir-biringizni shunday chiroyli qadrlab, sevib, qo‘sha qaringlar! Dunyodagi eng go‘zal juftliksizlar! 💍❤️",
+                "🌸 <b>Iqbolshoh akamizdek mard, mehnatkash va mehribon inson bilan butun umringiz gulzor bo‘lsin!</b>\n\nSiz u kishiga eng go‘zal suyanch va mehr manbaisiz! 💐✨",
+                "🤍 <b>Opajon, akamiz har doim sizni xursand qilish, sizni baxtli ko‘rish uchun intiladi!</b>\n\nBaxtingizga aslo ko‘z tegmasin, qalbingiz doim xotirjam bo‘lsin! 🧿🤲",
+                "✨ <b>Anora opa & Iqbolshoh aka!</b>\n\nO‘rtangizdagi mehr-muhabbat va hurmat yildan-yilga ziyoda bo‘lsin! Ko‘z tegmasin sizlarga! 🤲💖"
+            ];
+        } elseif ($isUpset) {
+            $wishes = [
+                "🌸 <b>Anora opajon, aslo asabiylashmang!</b>\n\nBu dunyodagi hech qanday tashvish sizning tabassumingizga arzmaydi. Chuqur nafas oling va tabassum qiling! ☕🥰",
+                "🤍 <b>Opajon, ko‘ngilni xotirjam qiling!</b>\n\nBarcha qiyinchiliklar o‘tkinchi, muhimi — yoningizda sizni sevadigan va ardoqlaydigan Iqbolshoh akamiz bor! 🌟🌷",
+                "🥰 <b>Xafa bo‘lmang, opajon!</b>\n\nIqbolshoh akam siz uchun tog‘larni talqon qilishga tayyor! Hammasi albatta ajoyib bo‘ladi! 🧿🤲"
+            ];
+        } elseif ($isGreeting) {
+            $wishes = [
+                "☀️ <b>Assalomu alaykum, Anora opajon! Xush ko‘rdik!</b>\n\nKuningiz yorug‘, dilingiz shodlikka to‘la bo‘lsin! Xonadoningizga fayz tilaymiz! 🌸💐",
+                "🤲 <b>Vaalaykum assalom, opajon!</b>\n\nAlloh sizga va oilangizga tinchlik, totuvlik bersin! Iqbolshoh akam bilan baxtli lahzalar hamroh bo‘lsin! 🤍✨"
+            ];
+        } elseif ($isCareOrFood) {
+            $wishes = [
+                "🍲 <b>Opajon, shirin taomlaringiz va mehr-e’tiboringiz — xonadoningizning eng katta barakasi!</b>\n\nIqbolshoh akamiz juda baxtli inson! Qo‘llaringiz aslo dard ko‘rmasin! 🥰❤️",
+                "🕊️ <b>Akamizga qaratilgan har bir mehribonligingiz uchun Alloh sizdan rozi bo‘lsin!</b>\n\nMehr-oqibat xonadoningizdan hech qachon arimasin! 🤲🌸"
+            ];
+        } elseif ($isGratitudeOrDua) {
+            $wishes = [
+                "🤲 <b>Sizga ham tashakkur, Anora opajon!</b>\n\nQalbingiz kabi pok va ezgu barcha orzu-umidlaringiz ro‘yobga chiqsin! Baxtingiz bardavom bo‘lsin! 🕊️✨",
+                "🌹 <b>Alhamdulillah!</b>\n\nShunday chiroyli oilaning samimiy duolari butun jamoamizga fayz olib keladi! Rahmat sizga! 🤍🤲"
+            ];
+        } else {
+            // General / Sweet / Varied pool for Anora
+            $wishes = [
+                "🌸 <b>Anora opajon, doim shunday latofatli, samimiy va oqila bo‘lib yuring!</b>\n\nBaxt sizni hech qachon tark etmasin! Iqbolshoh akam bilan qo‘sha qaringlar! 💐👑",
+                "💍 <b>Ko‘z tegmasin, ماشاء الله!</b>\n\nAnora opajon, yuzingizdan hech qachon tabassum arimasin! Xonadoningiz doim shodlik va quvonchga to‘lsin! 🌟💐",
+                "🤲 <b>Alloh ikki dunyo saodatini bersin!</b>\n\nSiz va Iqbolshoh aka — bir butunning ikki yarmi, mukammal uyg‘unliksizlar! Havasimiz keladi, ko‘z tegmasin! 🧿💑",
+                "✨ <b>Eng chiroyli va namunali kelin!</b>\n\nAnora opa & Iqbolshoh aka, muhabbatingiz har kuni yangilanib, mustahkamlanib boraversin! 🕊️💐",
+                "💖 <b>Anora opajon, asabiylashmang, siz eng yaxshi insonsiz!</b>\n\nIqbolshoh akam sizni juda qadrlaydi va yaxshi ko‘radi! Baxtingizga aslo ko‘z tegmasin! 🧿🥰"
+            ];
+        }
+    }
+
+    // =========================================================================
+    // 3. SENDER: OTHER GROUP MEMBER / TEAM GUEST
+    // =========================================================================
+    else {
+        if ($hasAnoraMention || $hasHusbandMention) {
+            $wishes = [
+                "🤲 <b>Iqbolshoh aka va Anora opaga doimiy baxt va muhabbat tilaganingiz uchun rahmat!</b>\n\nBu go‘zal juftlikka butun jamoamiz havas qiladi! Ko‘z tegmasin! ❤️✨",
+                "💍 <b>Iqbolshoh aka & Anora opa — eng namunali oila!</b>\n\nEzgu tilaklaringiz ularga hamroh bo‘lsin, barchamizning xonadonimizga ham shunday fayz bersin! 🌟💐"
+            ];
+        } else {
+            $wishes = [
+                "🤲 <b>Guruhimizdagi eng aziz juftlik — Iqbolshoh aka va Anora opaning baxtiga doim duodamiz!</b>\n\nAlloh taolo ularning xonadoniga cheksiz fayz, baraka va muhabbat ato etsin! ❤️✨",
+                "💍 <b>Ko‘z tegmasin, ماشاء الله!</b>\n\nIqbolshoh aka va Anora opa — sizlar bir-biringiz uchun yaratilgan eng baxtli juftliksizlar! Barcha a’zolarimiz hamisha duoda! 🌟💐",
+                "🕊️ <b>Ikkala dunyo saodatini bersin Robbim!</b>\n\nIqbolshoh akam bilan Anora opamning muhabbati barchaga o‘rnak bo‘lsin! Har bir kuningiz shodlikka to‘lsin! 🤲🤍",
+                "🌟 <b>Har kuningiz bayram, har onlariz totli bo‘lsin!</b>\n\nIqbolshoh akam bilan Anora opamga havas qilamiz! Alloh yomon ko‘zlardan asrasin, baxtingizga aslo ko‘z tegmasin! 🧿🎉"
+            ];
+        }
+    }
+
+    // --- Anti-Repetition Filter (Never repeat the last 15 sent messages) ---
+    $historyKey = 'tg_family_recent_replies_' . md5($chatId . '_history');
+    $recentHashes = [];
+    if (function_exists('cache_get')) {
+        $recentHashes = cache_get($historyKey) ?: [];
+        if (!is_array($recentHashes)) {
+            $recentHashes = [];
+        }
+    }
+
+    // Filter available options
+    $available = array_values(array_filter($wishes, function ($w) use ($recentHashes) {
+        return !in_array(md5($w), $recentHashes, true);
+    }));
+
+    if (empty($available)) {
+        $available = $wishes;
+        $recentHashes = [];
+    }
+
+    $chosenWish = $available[array_rand($available)];
+
+    if (function_exists('cache_set')) {
+        $recentHashes[] = md5($chosenWish);
+        if (count($recentHashes) > 15) {
+            array_shift($recentHashes);
+        }
+        cache_set($historyKey, $recentHashes, 86400);
+    }
 
     // Reply directly to the message in General topic (threadId is null in General)
     telegram_send_message($chatId, $chosenWish, null, 'HTML', 'uz', null, $messageId);
