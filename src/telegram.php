@@ -468,19 +468,24 @@ function handle_family_chat_auto_reply(array $message): bool
     $isGreeting = $hasWord(['salom', 'assalom', 'alaykum', 'qalaysiz', 'qalesiz', 'yaxshimisiz', 'hayrli', 'xayrli', 'tong', 'kun', 'privet', 'hello', 'hi']);
     $isQuestion = str_contains($lowerText, '?') || $hasWord(['nima', 'qayerda', 'qachon', 'kim', 'qanaqa', 'qanday', 'nega', 'qildingiz', 'qilding']);
     $isBotHumor = $hasWord(['bot father', 'botfather', 'o‘chiraman', 'ochiraman', 'jindi', 'jinni', 'telba', 'jinnivoy', 'kulgi', 'hazil']) || str_contains($lowerText, '🤣') || str_contains($lowerText, '😂') || str_contains($lowerText, '😅');
-    $isDismissalOrSilence = $hasWord(['yuqol', 'yo‘qol', 'yoqol', 'damshin', 'damini ol', 'dam ol', 'jim', 'jimgina', 'o‘ch', 'och', 'to‘xta', 'toxta', 'ket', 'kerakmas', 'yetar', 'bo‘ldi', 'boldi', 'charchatding']);
+    $isDeleteOrJahl = $hasWord([
+        'o‘chir', 'ochir', 'o‘chirdim', 'ochirdim', 'o‘chirdi', 'ochirdi',
+        'o‘chirib', 'ochirib', 'o‘chirvor', 'ochirvor', 'o‘chirma', 'ochirma',
+        'nega o‘chird', 'nega ochird', 'xabarni o‘chir', 'xabarni ochir', 'xabar o‘chir', 'jahl'
+    ]);
+    $isSamarkandDialect = $hasWord(['mukusham', 'chi gufas', 'in jindi', 'tuya', 'raftim', 'shumo', 'chiba', 'nag‘z', 'nagz']);
+    $isLaughterOrFun = $hasWord(['vaaaay', 'vaay', 'voy', 'haha', 'xaxa', 'lol', 'qotdim', 'o‘ldim', 'oldim', 'yondirdi', 'kulgi']) 
+        || (bool) preg_match('/[🤣😂😅😆]/u', $text);
+    $isDismissalOrSilence = $hasWord(['yuqol', 'yo‘qol', 'yoqol', 'damshin', 'damini ol', 'dam ol', 'jim', 'jimgina', 'to‘xta', 'toxta', 'ket', 'kerakmas', 'yetar', 'bo‘ldi', 'boldi', 'charchatding']);
     $isWakeUp = $hasWord(['qani', 'kel', 'gapir', 'bormisan', 'uyg‘on', 'uygon', 'salom', 'lingo', '@vexa_lingo_bot', 'ishla']);
 
     $muteKey = 'tg_family_chat_muted_' . md5($chatId);
 
     // If commanded to be quiet / dismissed
     if ($isDismissalOrSilence) {
-        if (function_exists('cache_set')) {
-            cache_set($muteKey, 1, 900); // Mute for 15 mins
-        }
         $silenceMsg = $isIqbolshoh 
-            ? "Xo‘p bo‘ladi, Iqbolshoh aka! 🫡 Men jim turdim, siz va @bintukhakim opamiz bemalol shirin suhbatlashib olinglar! Chaqirsangiz yana tayyorman! 🤫❤️"
-            : "Xo‘p bo‘ladi, @bintukhakim opajon! 🫡 Men jim bo‘ldim, siz va Iqbolshoh akamiz bemalol dam olinglar! Salomat bo‘ling! 🤫🤍";
+            ? "😂 <b>Xo‘p bo‘ladi, Iqbolshoh aka! 🫡</b>\n\nSiz nima desangiz shu, men jim turdim! Lekin baribir aytaman: siz va @bintukhakim opa — dunyodagi eng zo‘r juftliksizlar! Bemalol suhbatlashib olinglar! 🤫❤️"
+            : "🌸 <b>Xo‘p bo‘ladi,</b> @bintukhakim <b>opajon! 🫡</b>\n\nMen jim bo‘ldim, siz va Iqbolshoh akamiz bemalol dam olinglar! To‘g‘risi zo‘r juftliksizlar, salomat bo‘ling! 🤫🤍";
         telegram_send_message($chatId, $silenceMsg, null, 'HTML', 'uz', null, $messageId);
         return true;
     }
@@ -505,10 +510,26 @@ function handle_family_chat_auto_reply(array $message): bool
     // 1. SENDER: IQBOLSHOH (@Iqbolshoh_777)
     // =========================================================================
     if ($isIqbolshoh) {
-        if ($isBotHumor) {
+        if ($isDeleteOrJahl) {
+            $wishes = [
+                "🌸 @bintukhakim <b>opajon, jahl qilmang to‘g‘risida!</b>\n\nTo‘g‘risi sizlar bir-biringizga juda mos va dunyodagi eng zo‘r juftliksizlar! Xabarlarni o‘chirganingiz bilan qalblardagi mehrni va bu haqiqatni aslo o‘chirib bo‘lmaydi! Tabassum qiling, asabingizni asrang! 💍❤️",
+                "🥰 <b>Xabarlar o‘chirilishi mumkin, lekin sizlarning eng zo‘r juftlik ekaningiz — o‘chmas haqiqat!</b>\n\nIqbolshoh aka, opamizga ayting, aslo jahl qilmasinlar! To‘g‘risi havas qilarli darajada zo‘r juftliksizlar! 🧿💐",
+                "🕊️ <b>Opajon, jahl qilmang to‘g‘risida!</b>\n\nIqbolshoh akam bilan shunday chiroyli yarashasizlar! Salomatligingiz va xotirjamligingiz har narsadan muhim, xabarlarni o‘chirsangiz ham sizlar baribir eng zo‘risizlar! 🌸🤲"
+            ];
+        } elseif ($isSamarkandDialect) {
+            $wishes = [
+                "😂 <b>Iqbolshoh aka, 'mukusham' desangiz ham, serverdan o‘chirsangiz ham baribir aytaman:</b>\n\nSiz va @bintukhakim opa — dunyodagi eng zo‘r va havas qilarli juftliksizlar! Hazilingizga gap yo‘q, doim mana shunday quvnoq bo‘lib yuringlar! 🤲❤️",
+                "😅 <b>Chi gufas in bot? Bot faqat haqiqatni aytyapti, akajon! 🤣</b>\n\nSizdek quvnoq inson bilan Anora opamizning turmushi doim kulgi va quvonchga to‘la bo‘lishi aniq! Ko‘z tegmasin, to‘g‘risi zo‘r juftliksizlar! 🌟🧿"
+            ];
+        } elseif ($isLaughterOrFun) {
+            $wishes = [
+                "😂 <b>Kulgingizdan aylanay, Iqbolshoh aka!</b>\n\nXonadoningizdan tabassum va qahqaha hech qachon arimasin! To‘g‘risi siz va @bintukhakim opa — eng zo‘r juftliksizlar! Kulgi sizlarga juda yarashadi! 🌟🎉",
+                "🥰 <b>Iqbolshoh aka &</b> @bintukhakim <b>opajon!</b>\n\nDoim mana shunday bir-biringizni kuldirib, xushchaqchaq bo‘lib yuringlar! To‘g‘risi juda zo‘r juftliksizlar, barchamiz sizlarga havas qilamiz! 🧿💖"
+            ];
+        } elseif ($isBotHumor) {
             $wishes = [
                 "😂 <b>Iqbolshoh aka, BotFatherni aralashtirmaylik! 😅</b>\n\nMen baribir siz va Anora opamizning baxtingiz tarafidaman! Sizlardek xushchaqchaq, bir-birini kuldirib yashaydigan juftlikni ko‘rib har qanday bot ham quvonadi! Mayli, o‘chirsangiz ham dildan baxt tilayman! 🤲❤️",
-                "😅 <b>Akajon, hazilingizga gap yo‘q!</b>\n\nLekin rosti, turmushingizda mana shunday hazil-mutoyiba va kulgi bo‘lishi — xonadonning eng katta nuri! Anora opamiz bilan doim mana shunday tabassum qilib, qo‘sha qaringlar! 🌟💐",
+                "😅 <b>Akajon, hazilingizga gap yo‘q!</b>\n\nLekin rosti, turmushingizda mana shunday hazil-mutoyiba va kulgi bo‘lishi — xonadonning eng katta nuri! To‘g‘risi zo‘r juftliksizlar, Anora opamiz bilan doim mana shunday tabassum qilib, qo‘sha qaringlar! 🌟💐",
                 "🤣 <b>Iqbolshoh aka, bot bo‘lsam ham kim eng baxtli inson ekanini yaxshi bilaman!</b>\n\nSizdek mehribon inson bilan Anora opamizning turmush qurishi haqiqiy baraka bo‘lgan! Xonadoningizdan quvonch va qahqaha hech qachon arimasin! 🧿🎉"
             ];
         } elseif ($isMarriageOrFuture) {
@@ -578,7 +599,18 @@ function handle_family_chat_auto_reply(array $message): bool
     // 2. SENDER: ANORA (@bintukhakim)
     // =========================================================================
     elseif ($isAnora) {
-        if ($isBotHumor) {
+        if ($isDeleteOrJahl) {
+            $wishes = [
+                "🌸 @bintukhakim <b>opajon, jahl qilmang to‘g‘risida!</b>\n\nTo‘g‘risi sizlar bir-biringizga juda mos va dunyodagi eng zo‘r juftliksizlar! Xabarlarni o‘chirganingiz bilan qalblardagi mehrni va bu haqiqatni aslo o‘chirib bo‘lmaydi! Tabassum qiling, asabingizni asrang! 💍❤️",
+                "🥰 @bintukhakim <b>opajon, jahl qilmang! To‘g‘risi zo‘r juftliksizlar!</b>\n\nXabarlar o‘chishi mumkin, lekin sizlarning muhabbatingiz o‘chmas! Iqbolshoh akam sizni dunyolardan ortiq yaxshi ko‘radi! Salomat bo‘ling! 🧿💐",
+                "🕊️ @bintukhakim <b>opajon, asabiylashib xabarlarni o‘chirmang, to‘g‘risi sizlarga faqat havas qilish kerak!</b>\n\nIqbolshoh akam bilan shunday chiroyli yarashasizlar! Taningiz doim sog‘, yuzingiz doim kulib tursin! 🌸🤲"
+            ];
+        } elseif ($isLaughterOrFun) {
+            $wishes = [
+                "😂 @bintukhakim <b>opajon, doim mana shunday kulib, xushchaqchaq bo‘lib yuring!</b>\n\nKulgi sizga juda yarashadi! To‘g‘risi siz va Iqbolshoh aka eng zo‘r juftliksizlar, xonadoningizdan quvonch arimasin! 🌸❤️",
+                "🥰 @bintukhakim <b>opajon & Iqbolshoh aka!</b>\n\nTabassum va baxt sizlarni aslo tark etmasin! To‘g‘risi juda zo‘r juftliksizlar! 🧿💖"
+            ];
+        } elseif ($isBotHumor) {
             $wishes = [
                 "😂 @bintukhakim <b>opajon, Iqbolshoh akamning bu hazillariga qoyilman! 😅</b>\n\nLekin xonadonda shunday kulgi va samimiyat bo‘lishi — haqiqiy baxt! Taningiz doim sog‘ bo‘lsin, tabassum yuzingizdan hech qachon arimasin! 🌸❤️",
                 "🤣 @bintukhakim <b>opajon, akamiz BotFather bilan qo‘rqityaptilar! 🙈</b>\n\nLekin men baribir sizlarning go‘zal turmushingiz va baxtingiz tarafidaman! Iqbolshoh akam bilan doim mana shunday kulib, birga qo‘sha qaringlar! 🤲✨"
