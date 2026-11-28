@@ -281,6 +281,9 @@ function start_session(): void
             @mkdir($sessionDir, 0775, true);
         }
         session_save_path($sessionDir);
+        // Keep session files as long as the 30-day cookie; the PHP default (1440 s)
+        // garbage-collects them after 24 idle minutes and logs everyone out.
+        ini_set('session.gc_maxlifetime', (string) (86400 * 30));
         session_set_cookie_params([
             'lifetime' => 86400 * 30,
             'path' => '/',
