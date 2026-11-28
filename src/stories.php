@@ -24,6 +24,7 @@ function get_all_stories(): array
             'icon' => 'sparkles',
             'gradient' => 'linear-gradient(135deg, #059669 0%, #0d9488 100%)',
             'badge' => 'Oltin Sandiq',
+            'badge_en' => 'Golden Chest',
             'paragraphs' => [
                 [
                     'uz' => 'Qadim zamonda bir chol va uning mehribon qizi Zumrad yashagan ekan.',
@@ -83,6 +84,7 @@ function get_all_stories(): array
             'icon' => 'sun',
             'gradient' => 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
             'badge' => 'Birdamlik Yulduzi',
+            'badge_en' => 'Star of Unity',
             'paragraphs' => [
                 [
                     'uz' => 'Eski zamonda bir beozor eshak, xo‘roz, it va buqa do‘st bo‘lib yashashgan ekan.',
@@ -137,6 +139,7 @@ function get_all_stories(): array
             'icon' => 'award',
             'gradient' => 'linear-gradient(135deg, #d97706 0%, #b45309 100%)',
             'badge' => 'Saxovat Belgisi',
+            'badge_en' => 'Badge of Generosity',
             'paragraphs' => [
                 [
                     'uz' => 'Qishloqda bir kambag‘al dehqon va uning qo‘shnisi ochko‘z boy yashagan ekan.',
@@ -191,6 +194,7 @@ function get_all_stories(): array
             'icon' => 'zap',
             'gradient' => 'linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)',
             'badge' => 'Donolik Toji',
+            'badge_en' => 'Crown of Wisdom',
             'paragraphs' => [
                 [
                     'uz' => 'Bir kuni uzoq o‘lkalardan kelgan mag‘rur bir donishmand Afandi bilan bahslashmoqchi bo‘ldi.',

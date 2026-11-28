@@ -110,7 +110,7 @@ function t(string $uz, array $params = [], bool $escape = true): string
     static $dict = null;
     $text = $uz;
     if (is_en()) {
-        $dict ??= require __DIR__ . '/lang/en.php';
+        $dict ??= (require __DIR__ . '/lang/en.php') + (require __DIR__ . '/lang/en_extra.php');
         $text = $dict[$uz] ?? $dict[to_std_latin($uz)] ?? $uz;
     } else {
         $text = to_std_latin($text);

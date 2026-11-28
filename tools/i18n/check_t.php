@@ -1,7 +1,7 @@
 <?php
 // Lists t('...') literals in student-facing PHP files that have no English entry.
 $root = $argv[1];
-$dict = require "$root/src/lang/en.php";
+$dict = (require "$root/src/lang/en.php") + (require "$root/src/lang/en_extra.php");
 $total = 0;
 $files = array_merge(glob("$root/src/*.php"), glob("$root/src/views/*.php"), glob("$root/src/views/partials/*.php"));
 foreach ($files as $f) {

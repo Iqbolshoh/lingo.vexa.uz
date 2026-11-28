@@ -48,7 +48,7 @@
                                 <?= icon('book-open', 'ui-ico', 14) ?> <?= count($story['paragraphs']) ?> <?= t('ta matn qismi va audio talaffuz') ?>
                             </div>
                             <div class="story-tags-row">
-                                <span class="tag tag-gold"><?= icon('trophy', 'ui-ico', 14) ?> <?= e($story['badge']) ?></span>
+                                <span class="tag tag-gold"><?= icon('trophy', 'ui-ico', 14) ?> <?= e(is_en() ? ($story['badge_en'] ?? $story['badge']) : $story['badge']) ?></span>
                                 <span class="tag tag-emerald">+20 XP</span>
                             </div>
                         </div>
