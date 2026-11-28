@@ -75,14 +75,14 @@ function generate_og_profile_image(int $userId): string
     imagettftext($im, 20, 0, 85, 105, $cyan, $fontBold, "LINGOUZ  ·  O‘ZBEK TILINI O‘RGANISH PLATFORMASI");
 
     // Student Display Name
-    $displayName = to_new_latin($user['display_name']);
+    $displayName = to_std_latin($user['display_name']);
     if (mb_strlen($displayName) > 24) {
         $displayName = mb_substr($displayName, 0, 22) . '...';
     }
     imagettftext($im, 46, 0, 85, 200, $white, $fontBold, $displayName);
 
     // Subtitle / Level
-    $levelName = to_new_latin($user['language_level'] ?: 'A0 Boshlang‘ich');
+    $levelName = to_std_latin($user['language_level'] ?: 'A0 Boshlang‘ich');
     imagettftext($im, 22, 0, 85, 250, $muted, $fontReg, "O‘quvchi profili  |  Daraja: " . $levelName);
 
     // Stat Box 1: Streak
@@ -174,7 +174,7 @@ function generate_og_word_image(int $wordId): string
     imagettftext($im, 20, 0, 85, 105, $cyan, $fontBold, "LINGOUZ  ·  KUNLIK SO‘Z / WORD OF THE DAY");
 
     // Uzbek Word
-    $wordUz = to_new_latin($word['word_uz']);
+    $wordUz = to_std_latin($word['word_uz']);
     imagettftext($im, 56, 0, 85, 220, $gold, $fontBold, $wordUz);
 
     // Pronunciation
@@ -187,7 +187,7 @@ function generate_og_word_image(int $wordId): string
 
     // Example
     if (!empty($word['example'])) {
-        $example = to_new_latin($word['example']);
+        $example = to_std_latin($word['example']);
         imagettftext($im, 22, 0, 85, 430, $muted, $fontReg, "Misol: «" . $example . "»");
     }
 

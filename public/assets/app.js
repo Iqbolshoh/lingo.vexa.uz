@@ -259,7 +259,7 @@ function toUzbekCyrillic(text) {
     s = s.replace(/yu/gi, m => m[0] === 'Y' ? 'Ю' : 'ю');
     s = s.replace(/ya/gi, m => m[0] === 'Y' ? 'Я' : 'я');
     s = s.replace(/sh/gi, m => m[0] === 'S' ? 'Ш' : 'ш');
-    s = s.replace(/ch/gi, m => m[0] === 'C' ? 'Ч' : 'ç');
+    s = s.replace(/ch/gi, m => m[0] === 'C' ? 'Ч' : 'ч');
     s = s.replace(/ng/gi, m => m[0] === 'N' ? 'Нг' : 'нг');
     s = s.replace(/o['‘`ʻ’öÖ]/gi, m => (m[0] === 'O' || m[0] === 'Ö') ? 'Ў' : 'ў');
     s = s.replace(/g['‘`ʻ’ğĞ]/gi, m => (m[0] === 'G' || m[0] === 'Ğ') ? 'Ғ' : 'ғ');

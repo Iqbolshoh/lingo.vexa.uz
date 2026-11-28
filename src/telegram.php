@@ -139,7 +139,7 @@ function telegram_answer_callback(string $callbackQueryId, string $text = '', bo
 {
     $params = [
         'callback_query_id' => $callbackQueryId,
-        'text' => to_new_latin($text),
+        'text' => to_std_latin($text),
         'show_alert' => $showAlert,
     ];
     return telegram_api('answerCallbackQuery', $params);
@@ -157,7 +157,7 @@ function telegram_send_message(
     ?int $messageThreadId = null,
     ?int $replyToMessageId = null
 ): ?array {
-    $formattedText = $lang === 'uz' ? to_new_latin($text) : $text;
+    $formattedText = $lang === 'uz' ? to_std_latin($text) : $text;
     $params = [
         'chat_id' => $chatId,
         'text' => $formattedText,
@@ -206,7 +206,7 @@ function telegram_send_photo(
     string $lang = 'uz',
     ?int $messageThreadId = null
 ): ?array {
-    $formattedCaption = $lang === 'uz' ? to_new_latin($caption) : $caption;
+    $formattedCaption = $lang === 'uz' ? to_std_latin($caption) : $caption;
     $params = [
         'chat_id' => $chatId,
         'caption' => $formattedCaption,
@@ -236,8 +236,8 @@ function telegram_send_photo(
  */
 function telegram_send_poll(string|int $chatId, string $question, array $options, int $correctOptionId, string $explanation = '', string $lang = 'uz'): ?array
 {
-    $formattedQuestion = $lang === 'uz' ? to_new_latin($question) : $question;
-    $formattedOptions = array_map(fn ($opt) => $lang === 'uz' ? to_new_latin((string) $opt) : (string) $opt, array_values($options));
+    $formattedQuestion = $lang === 'uz' ? to_std_latin($question) : $question;
+    $formattedOptions = array_map(fn ($opt) => $lang === 'uz' ? to_std_latin((string) $opt) : (string) $opt, array_values($options));
 
     $params = [
         'chat_id' => $chatId,
@@ -248,7 +248,7 @@ function telegram_send_poll(string|int $chatId, string $question, array $options
         'is_anonymous' => false,
     ];
     if ($explanation !== '') {
-        $formattedExplanation = $lang === 'uz' ? to_new_latin($explanation) : $explanation;
+        $formattedExplanation = $lang === 'uz' ? to_std_latin($explanation) : $explanation;
         $params['explanation'] = mb_substr($formattedExplanation, 0, 200);
         $params['explanation_parse_mode'] = 'HTML';
     }

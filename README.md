@@ -14,7 +14,7 @@
 - **🗂 Aqlli 3D Flashcards Trenajyori:** Bo‘sh vaqtda so‘zlarni 3D kartochkalar yordamida tezkor takrorlash (`Space`, `←`, `→` boshqaruvi) va to‘g‘ri topilgan har bir so‘z uchun real XP ballari.
 - **🏆 O‘quvchilar Reytingi va Haftalik Liga (Leaderboard):** Top-3 Shohsupa (🥇 Oltin, 🥈 Kumush, 🥉 Bronza) va to‘liq o‘quvchilar yetakchilik jadvali.
 - **📱 PWA (Progressive Web App):** Brauzer panellarisiz smartfon (Android/iOS) va kompyuter ekraniga mustaqil mobil ilova sifatida o‘rnatib olish imkoniyati.
-- **🔡 Yangi O‘zbek Lotin Alifbosi:** Rasmiy islohot standarti bo‘yicha to‘liq moslashtirilgan (`Ö/ö`, `Ş/ş`, `Ç/ç`, `Ğ/ğ`).
+- **🔡 Yangi O‘zbek Lotin Alifbosi:** Rasmiy islohot standarti bo‘yicha to‘liq moslashtirilgan (`O‘/o‘`, `Sh/sh`, `Ch/ch`, `G‘/g‘`).
 - **🌐 Ikki Tilli Interfeys (UZ / EN):** O‘zbekcha va inglizcha to‘liq lokalizatsiya (`check_t.php` orqali 550+ kalit tekshirilgan).
 
 ---
@@ -41,7 +41,7 @@
 ├── src/                 # Ta’lim mantiqi, i18n, Yangi Lotin alifbosi va shablonlar:
 │   ├── handlers.php     # Controller / Web route handlers
 │   ├── bootstrap.php    # Ilova yordamchilari, CSRF va router
-│   ├── i18n.php         # Yangi Lotin alifbosi konvertori (Ö/ö, Ş/ş, Ç/ç, Ğ/ğ)
+│   ├── i18n.php         # Yangi Lotin alifbosi konvertori (O‘/o‘, Sh/sh, Ch/ch, G‘/g‘)
 │   ├── schema.php       # Baza sxemasi va ma'lumotlar
 │   ├── admin.php        # Administrator boshqaruv markazi
 │   └── views/           # UI shablonlari (Dashboard, Flashcards, Leaderboard, vb.)

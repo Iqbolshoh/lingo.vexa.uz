@@ -5,23 +5,14 @@
 
 ---
 
-## 📌 QAT’IY QOIDA: Yangi O‘zbek Lotin Alifbosi Standarti
+## 📌 QAT’IY QOIDA: Oddiy (amaldagi) o‘zbek lotin alifbosi
 
 > [!IMPORTANT]
-> Loyihada foydalanuvchiga ko‘rinadigan har qanday o‘zbekcha matn (UI, darslar, lug‘at, savollar, bildirishnomalar, tugmalar, placeholder'lar) kiritilayotganda yoki tahrirlanayotganda **QAT’IY** yangi o‘zbek lotin alifbosi standartiga amal qilinishi shart!
+> 2026-11-28 egasining qarori: "yangi alifbo" (ö, ğ, ş, ç) BEKOR qilindi. Saytda, botda va bazada faqat amaldagi alifbo: **o‘, g‘, sh, ch** (tutuq belgisi `‘`). ö/ğ/ş/ç ni qayta kiritmang.
 
-### Harf almashtirish qoidalari:
-- `O‘ / o‘` → `Ö / ö`
-- `Sh / sh` → `Ş / ş`
-- `Ch / ch` → `Ç / ç`
-- `G‘ / g‘` → `Ğ / ğ`
-
-### Asosiy qoidalar:
-1. **Foydalanuvchi interfeysi (UI):** Barcha ko‘rinadigan matnlar yangi standartda bo‘ladi.
-2. **Texnik daxlsizlik:** Dasturchi kodi, o‘zgaruvchilar, funksiyalar, marshrutlar (routes), SQL ustunlari va API kalitlari doimo toza **ingliz tilida (English)** yoziladi.
-3. **Qahramon (Mascot) nomi:** Rasmiy timsol nomi barcha joyda qat’iy faqat **«Lingo»** deb yuritiladi.
-
----
+- `to_std_latin()` / `to_std_latin_html()` (src/i18n.php) — xavfsizlik to‘ri: sahifa, bot va OG matnida tasodifan qolgan ö/ğ/ş/ç ni o‘/g‘/sh/ch ga qaytaradi.
+- Javob tekshirish, talaffuz va ovoz tanish (learning.php, app.js, lesson.js `norm`) ichida ö/ş — faqat solishtirish uchun ichki shakl, foydalanuvchiga ko‘rinmaydi.
+- Baza 11-28 qaytarildi (447 qator), zaxira: /root/backups/lingo_vexa_db-before-latin-revert-2026-11-28-1150.sql.gz
 
 ## 0. Tizim Arxitekturasi va Hozirgi Holati (100% Tayyor)
 

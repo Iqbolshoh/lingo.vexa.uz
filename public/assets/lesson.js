@@ -48,7 +48,7 @@
     const reading = document.getElementById('readingText');
     document.getElementById('toggleEn')?.addEventListener('click', (e) => {
         reading.classList.toggle('show-en');
-        e.currentTarget.lastChild.textContent = ' ' + (reading.classList.contains('show-en') ? L('Tarjimani yaşiriş') : L('Tarjimani körsatiş'));
+        e.currentTarget.lastChild.textContent = ' ' + (reading.classList.contains('show-en') ? L('Tarjimani yashirish') : L('Tarjimani ko‘rsatish'));
     });
     document.getElementById('readAll')?.addEventListener('click', () => {
         const lines = [...reading.querySelectorAll('.read-line')];
@@ -98,12 +98,12 @@
             const res = await fetch(`/lessons/${window.LESSON_ID}/game`, { method: 'POST', headers: { 'X-CSRF-Token': csrf } });
             const data = await res.json();
             if (out) out.textContent = data.coins_awarded > 0
-                ? L('+:n tanga hisobingizga qöşildi! Jami: :total.').replace(':n', data.coins_awarded).replace(':total', data.coins)
-                : L('Zör takrorlaş! Tangalar bu dars uçun avval berilgan.');
+                ? L('+:n tanga hisobingizga qo‘shildi! Jami: :total.').replace(':n', data.coins_awarded).replace(':total', data.coins)
+                : L('Zo‘r takrorlash! Tangalar bu dars uchun avval berilgan.');
         } catch (_) { /* offline: the banner still shows */ }
     });
 
-    // Typing helpers for ö / ğ / ş / ç.
+    // Typing helpers for o‘ / g‘ / sh / ch.
     document.addEventListener('click', (e) => {
         const key = e.target.closest('[data-char]');
         if (!key) return;
@@ -258,14 +258,14 @@
             let html = '';
             if (t.kind === 'listen') {
                 html = `<span class="ex-kind">${L('Tinglang')}</span><h3 class="ex-prompt">${L('Nima deyildi?')}</h3>
-                    <button type="button" class="listen-big" data-speak="${esc(t.item.word_uz)}" aria-label="${L('Tinglaş')}">${ICON_SPEAKER}</button>`;
+                    <button type="button" class="listen-big" data-speak="${esc(t.item.word_uz)}" aria-label="${L('Tinglash')}">${ICON_SPEAKER}</button>`;
             } else if (t.kind === 'speak') {
                 html = `<span class="ex-kind">${L('Talaffuz qiling')}</span>
                     <h3 class="ex-prompt">${L('«:word» — baland ovozda ayting').replace(':word', esc(t.item.word_uz))}</h3>
-                    <p class="ex-sub">${L('Inglizça:')} ${esc(t.item.word_en)}${t.item.pronunciation ? ' · [' + esc(t.item.pronunciation) + ']' : ''}</p>
+                    <p class="ex-sub">${L('Inglizcha:')} ${esc(t.item.word_en)}${t.item.pronunciation ? ' · [' + esc(t.item.pronunciation) + ']' : ''}</p>
                     <div style="text-align:center;margin-bottom:8px;">
                         <button type="button" class="btn btn-outline btn-sm" data-speak="${esc(t.item.word_uz)}" style="border-radius:99px;padding:6px 14px;">
-                            ${ICON_SPEAKER_SM} ${L('Töğri talaffuzni eşitiş')}
+                            ${ICON_SPEAKER_SM} ${L('To‘g‘ri talaffuzni eshitish')}
                         </button>
                     </div>
                     <button type="button" class="mic-big" id="btnPracticeMic" aria-label="${L('Mikrofon')}">
@@ -276,13 +276,13 @@
                         <div id="practiceSpeechResult"></div>
                     </div>`;
             } else if (t.kind === 'uz2en') {
-                html = `<span class="ex-kind">${L('Tarjima qiling')}</span><h3 class="ex-prompt">${L('«:word» — bu nima?').replace(':word', esc(t.item.word_uz))}</h3><p class="ex-sub">${L('Inglizça ma’nosini tanlang')}</p>`;
+                html = `<span class="ex-kind">${L('Tarjima qiling')}</span><h3 class="ex-prompt">${L('«:word» — bu nima?').replace(':word', esc(t.item.word_uz))}</h3><p class="ex-sub">${L('Inglizcha ma’nosini tanlang')}</p>`;
             } else if (t.kind === 'en2uz') {
-                html = `<span class="ex-kind">${L('Özbekça toping')}</span><h3 class="ex-prompt">${esc(t.item.word_en)}</h3><p class="ex-sub">${L('Özbekça qanday böladi?')}</p>`;
+                html = `<span class="ex-kind">${L('O‘zbekcha toping')}</span><h3 class="ex-prompt">${esc(t.item.word_en)}</h3><p class="ex-sub">${L('O‘zbekcha qanday bo‘ladi?')}</p>`;
             } else {
-                html = `<span class="ex-kind">${L('Yozing')}</span><h3 class="ex-prompt">${esc(t.item.word_en)}</h3><p class="ex-sub">${L('Özbekça yozing')}</p>
+                html = `<span class="ex-kind">${L('Yozing')}</span><h3 class="ex-prompt">${esc(t.item.word_en)}</h3><p class="ex-sub">${L('O‘zbekcha yozing')}</p>
                     <input class="fill-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L('Javob…')}">
-                    <div class="char-keys"><button type="button" data-char="ö">ö</button><button type="button" data-char="ğ">ğ</button><button type="button" data-char="ş">ş</button><button type="button" data-char="ç">ç</button></div>`;
+                    <div class="char-keys"><button type="button" data-char="o‘">o‘</button><button type="button" data-char="g‘">g‘</button></div>`;
             }
             if (t.options) {
                 html += '<div class="ex-options">' + t.options.map((o, i) =>
@@ -312,8 +312,8 @@
                 const checker = window.speechChecker;
 
                 if (!checker || !checker.isSupported) {
-                    statusLbl.innerHTML = '<span style="color:#b91c1c;">' + L('Brauzeringiz ovoz tanishni qöllab-quvvatlamaydi. Yozib topshirishingiz mumkin:') + '</span>';
-                    resultBox.innerHTML = `<input class="fill-input" type="text" style="margin-top:10px;" placeholder="${L('Sözni yozing…')}">`;
+                    statusLbl.innerHTML = '<span style="color:#b91c1c;">' + L('Brauzeringiz ovoz tanishni qo‘llab-quvvatlamaydi. Yozib topshirishingiz mumkin:') + '</span>';
+                    resultBox.innerHTML = `<input class="fill-input" type="text" style="margin-top:10px;" placeholder="${L('So‘zni yozing…')}">`;
                     const inp = resultBox.querySelector('input');
                     inp.addEventListener('input', () => { current = inp.value; btn.disabled = inp.value.trim() === ''; });
                     inp.focus();
@@ -340,13 +340,13 @@
                                 const isOk = evalRes.ok;
 
                                 resultBox.innerHTML = `
-                                    <div class="speech-transcript-box">${L('Eşitildi:')} «${esc(primary)}»</div>
+                                    <div class="speech-transcript-box">${L('Eshitildi:')} «${esc(primary)}»</div>
                                     <br>
                                     <span class="speech-score-badge ${isOk ? 'speech-score-pass' : 'speech-score-retry'}">
-                                        ${evalRes.score}% ${L('moslik')} ${isOk ? '🎉 (' + L('Ajoyib!') + ')' : '🤔 (' + L('Qayta urinib köring') + ')'}
+                                        ${evalRes.score}% ${L('moslik')} ${isOk ? '🎉 (' + L('Ajoyib!') + ')' : '🤔 (' + L('Qayta urinib ko‘ring') + ')'}
                                     </span>
                                 `;
-                                statusLbl.textContent = isOk ? L('Javobingiz qabul qilindi!') : L('Qayta aytish uçun mikrofonni yana bosing');
+                                statusLbl.textContent = isOk ? L('Javobingiz qabul qilindi!') : L('Qayta aytish uchun mikrofonni yana bosing');
                                 btn.disabled = false;
                                 if (isOk) {
                                     fx.click();
@@ -358,8 +358,8 @@
                             onError: (err) => {
                                 micBtn.classList.remove('is-recording');
                                 statusLbl.textContent = err.error === 'no-speech'
-                                    ? L('Ovoz eşitilmadi. Mikrofonni bosib qayta gapiring.')
-                                    : L('Xatolik yuz berdi. Qayta urinib köring.');
+                                    ? L('Ovoz eshitilmadi. Mikrofonni bosib qayta gapiring.')
+                                    : L('Xatolik yuz berdi. Qayta urinib ko‘ring.');
                             },
                             onEnd: (hasResult) => {
                                 micBtn.classList.remove('is-recording');
@@ -377,8 +377,8 @@
             const pct = Math.round(right / tasks.length * 100);
             body.innerHTML = `<div class="ex-done">
                 <div class="ex-done-owl"></div>
-                <div class="big">${pct >= 80 ? L('Barakalla!') : L('Yaxşi harakat!')}</div>
-                <p class="muted">${L(':score / :total töğri').replace(':score', right).replace(':total', tasks.length)}. ${pct >= 80 ? L('Endi yakuniy testga tayyorsiz!') : L('Luğatni yana bir körib, qayta urinib köring.')}</p>
+                <div class="big">${pct >= 80 ? L('Barakalla!') : L('Yaxshi harakat!')}</div>
+                <p class="muted">${L(':score / :total to‘g‘ri').replace(':score', right).replace(':total', tasks.length)}. ${pct >= 80 ? L('Endi yakuniy testga tayyorsiz!') : L('Lug‘atni yana bir ko‘rib, qayta urinib ko‘ring.')}</p>
             </div>`;
             const big = practiceOwl ? practiceOwl.cloneNode(true) : null;
             if (big) {
@@ -396,7 +396,7 @@
             }
             foot.classList.remove('is-right', 'is-wrong');
             feedback.innerHTML = '';
-            btn.textContent = L('Yana maşq qiliş');
+            btn.textContent = L('Yana mashq qilish');
             btn.disabled = false;
             mode = 'restart';
         };
@@ -416,8 +416,8 @@
             });
             foot.classList.add(ok ? 'is-right' : 'is-wrong');
             feedback.innerHTML = ok
-                ? `<span>${L('Barakalla! Töğri.')} ${evalResult ? '<small>(' + evalResult.score + '% ' + L('moslik') + ')</small>' : ''}</span>`
-                : `<span>${L('Töğri javob:')} ${esc(t.answer)}<small>${esc(t.item.word_uz)} — ${esc(t.item.word_en)}</small></span>`;
+                ? `<span>${L('Barakalla! To‘g‘ri.')} ${evalResult ? '<small>(' + evalResult.score + '% ' + L('moslik') + ')</small>' : ''}</span>`
+                : `<span>${L('To‘g‘ri javob:')} ${esc(t.answer)}<small>${esc(t.item.word_uz)} — ${esc(t.item.word_en)}</small></span>`;
             if (ok) {
                 if (typeof fx.correct === 'function') fx.correct(); else fx.coin();
                 if (typeof window.showFloatingXP === 'function') {
@@ -432,12 +432,12 @@
             }
             window.Owl && Owl.play(practiceOwl, ok ? 'success' : 'mistake', 1800);
             speak(t.item.word_uz);
-            btn.textContent = L('Davom etiş');
+            btn.textContent = L('Davom etish');
             mode = 'next';
         });
 
         render();
     } else if (practice) {
-        practice.querySelector('.ex-body').innerHTML = '<div class="empty">' + L('Maşq uçun kamida 2 ta söz kerak.') + '</div>';
+        practice.querySelector('.ex-body').innerHTML = '<div class="empty">' + L('Mashq uchun kamida 2 ta so‘z kerak.') + '</div>';
     }
 })();

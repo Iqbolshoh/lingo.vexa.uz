@@ -107,7 +107,7 @@ class LingoPDO extends PDO
     }
 }
 
-const LINGO_ASSET_VERSION = 1795356001;
+const LINGO_ASSET_VERSION = 1795866747;
 
 function redis_client(): ?Redis
 {
@@ -458,12 +458,12 @@ function render(string $view, array $data = []): void
         require $layoutPath;
         $html = ob_get_clean();
         if (locale() === 'uz') {
-            $html = to_new_latin_html($html);
+            $html = to_std_latin_html($html);
         }
         echo $html;
     } else {
         if (locale() === 'uz') {
-            $content = to_new_latin_html($content);
+            $content = to_std_latin_html($content);
         }
         echo $content;
     }
