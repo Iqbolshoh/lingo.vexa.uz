@@ -1,4 +1,5 @@
-<div class="container adm">
+<link rel="stylesheet" href="/assets/pages-admin.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/pages-admin.css') ?>">
+<div class="container adm adm-x">
     <?php require __DIR__ . '/_side.php'; ?>
     <main class="adm-main">
         <div class="adm-head">
@@ -75,7 +76,7 @@
                         <td><?= e($a['lesson_title']) ?></td>
                         <td><span class="heat heat-<?= mastery_label((int) $a['percent'])[1] ?>"><?= (int) $a['percent'] ?>%</span> <span class="t-sub"><?= (int) $a['score'] ?>/<?= (int) $a['total'] ?></span></td>
                         <td>+<?= (int) $a['xp_earned'] ?></td>
-                        <td class="t-sub"><?= e(substr((string) $a['created_at'], 0, 16)) ?></td>
+                        <td class="t-sub t-nowrap"><?= e(substr((string) $a['created_at'], 0, 16)) ?></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>

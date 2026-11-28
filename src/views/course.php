@@ -1,5 +1,6 @@
 <?php $c = $state['course']; $done = $state['total'] > 0 && $state['completed'] === $state['total']; ?>
-<div class="pg">
+<link rel="stylesheet" href="/assets/pages-learn.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-learn.css') ?>">
+<div class="pg pl-course">
     <div class="container">
         <section class="pg-hero theme-<?= e($c['theme']) ?>">
             <div class="hero-split">

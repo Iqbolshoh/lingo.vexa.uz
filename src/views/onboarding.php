@@ -9,7 +9,8 @@ $steps = [
     [t('Kuniga qancha vaqt ajratasiz?'), t('Har kuni oz-ozdan — eng to‘g‘ri yo‘l. Keyin o‘zgartirsa bo‘ladi.'), 'encourage'],
 ];
 ?>
-<div class="pg onb">
+<link rel="stylesheet" href="/assets/pages-learn.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-learn.css') ?>">
+<div class="pg onb pl-onb">
     <div class="container pg-narrow">
         <form method="POST" action="/onboarding" id="onbForm" class="onb-card">
             <?= csrf_field() ?>

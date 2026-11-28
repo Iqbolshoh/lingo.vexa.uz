@@ -2,7 +2,8 @@
 $passScore = (int) $lesson['passing_score'];
 $passed = $result['passed'];
 ?>
-<div class="pg">
+<link rel="stylesheet" href="/assets/pages-learn.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-learn.css') ?>">
+<div class="pg pl-result">
     <div class="container pg-narrow">
         <section class="pg-hero result-hero <?= $passed ? '' : 'theme-gold' ?>">
             <span class="hero-chip"><?= icon($passed ? 'trophy' : 'sparkles', '', 14) ?> <?= e(loc($lesson, 'title')) ?></span>
@@ -41,7 +42,7 @@ $passed = $result['passed'];
             <div class="review-list">
                 <?php foreach ($result['details'] as $i => $d): ?>
                     <div class="review-item <?= $d['is_correct'] ? '' : 'is-wrong' ?>">
-                        <span class="mark"><?= $d['is_correct'] ? icon('check-circle', '', 18) : icon('rotate-cw', '', 16) ?></span>
+                        <span class="mark"><?= $d['is_correct'] ? icon('check-circle', '', 18) : icon('x-circle', '', 18) ?></span>
                         <div>
                             <h4><?= $i + 1 ?>. <?= e(is_en() && !empty($d['prompt_en']) ? $d['prompt_en'] : $d['prompt']) ?></h4>
                             <?php if (!empty($d['prompt_en']) && ($d['type'] ?? '') === 'build' && !is_en()): ?><div class="small muted"><?= e($d['prompt_en']) ?></div><?php endif; ?>
@@ -78,7 +79,4 @@ document.addEventListener('DOMContentLoaded', function() {
     if (typeof window.SoundFX !== 'undefined') window.SoundFX.encourage();
 });
 </script>
-<?php endif; ?>
-<?php if ($passed): ?>
-<script>document.addEventListener('DOMContentLoaded', () => { if (typeof triggerConfetti === 'function') triggerConfetti(); if (typeof SoundFX !== 'undefined') SoundFX.fanfare(); });</script>
 <?php endif; ?>

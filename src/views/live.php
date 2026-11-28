@@ -1,6 +1,7 @@
-<div class="live-page">
+<link rel="stylesheet" href="/assets/pages-student.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-student.css') ?>">
+<div class="live-page ps-live">
     <div class="container">
-        <div class="live-header-banner">
+        <div class="live-header-banner pg-hero">
             <span class="live-pill"><?= icon('video', '', 14) ?> <?= t('JONLI EFIR VA NUTQIY AMALIYOT') ?></span>
             <h1><?= t('Zoom Live Speaking Room') ?></h1>
             <p><?= t('Ustoz va boshqa o‘quvchilar bilan o‘zbek tilida jonli muloqot. Vaqt Toshkent, Yevropa va AQSh bo‘yicha ko‘rsatiladi.') ?></p>

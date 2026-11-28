@@ -1,5 +1,6 @@
 <?php $labels = ['pending' => 'Yangi', 'contacted' => 'Bog‘lanildi', 'approved' => 'Qabul qilindi', 'rejected' => 'Rad etildi']; ?>
-<div class="container adm">
+<link rel="stylesheet" href="/assets/pages-admin.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/pages-admin.css') ?>">
+<div class="container adm adm-x">
     <?php require __DIR__ . '/_side.php'; ?>
     <main class="adm-main">
         <div class="adm-head">
@@ -23,8 +24,8 @@
                         <td><span class="t-title"><?= e($en['parent_name']) ?></span><div class="t-sub"><a href="mailto:<?= e($en['parent_email']) ?>"><?= e($en['parent_email']) ?></a><?= $en['parent_phone'] ? ' · ' . e($en['parent_phone']) : '' ?></div></td>
                         <td><?= e($en['child_name']) ?><div class="t-sub"><?= e($en['child_age']) ?> yosh · <?= e($en['language_level']) ?></div></td>
                         <td class="t-sub"><?= e($en['timezone']) ?></td>
-                        <td class="t-sub" style="max-width:220px"><?= e($en['notes']) ?></td>
-                        <td class="t-sub"><?= e(substr((string) $en['created_at'], 0, 10)) ?></td>
+                        <td class="t-sub t-notes"><?= e($en['notes']) ?></td>
+                        <td class="t-sub t-nowrap"><?= e(substr((string) $en['created_at'], 0, 10)) ?></td>
                         <td>
                             <form method="POST" action="/admin/enrollments/status" class="inline-form">
                                 <?= csrf_field() ?>

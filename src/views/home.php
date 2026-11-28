@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="/assets/pages-public.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-public.css') ?>">
+<div class="pp-home">
 <section class="hero-section registon-hero">
     <div class="registon-pattern-overlay"></div>
     <div class="container hero-inner">
@@ -119,7 +121,7 @@
         <div class="problem-solution-grid">
             <div class="card-problem">
                 <div class="card-icon red-icon">
-                    <?= icon('shield-check', '', 32) ?>
+                    <?= icon('x-circle', '', 28) ?>
                 </div>
                 <h3><?= t('Eski an’anaviy usul') ?></h3>
                 <ul class="comparison-list">
@@ -132,7 +134,7 @@
 
             <div class="card-solution">
                 <div class="card-icon green-icon">
-                    <?= icon('check-circle', '', 32) ?>
+                    <?= icon('check-circle', '', 28) ?>
                 </div>
                 <h3><?= t('LingoUz zamonaviy yechimi') ?></h3>
                 <ul class="comparison-list">
@@ -262,7 +264,7 @@
     <div class="container">
         <div class="section-header text-center">
             <span class="section-tag"><?= t('SAVOL-JAVOBLAR') ?></span>
-            <h2 class="section-title">Ko‘p beriladigan savollar</h2>
+            <h2 class="section-title"><?= t('Ko‘p beriladigan savollar') ?></h2>
         </div>
 
         <div class="faq-list">
@@ -322,13 +324,14 @@
 <!-- Boshlash va ro‘yxatdan o‘tish -->
 <section class="section section-cta">
     <div class="container text-center">
-        <div class="registon-portal-card" style="max-width: 680px; margin: 0 auto; padding: 48px 24px;">
+        <div class="registon-portal-card pp-cta-card">
             <span class="section-tag tag-white"><?= t('BOSHLASH') ?></span>
-            <h2 class="title-white" style="margin: 14px 0 10px;"><?= t('O‘zbek tilini bugunoq o‘rganishni boshlang!') ?></h2>
-            <p class="desc-white" style="margin-bottom: 24px;"><?= t('Bepul hisob yarating va birinchi interaktiv darsingizga hoziroq kiring.') ?></p>
+            <h2 class="title-white"><?= t('O‘zbek tilini bugunoq o‘rganishni boshlang!') ?></h2>
+            <p class="desc-white"><?= t('Bepul hisob yarating va birinchi interaktiv darsingizga hoziroq kiring.') ?></p>
             <a href="/register" class="btn btn-accent btn-xl">
                 <?= icon('arrow-right', '', 20) ?> <?= t('Ro‘yxatdan o‘tish') ?>
             </a>
         </div>
     </div>
 </section>
+</div>

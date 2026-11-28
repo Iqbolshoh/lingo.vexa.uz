@@ -1,4 +1,5 @@
-<div class="container adm">
+<link rel="stylesheet" href="/assets/pages-admin.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/pages-admin.css') ?>">
+<div class="container adm adm-x">
     <?php require __DIR__ . '/_side.php'; ?>
     <main class="adm-main">
         <div class="adm-head">
@@ -13,7 +14,7 @@
             </div>
         </div>
         <div class="tbl-wrap">
-            <table class="tbl gradebook">
+            <table class="tbl tbl-narrow gradebook">
                 <thead>
                     <tr>
                         <th class="col-index">#</th><th>O‘quvchi</th>

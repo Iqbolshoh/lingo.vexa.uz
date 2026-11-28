@@ -27,3 +27,11 @@ $items = [
         <a href="/dashboard"><?= icon('arrow-left', '', 18) ?> O‘quvchi ko‘rinishi</a>
     </nav>
 </aside>
+<script>
+(function () {
+    // On narrow screens the menu is a sideways scroller: bring the current section into view.
+    var nav = document.currentScript.previousElementSibling.querySelector('.adm-nav');
+    var on = nav && nav.querySelector('a.is-active');
+    if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft += on.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - on.offsetWidth) / 2;
+})();
+</script>

@@ -7,7 +7,8 @@ $tabs = [
 ];
 $base = '/admin/lessons/' . (int) $lesson['id'];
 ?>
-<div class="container adm">
+<link rel="stylesheet" href="/assets/pages-admin.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/pages-admin.css') ?>">
+<div class="container adm adm-x">
     <?php require __DIR__ . '/_side.php'; ?>
     <main class="adm-main">
         <div class="adm-head">
@@ -108,8 +109,8 @@ $base = '/admin/lessons/' . (int) $lesson['id'];
                 <form id="qmove-<?= (int) $q['id'] ?>" method="POST" action="<?= $base ?>/questions/<?= (int) $q['id'] ?>/move" hidden><?= csrf_field() ?></form>
                 <form id="qdel-<?= (int) $q['id'] ?>" method="POST" action="<?= $base ?>/questions/<?= (int) $q['id'] ?>/delete" onsubmit="return confirm('Savol o‘chirilsinmi?')" hidden><?= csrf_field() ?></form>
             <?php endforeach; ?>
-            <details class="q-admin" <?= $questions ? '' : 'open' ?> style="border-style:dashed">
-                <summary><span class="q-no">+</span><span class="q-text"><strong>Yangi savol qo‘shish</strong><span class="t-sub">Variant, tinglash, gap tuzish yoki yozish</span></span></summary>
+            <details class="q-admin q-add" <?= $questions ? '' : 'open' ?>>
+                <summary><span class="q-no"><?= icon('plus-square', '', 16) ?></span><span class="q-text"><strong>Yangi savol qo‘shish</strong><span class="t-sub">Variant, tinglash, gap tuzish yoki yozish</span></span></summary>
                 <div class="q-body">
                     <form method="POST" action="<?= $base ?>/questions">
                         <?= csrf_field() ?>
@@ -122,7 +123,7 @@ $base = '/admin/lessons/' . (int) $lesson['id'];
         <?php else: ?>
             <div class="grid-2" style="align-items:start">
                 <div class="tbl-wrap">
-                    <table class="tbl">
+                    <table class="tbl tbl-narrow">
                         <thead><tr><th class="col-index">#</th><th>O‘quvchi</th><th>Eng yaxshi</th><th>Urinish</th><th>Holat</th></tr></thead>
                         <tbody>
                         <?php if (!$results): ?><tr><td colspan="5" class="empty">Hali hech kim test topshirmagan.</td></tr><?php endif; ?>

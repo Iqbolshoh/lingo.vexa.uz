@@ -1,0 +1,302 @@
+/* ==========================================================================
+   LingoUz public pages polish (2026-11-28): home, login/register, privacy,
+   parent tips, 404. Every rule is scoped under a page wrapper
+   (.pp-home, .pp-auth, .pp-legal, .pp-tips, .pp-404).
+   Reuses tokens from style.css / app-v3.css (--lapis-*, --gold-*, --girih-gold).
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- Home --- */
+
+/* Hero word card: the two voice buttons touched each other once they wrapped */
+.pp-home .card-audio-action { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+/* Problem / solution: icon in a soft tile like the rest of the page */
+.pp-home .card-icon {
+    width: 52px; height: 52px; border-radius: 16px;
+    display: grid; place-items: center; margin-bottom: 18px;
+}
+.pp-home .card-icon.red-icon { background: #ffe4e8; color: #be123c; }
+.pp-home .card-icon.green-icon { background: #dff1fc; color: var(--lapis, #0369a1); }
+.pp-home .card-problem h3, .pp-home .card-solution h3 { color: var(--ink, #0f2742); }
+.pp-home .comparison-list li { padding-left: 28px; line-height: 1.55; }
+.pp-home .card-problem li::before,
+.pp-home .card-solution li::before {
+    content: ""; top: 3px; left: 0; width: 18px; height: 18px; border-radius: 50%;
+    background-repeat: no-repeat; background-position: center; background-size: 12px;
+}
+.pp-home .card-problem li::before {
+    background-color: #ffe4e8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23be123c' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+}
+.pp-home .card-solution li::before {
+    background-color: #dff1fc;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230369a1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+/* Pronunciation demo: the heading used the body font, cards looked flat */
+.pp-home .demo-header h2 {
+    font-family: var(--font-heading); font-size: 32px; line-height: 1.2;
+    color: var(--ink, #0f2742); margin: 4px 0 8px;
+}
+.pp-home .demo-header p { color: var(--ink-soft, #4a6380); }
+.pp-home .registon-mosaic-box { position: relative; overflow: hidden; isolation: isolate; }
+.pp-home .registon-mosaic-box::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: var(--girih-gold); background-size: 64px 64px; opacity: .12;
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent 55%);
+    mask-image: linear-gradient(180deg, #000, transparent 55%);
+}
+.pp-home .vocab-demo-card {
+    border: 1px solid var(--line, #e3ebf3); border-radius: 18px;
+    box-shadow: var(--sh-card); display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.pp-home .vocab-demo-card:hover, .pp-home .vocab-demo-card:focus-visible {
+    border-color: #7dd3fc; box-shadow: var(--sh-pop); outline: none;
+}
+.pp-home .vocab-demo-card .vocab-en { flex: 1; }
+.pp-home .vocab-demo-card .btn-play-voice { margin-top: 8px; }
+
+/* FAQ: the "+" sign turns into a round button that rotates when open */
+.pp-home .faq-toggle {
+    flex: none; width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; margin-left: 14px;
+    background: var(--lapis-50, #eef7fd); color: var(--lapis, #0369a1);
+    font-size: 20px; font-weight: 700; line-height: 1; transition: transform .2s, background .2s;
+}
+.pp-home .faq-item[open] .faq-toggle { transform: rotate(45deg); background: #fde68a; color: #92400e; }
+.pp-home .faq-item[open] { border-color: #bae6fd; box-shadow: var(--sh-card); }
+
+/* Final call to action: girih ornament, no lone orange stripe on top */
+.pp-home .pp-cta-card {
+    position: relative; overflow: hidden; isolation: isolate;
+    max-width: 720px; margin: 0 auto; padding: 52px 32px; border-top: 0; border-radius: 28px;
+    background:
+        radial-gradient(520px 260px at 90% -10%, rgba(14, 165, 233, .45), transparent 60%),
+        radial-gradient(460px 240px at 0% 120%, rgba(245, 158, 11, .28), transparent 60%),
+        linear-gradient(150deg, var(--lapis-900, #072c46) 0%, var(--lapis-800, #0c4a6e) 55%, #075985 100%);
+    box-shadow: 0 24px 50px rgba(7, 44, 70, .25);
+}
+.pp-home .pp-cta-card::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: var(--girih-gold); background-size: 64px 64px; opacity: .1;
+}
+.pp-home .pp-cta-card .tag-white { background: rgba(255, 255, 255, .1); border: 1px solid rgba(251, 191, 36, .45); color: #fde68a; }
+.pp-home .pp-cta-card .title-white { margin: 16px 0 10px; line-height: 1.2; }
+.pp-home .pp-cta-card .desc-white { margin-bottom: 26px; color: #cde6f6; }
+
+@media (max-width: 640px) {
+    /* Eight tall cards in one column were a long scroll: icon left, text right */
+    .pp-home .feature-box {
+        display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px;
+        align-items: start; padding: 16px;
+    }
+    .pp-home .feature-box .stat-ico { grid-row: span 2; margin-bottom: 0; }
+    .pp-home .feature-box h3 { font-size: 17px; margin-top: 2px; }
+    .pp-home .feature-trio { gap: 12px; }
+
+    .pp-home .registon-mosaic-box { padding: 28px 16px; }
+    .pp-home .demo-header h2 { font-size: 25px; }
+    .pp-home .vocab-interactive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .pp-home .vocab-demo-card { padding: 16px 10px; }
+    .pp-home .vocab-demo-card .vocab-word { font-size: 17px; }
+    .pp-home .vocab-demo-card .vocab-en { font-size: 13px; }
+
+    .pp-home .card-problem, .pp-home .card-solution { padding: 24px 20px; }
+    .pp-home .pp-cta-card { padding: 36px 20px; border-radius: 24px; }
+    .pp-home .pp-cta-card .title-white { font-size: 27px; }
+    .pp-home .pp-cta-card .btn-xl { width: 100%; justify-content: center; }
+}
+
+/* ----------------------------------------------------- Login / Register --- */
+
+.pp-auth { padding: 48px 0 80px; }
+.pp-auth .auth-card {
+    position: relative; overflow: hidden; padding: 0;
+    border: 1px solid var(--line, #e3ebf3); border-radius: 28px;
+    box-shadow: var(--sh-pop);
+}
+.pp-auth.pp-auth-wide .auth-card { max-width: 520px; }
+
+/* Header becomes the lapis + girih band used across the site */
+.pp-auth .auth-header {
+    position: relative; isolation: isolate; margin: 0; padding: 30px 28px 28px;
+    color: #fff;
+    background:
+        radial-gradient(420px 200px at 95% -20%, rgba(14, 165, 233, .5), transparent 60%),
+        radial-gradient(360px 200px at 0% 130%, rgba(245, 158, 11, .3), transparent 60%),
+        linear-gradient(150deg, var(--lapis-900, #072c46) 0%, var(--lapis-800, #0c4a6e) 55%, #075985 100%);
+}
+.pp-auth .auth-header::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: var(--girih-gold); background-size: 64px 64px; opacity: .1;
+}
+.pp-auth .pp-auth-mascot {
+    width: 112px; height: 112px; margin: 0 auto 10px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: radial-gradient(circle, rgba(255, 255, 255, .18), rgba(255, 255, 255, .04) 70%);
+    border: 2px solid rgba(251, 191, 36, .55);
+}
+.pp-auth .auth-header h1 { color: #fff; font-size: 27px; line-height: 1.2; margin-bottom: 6px; }
+.pp-auth .auth-header p { color: #cde6f6; }
+
+.pp-auth .auth-form, .pp-auth .pp-session-box { margin-left: 32px; margin-right: 32px; }
+.pp-auth .auth-form { padding-top: 26px; }
+.pp-auth .auth-footer { margin: 24px 32px 0; padding: 18px 0 26px; }
+.pp-auth .auth-footer a { font-weight: 700; }
+
+.pp-auth .form-group label { color: var(--ink, #0f2742); }
+.pp-auth .form-group input,
+.pp-auth .form-group select {
+    min-height: 48px; border-radius: 14px; background: var(--sunken, #f3f7fb);
+    border: 1.5px solid var(--line, #e3ebf3); color: var(--ink, #0f2742);
+    transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.pp-auth .form-group input:focus,
+.pp-auth .form-group select:focus {
+    background: #fff; border-color: var(--lapis, #0369a1);
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, .15); outline: none;
+}
+/* Native selects looked like browser defaults: own chevron */
+.pp-auth .form-group select {
+    -webkit-appearance: none; appearance: none; padding-right: 42px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%230369a1' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; background-size: 18px;
+}
+.pp-auth .btn-block { min-height: 52px; margin-top: 4px; }
+
+/* "You are already signed in" box */
+.pp-auth .pp-session-box {
+    margin-top: 22px; padding: 16px; border-radius: 16px; text-align: center;
+    background: var(--lapis-50, #eef7fd); border: 1.5px solid #bae6fd;
+}
+.pp-auth .pp-session-text {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--lapis, #0369a1); font-weight: 700; font-size: 14px;
+}
+.pp-auth .pp-session-actions { margin-top: 12px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+    .pp-auth { padding: 24px 0 56px; }
+    .pp-auth .auth-card { border-radius: 24px; }
+    .pp-auth .auth-header { padding: 24px 18px 22px; }
+    .pp-auth .auth-header h1 { font-size: 23px; }
+    .pp-auth .pp-auth-mascot { width: 96px; height: 96px; }
+    .pp-auth .pp-auth-mascot svg, .pp-auth .pp-auth-mascot img { width: 80px; height: 80px; }
+    .pp-auth .auth-form, .pp-auth .pp-session-box { margin-left: 18px; margin-right: 18px; }
+    .pp-auth .auth-footer { margin: 22px 18px 0; }
+    .pp-auth .form-row { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* -------------------------------------------------- Privacy / Parent tips --- */
+
+.pp-legal { padding: 28px 0 72px; }
+.pp-legal .pp-legal-hero { max-width: 960px; margin: 0 auto; padding: 36px 40px 64px; }
+.pp-legal .pp-legal-hero h1 { color: #fff; font-size: 36px; margin: 14px 0 10px; max-width: 760px; }
+.pp-legal .pp-legal-meta {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: #a8cbe3; font-size: 14px; margin: 0;
+}
+.pp-legal .pp-legal-meta svg { color: #fde68a; }
+.pp-legal .pp-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+.pp-legal .pp-hero-owl {
+    width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle, rgba(255, 255, 255, .18), rgba(255, 255, 255, .04) 70%);
+    border: 2px solid rgba(251, 191, 36, .5);
+}
+
+/* Content card overlaps the hero band */
+.pp-legal .legal-card {
+    position: relative; max-width: 900px; margin: -36px auto 0;
+    border: 1px solid var(--line, #e3ebf3); border-radius: 24px;
+    box-shadow: var(--sh-pop); padding: 40px 48px;
+}
+.pp-legal .legal-content > h3:first-child { margin-top: 0; }
+.pp-legal .legal-content h3 { color: var(--ink, #0f2742); }
+.pp-legal .legal-content ul { padding-left: 22px; }
+.pp-legal .legal-content li { margin-bottom: 6px; }
+.pp-legal .legal-content li::marker { color: var(--gold-accent, #f59e0b); }
+.pp-legal .pp-mail { font-weight: 700; color: var(--lapis, #0369a1); text-decoration: underline; text-underline-offset: 3px; }
+.pp-legal .pp-legal-actions {
+    margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line, #e3ebf3);
+    display: flex; gap: 12px; flex-wrap: wrap;
+}
+
+/* Tips: section titles + tone cards with an icon tile (were inline-styled
+   boxes in five unrelated colours with uneven top/bottom padding) */
+.pp-tips .pp-tips-title {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--font-heading); font-size: 24px; line-height: 1.25;
+    color: var(--ink, #0f2742); margin: 0 0 18px;
+}
+.pp-tips .pp-tips-title-2 { margin-top: 36px; padding-top: 30px; border-top: 1px dashed var(--line, #e3ebf3); }
+.pp-tips .pp-tips-title-ico {
+    flex: none; width: 42px; height: 42px; border-radius: 13px;
+    display: grid; place-items: center; background: var(--tone-bg); color: var(--tone);
+}
+.pp-tips .pp-tip {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 18px 20px; margin-bottom: 14px; border-radius: 18px;
+    background: var(--tone-bg); border: 1px solid color-mix(in srgb, var(--tone) 18%, transparent);
+    border-left: 4px solid var(--tone);
+}
+.pp-tips .pp-tip-ico {
+    flex: none; width: 44px; height: 44px; border-radius: 14px;
+    display: grid; place-items: center; background: #fff; color: var(--tone);
+    box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--tone) 60%, transparent);
+}
+.pp-tips .pp-tip-body { min-width: 0; }
+.pp-tips .pp-tip h3 { margin: 2px 0 6px; font-size: 18px; line-height: 1.3; color: var(--tone-deep); }
+.pp-tips .pp-tip p { margin: 0; color: #334155; }
+
+@media (max-width: 640px) {
+    .pp-legal { padding: 16px 0 56px; }
+    .pp-legal .pp-legal-hero { padding: 24px 20px 56px; border-radius: 24px; }
+    .pp-legal .pp-legal-hero h1 { font-size: 26px; }
+    .pp-legal .pp-hero-grid { grid-template-columns: 1fr; }
+    .pp-legal .pp-hero-owl { display: none; }
+    .pp-legal .legal-card { margin: -32px 0 0; padding: 24px 14px; border-radius: 20px; }
+    .pp-legal .legal-content > h3, .pp-legal .legal-content > p, .pp-legal .legal-content > ul { padding: 0 4px; }
+    .pp-legal .pp-legal-actions .btn { flex: 1 1 100%; justify-content: center; }
+    .pp-tips .pp-tips-title { font-size: 20px; }
+    .pp-tips .pp-tip { padding: 16px 14px; gap: 12px; }
+    .pp-tips .pp-tip-ico { width: 38px; height: 38px; border-radius: 12px; }
+    .pp-tips .pp-tip h3 { font-size: 16.5px; }
+    .pp-tips .pp-tip p { font-size: 14.5px; }
+}
+
+/* ----------------------------------------------------------------- 404 --- */
+
+.pp-404 { padding: 56px 0 80px; }
+.pp-404-card {
+    position: relative; overflow: hidden; isolation: isolate;
+    max-width: 620px; margin: 0 auto; padding: 44px 32px 48px; text-align: center;
+    background: #fff; border: 1px solid var(--line, #e3ebf3); border-radius: 28px;
+    box-shadow: var(--sh-pop);
+}
+.pp-404-card::before {
+    content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+    background-image: var(--girih-gold); background-size: 64px 64px; opacity: .14;
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent 60%);
+    mask-image: linear-gradient(180deg, #000, transparent 60%);
+}
+.pp-404-glow {
+    position: absolute; z-index: -1; left: 50%; top: 40px; width: 300px; height: 220px; transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(14, 165, 233, .16), transparent);
+}
+.pp-404-code {
+    font-family: var(--font-heading); font-size: 120px; font-weight: 700; line-height: .9;
+    letter-spacing: 4px; margin-bottom: -46px;
+    background: linear-gradient(180deg, #fde68a 0%, #f59e0b 70%, #d97706 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .55;
+}
+.pp-404-owl { position: relative; display: flex; justify-content: center; }
+.pp-404-card h1 { font-family: var(--font-heading); font-size: 30px; color: var(--ink, #0f2742); margin: 14px 0 10px; }
+.pp-404-card p { color: var(--ink-soft, #4a6380); max-width: 460px; margin: 0 auto 26px; font-size: 15.5px; line-height: 1.6; }
+
+@media (max-width: 640px) {
+    .pp-404 { padding: 28px 0 56px; }
+    .pp-404-card { padding: 32px 20px 36px; border-radius: 24px; }
+    .pp-404-code { font-size: 92px; margin-bottom: -34px; }
+    .pp-404-card h1 { font-size: 24px; }
+    .pp-404-card .btn { width: 100%; justify-content: center; }
+}

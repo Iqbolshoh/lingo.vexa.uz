@@ -1,8 +1,9 @@
-<div class="auth-page">
+<link rel="stylesheet" href="/assets/pages-public.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-public.css') ?>">
+<div class="auth-page pp-auth pp-auth-wide">
     <div class="container">
         <div class="auth-card">
             <div class="auth-header">
-                <?= mascot('welcome', 96) ?>
+                <div class="pp-auth-mascot"><?= mascot('welcome', 96) ?></div>
                 <h1><?= t('O‘quvchini Ro‘yxatdan O‘tkazish') ?></h1>
                 <p><?= t('O‘zingiz yoki farzandingiz uchun bepul profil') ?></p>
             </div>
@@ -17,7 +18,7 @@
 
                 <div class="form-group">
                     <label for="email"><?= t('Email *') ?></label>
-                    <input type="email" id="email" name="email" required placeholder="<?= t('otaona@gmail.com') ?>">
+                    <input type="email" id="email" name="email" required autocomplete="email" placeholder="<?= t('otaona@gmail.com') ?>">
                 </div>
 
                 <div class="form-group">
@@ -51,7 +52,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary btn-lg btn-block">
-                    Boshlash va 1-Darsni Ochish <?= icon('arrow-right', '', 18) ?>
+                    <?= t('Boshlash va 1-darsni ochish') ?> <?= icon('arrow-right', '', 18) ?>
                 </button>
             </form>
 

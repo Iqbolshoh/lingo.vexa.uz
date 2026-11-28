@@ -64,4 +64,6 @@ return [
     'Sertifikat topilmadi yoki hali yopiq' => 'Certificate not found or still locked',
     'Kiritilgan identifikatsiya raqamiga mos sertifikat mavjud emas yoki o‘quvchi kurs darslarini hali to‘liq yakunlamagan.' => 'No certificate matches this ID, or the student has not finished all course lessons yet.',
     'Kurslar katalogiga o‘tish' => 'Go to the course catalogue',
+    'Boshlash va 1-darsni ochish' => 'Start and open lesson 1',
+    'Inglizcha tarjimani yashirish' => 'Hide English translation',
 ];

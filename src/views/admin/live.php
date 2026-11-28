@@ -3,7 +3,8 @@ $f = $edit ?: ['id' => null, 'title' => '', 'description' => '', 'starts_at' => 
 $zone = normalize_timezone($f['timezone']);
 $local = $f['starts_at'] ? (new DateTimeImmutable($f['starts_at'], new DateTimeZone('UTC')))->setTimezone(new DateTimeZone($zone))->format('Y-m-d\TH:i') : '';
 ?>
-<div class="container adm">
+<link rel="stylesheet" href="/assets/pages-admin.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/pages-admin.css') ?>">
+<div class="container adm adm-x">
     <?php require __DIR__ . '/_side.php'; ?>
     <main class="adm-main">
         <div class="adm-head"><div><div class="crumbs"><a href="/admin">Admin</a> / Jonli darslar</div><h1>Jonli darslar (Zoom)</h1></div></div>

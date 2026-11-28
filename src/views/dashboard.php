@@ -6,7 +6,8 @@ $earned = array_filter($badges, fn ($b) => $b['earned_at']);
 $goalXp = max(1, (int) $user['daily_goal_xp']);
 $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
 ?>
-<div class="pg">
+<link rel="stylesheet" href="/assets/pages-student.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-student.css') ?>">
+<div class="pg ps-dash">
     <div class="container">
         <section class="pg-hero">
             <div class="hero-split">

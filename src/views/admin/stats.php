@@ -13,7 +13,8 @@ $bars = function (array $daily): string {
 };
 $pct = fn (int $a, int $b) => $b > 0 ? (int) round($a / $b * 100) : 0;
 ?>
-<div class="container adm">
+<link rel="stylesheet" href="/assets/pages-admin.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/pages-admin.css') ?>">
+<div class="container adm adm-x">
     <?php require __DIR__ . '/_side.php'; ?>
     <main class="adm-main">
         <div class="adm-head">
@@ -58,10 +59,10 @@ $pct = fn (int $a, int $b) => $b > 0 ? (int) round($a / $b * 100) : 0;
             <?php foreach ($funnels as $f): $top = max(1, (int) ($f['rows'][0]['started'] ?? 0)); ?>
                 <div class="card">
                     <h3 class="card-title"><?= icon($f['course']['icon'], '', 20) ?> <?= e($f['course']['title']) ?></h3>
-                    <div class="hbars">
+                    <div class="hbars hbars-stack">
                         <?php foreach ($f['rows'] as $r): ?>
                             <div class="hbar" title="<?= e($r['title']) ?>">
-                                <span class="hbar-label"><?= (int) $r['position'] ?>. <?= e(mb_strimwidth($r['title'], 0, 22, '…')) ?></span>
+                                <span class="hbar-label"><?= (int) $r['position'] ?>. <?= e(mb_strimwidth($r['title'], 0, 36, '…')) ?></span>
                                 <span class="hbar-track"><i class="h-emerald" style="width: <?= min(100, (int) round($r['done'] / $top * 100)) ?>%"></i></span>
                                 <b><?= (int) $r['done'] ?></b><small>/<?= (int) $r['started'] ?></small>
                             </div>
@@ -76,7 +77,7 @@ $pct = fn (int $a, int $b) => $b > 0 ? (int) round($a / $b * 100) : 0;
             <div class="card">
                 <h3 class="card-title"><?= icon('check-circle', '', 20) ?> Mashq turlari bo‘yicha aniqlik</h3>
                 <?php $rows = []; foreach ($types as $t => $v) { $rows[] = ['label' => QUESTION_TYPES[$t] . ' (' . $v['all'] . ')', 'value' => $v['all'] ? (int) round($v['ok'] / $v['all'] * 100) : 0]; } ?>
-                <div class="hbars">
+                <div class="hbars hbars-wide">
                     <?php foreach ($rows as $r): ?>
                         <div class="hbar"><span class="hbar-label"><?= e($r['label']) ?></span><span class="hbar-track"><i class="<?= $r['value'] >= 80 ? 'h-emerald' : ($r['value'] >= 50 ? 'h-gold' : 'h-ruby') ?>" style="width: <?= $r['value'] ?>%"></i></span><b><?= $r['value'] ?>%</b><small></small></div>
                     <?php endforeach; ?>
@@ -96,7 +97,7 @@ $pct = fn (int $a, int $b) => $b > 0 ? (int) round($a / $b * 100) : 0;
             <div>
                 <h2 class="section-h mt-0"><?= icon('trophy', '', 22) ?> Reyting (XP)</h2>
                 <div class="tbl-wrap">
-                    <table class="tbl">
+                    <table class="tbl tbl-compact">
                         <thead><tr><th class="col-index">#</th><th>O‘quvchi</th><th>XP</th><th>Daraja</th><th>Ketma-ket</th><th>Tanga</th></tr></thead>
                         <tbody>
                         <?php if (!$leaders): ?><tr><td colspan="6" class="empty">O‘quvchi yo‘q.</td></tr><?php endif; ?>
@@ -106,7 +107,7 @@ $pct = fn (int $a, int $b) => $b > 0 ? (int) round($a / $b * 100) : 0;
                                 <td><a class="t-title" href="/admin/students/<?= (int) $u['id'] ?>"><?= e($u['display_name']) ?></a></td>
                                 <td><strong><?= (int) $u['xp'] ?></strong></td>
                                 <td><?= xp_level((int) $u['xp'])['level'] ?></td>
-                                <td><?= current_streak($u) ?> kun</td>
+                                <td class="t-nowrap"><?= current_streak($u) ?> kun</td>
                                 <td><?= (int) $u['coins'] ?></td>
                             </tr>
                         <?php endforeach; ?>
@@ -119,7 +120,7 @@ $pct = fn (int $a, int $b) => $b > 0 ? (int) round($a / $b * 100) : 0;
                 <div class="card">
                     <div class="hbars">
                         <?php $bmax = max(1, max(array_column($badgeStats, 'n') ?: [0])); foreach ($badgeStats as $b): ?>
-                            <div class="hbar"><span class="hbar-label"><?= icon($b['icon'], '', 14) ?> <?= e($b['title']) ?></span><span class="hbar-track"><i class="h-gold" style="width: <?= (int) round($b['n'] / $bmax * 100) ?>%"></i></span><b><?= (int) $b['n'] ?></b><small></small></div>
+                            <div class="hbar"><span class="hbar-label"><?= icon($b['icon'], '', 14) ?><span class="hb-text"><?= e($b['title']) ?></span></span><span class="hbar-track"><i class="h-gold" style="width: <?= (int) round($b['n'] / $bmax * 100) ?>%"></i></span><b><?= (int) $b['n'] ?></b><small></small></div>
                         <?php endforeach; ?>
                     </div>
                 </div>

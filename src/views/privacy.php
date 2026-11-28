@@ -1,10 +1,12 @@
-<div class="legal-page">
+<link rel="stylesheet" href="/assets/pages-public.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-public.css') ?>">
+<div class="legal-page pp-legal">
     <div class="container">
-        <div class="legal-card">
-            <span class="legal-tag"><?= t('XAVFSIZLIK VA MAXFIYLIK') ?></span>
+        <section class="pg-hero pp-legal-hero">
+            <span class="hero-chip"><?= icon('shield-check', '', 14) ?> <?= t('XAVFSIZLIK VA MAXFIYLIK') ?></span>
             <h1><?= t('Maxfiylik va bolalar xavfsizligi siyosati (COPPA)') ?></h1>
-            <p class="legal-meta"><?= t('Oxirgi yangilanish: 21-noyabr 2026 | Versiya 1.1') ?></p>
-
+            <p class="pp-legal-meta"><?= icon('calendar', '', 15) ?> <?= t('Oxirgi yangilanish: 21-noyabr 2026 | Versiya 1.1') ?></p>
+        </section>
+        <div class="legal-card">
             <div class="legal-content">
                 <h3><?= t('1. Umumiy qoidalar') ?></h3>
                 <p><?= t('LingoUz — o‘zbek tilini o‘rganmoqchi bo‘lgan hamma uchun platforma: bolalar, kattalar va sayyohlar. Biz foydalanuvchilar, ayniqsa bolalarning onlayn xavfsizligini birinchi o‘ringa qo‘yamiz va AQShning <strong>COPPA (Children’s Online Privacy Protection Act)</strong> talablariga rioya qilamiz.') ?></p>
@@ -23,11 +25,11 @@
                 <p><?= t('Jonli darslarda har doim mentor nazorati bor. Xonaga faqat ro‘yxatdan o‘tgan qatnashchilar «Kutish xonasi» orqali kiritiladi. Bolalar va kattalar guruhlari alohida. Darslar qatnashchilarning roziligisiz yozib olinmaydi va tarqatilmaydi.') ?></p>
 
                 <h3><?= t('5. Aloqa') ?></h3>
-                <p><?= t('Maxfiylik bo‘yicha savollar yoki ma’lumotlarni o‘chirish talabi uchun yozing:') ?> <strong>privacy@vexa.uz</strong></p>
+                <p><?= t('Maxfiylik bo‘yicha savollar yoki ma’lumotlarni o‘chirish talabi uchun yozing:') ?> <a class="pp-mail" href="mailto:privacy@vexa.uz">privacy@vexa.uz</a></p>
             </div>
 
-            <div style="margin-top: 32px;">
-                <a href="/" class="btn btn-primary">← <?= t('Bosh sahifaga qaytish') ?></a>
+            <div class="pp-legal-actions">
+                <a href="/" class="btn btn-primary"><?= icon('arrow-left', '', 16) ?> <?= t('Bosh sahifaga qaytish') ?></a>
             </div>
         </div>
     </div>

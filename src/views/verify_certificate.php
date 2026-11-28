@@ -1,4 +1,5 @@
-<div class="pg">
+<link rel="stylesheet" href="/assets/pages-student.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-student.css') ?>">
+<div class="pg ps-verify">
     <div class="container cert-verify-container">
         <?php if (!empty($isValid)): ?>
             <!-- Verified Card -->

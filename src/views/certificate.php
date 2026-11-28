@@ -1,7 +1,8 @@
-<div class="certificate-page">
-    <div class="container text-center print-hide" style="margin-bottom: 24px;">
+<link rel="stylesheet" href="/assets/pages-student.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-student.css') ?>">
+<div class="certificate-page ps-cert">
+    <div class="container text-center print-hide ps-cert-toolbar">
         <a href="/dashboard" class="btn btn-outline btn-sm" onclick="if(typeof SoundFX!=='undefined')SoundFX.click()"><?= t('← O‘quvchi paneliga qaytish') ?></a>
-        <button onclick="if(typeof SoundFX!=='undefined')SoundFX.click();window.print()" class="btn btn-primary btn-sm" style="margin-left: 10px;">
+        <button onclick="if(typeof SoundFX!=='undefined')SoundFX.click();window.print()" class="btn btn-primary btn-sm">
             <?= icon('download', '', 16) ?> <?= t('Sertifikatni Chop Etish / PDF Saqlash') ?>
         </button>
     </div>

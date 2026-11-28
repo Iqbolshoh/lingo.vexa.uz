@@ -1,4 +1,5 @@
-<div class="pg">
+<link rel="stylesheet" href="/assets/pages-student.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-student.css') ?>">
+<div class="pg ps-story">
     <div class="container pg-narrow">
         <!-- Top Nav -->
         <div class="story-header-nav">
@@ -6,7 +7,7 @@
                 <?= icon('arrow-left', '', 14) ?> <?= t('Barcha ertaklarga qaytish') ?>
             </a>
             <div style="display: flex; gap: 8px;">
-                <button type="button" class="btn btn-glass btn-sm" id="btnToggleLang" onclick="toggleTranslation()">
+                <button type="button" class="btn btn-outline btn-sm ps-toggle-en" id="btnToggleLang" onclick="toggleTranslation()">
                     <?= icon('globe', 'ui-ico', 16) ?> <span id="langToggleText"><?= t('Inglizcha tarjimani ko‘rsatish') ?></span>
                 </button>
             </div>

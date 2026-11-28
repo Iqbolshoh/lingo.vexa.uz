@@ -1,4 +1,5 @@
-<div class="container adm">
+<link rel="stylesheet" href="/assets/pages-admin.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/pages-admin.css') ?>">
+<div class="container adm adm-x">
     <?php require __DIR__ . '/_side.php'; ?>
     <main class="adm-main">
         <div class="adm-head"><div><div class="crumbs"><a href="/admin">Admin</a> / <a href="/admin/students">O‘quvchilar</a> / Yangi</div><h1>Yangi o‘quvchi</h1></div></div>

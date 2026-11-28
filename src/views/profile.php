@@ -1,10 +1,11 @@
-<div class="dashboard-page">
+<link rel="stylesheet" href="/assets/pages-student.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-student.css') ?>">
+<div class="dashboard-page ps-profile">
     <div class="container" style="max-width: 800px;">
-        <div class="section-header" style="margin-bottom: 24px;">
-            <a href="/dashboard" class="btn btn-outline btn-sm" style="margin-bottom: 12px;"><?= t('← O‘quvchi paneliga qaytish') ?></a>
-            <h1 class="section-title"><?= t('Profil Sozlamalari') ?></h1>
-            <p class="section-desc"><?= t('O‘quvchi ma’lumotlarini tahrirlash va hisobni boshqarish') ?></p>
-        </div>
+        <section class="pg-hero ps-profile-hero">
+            <a href="/dashboard" class="btn btn-glass btn-sm"><?= t('← O‘quvchi paneliga qaytish') ?></a>
+            <h1><?= icon('settings', '', 30) ?> <?= t('Profil Sozlamalari') ?></h1>
+            <p><?= t('O‘quvchi ma’lumotlarini tahrirlash va hisobni boshqarish') ?></p>
+        </section>
 
         <div class="admin-card">
             <div class="profile-header-row" style="display:flex; align-items:center; gap:16px; margin-bottom:24px; padding-bottom:18px; border-bottom:1px solid var(--border);">

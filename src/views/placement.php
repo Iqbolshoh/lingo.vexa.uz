@@ -1,4 +1,5 @@
-<div class="pg onb">
+<link rel="stylesheet" href="/assets/pages-learn.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-learn.css') ?>">
+<div class="pg onb pl-placement">
     <div class="container pg-narrow">
         <form method="POST" action="/onboarding/placement" id="quizStepper" class="ex-shell">
             <?= csrf_field() ?>

@@ -1,4 +1,5 @@
-<div class="container adm">
+<link rel="stylesheet" href="/assets/pages-admin.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/pages-admin.css') ?>">
+<div class="container adm adm-x">
     <?php require __DIR__ . '/_side.php'; ?>
     <main class="adm-main">
         <div class="adm-head">
@@ -72,7 +73,7 @@
             <div>
                 <h2 class="section-h mt-0"><?= icon('check-circle', '', 22) ?> Test tarixi</h2>
                 <div class="tbl-wrap">
-                    <table class="tbl">
+                    <table class="tbl tbl-narrow">
                         <thead><tr><th class="col-index">#</th><th>Dars</th><th>Natija</th><th>Sana</th></tr></thead>
                         <tbody>
                         <?php if (!$attempts): ?><tr><td colspan="4" class="empty">Hali test topshirmagan.</td></tr><?php endif; ?>

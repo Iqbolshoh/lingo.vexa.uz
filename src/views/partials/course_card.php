@@ -19,9 +19,9 @@
             <div class="bar <?= $c['theme'] === 'gold' ? 'bar-gold' : '' ?>" style="margin-top:6px"><i style="width: <?= $cs['percent'] ?>%"></i></div>
         </div>
         <?php if ($cs['total'] > 0 && $cs['completed'] === $cs['total']): ?>
-            <span class="btn btn-accent btn-block"><?= icon('award', '', 16) ?> <?= t('Kurs tugatildi — diplom tayyor') ?></span>
+            <span class="btn btn-accent btn-block"><?= icon('award', '', 16) ?> <span class="cc-label"><?= t('Kurs tugatildi — diplom tayyor') ?></span></span>
         <?php elseif ($cs['next']): ?>
-            <span class="btn btn-primary btn-block"><?= icon('play', '', 16) ?> <?= $cs['completed'] > 0 ? t('Davom ettirish') : t('Boshlash') ?>: <?= e(loc($cs['next'], 'title')) ?></span>
+            <span class="btn btn-primary btn-block"><?= icon('play', '', 16) ?> <span class="cc-label"><?= $cs['completed'] > 0 ? t('Davom ettirish') : t('Boshlash') ?>: <?= e(loc($cs['next'], 'title')) ?></span></span>
         <?php else: ?>
             <span class="btn btn-ghost btn-block"><?= t('Darslar tez orada') ?></span>
         <?php endif; ?>

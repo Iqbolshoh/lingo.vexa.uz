@@ -4,7 +4,8 @@ $places = decode_list($user['places_json'], ONB_PLACES);
 $interests = decode_list($user['interests_json'], ONB_INTERESTS);
 $goal = ONB_GOALS[(int) $user['daily_goal_xp']] ?? ONB_GOALS[50];
 ?>
-<div class="pg">
+<link rel="stylesheet" href="/assets/pages-learn.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-learn.css') ?>">
+<div class="pg pl-onb-done">
     <div class="container pg-narrow">
         <section class="pg-hero" style="text-align:center">
             <?= mascot('celebrate', 130) ?>

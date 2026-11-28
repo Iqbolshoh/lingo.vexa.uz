@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Student-area page polish (dashboard, profile, live, story, certificate,
+   verify). Every rule is scoped under a page wrapper class (.ps-*).
+   ========================================================================== */
+
+/* ---------- Shared: colored top strip instead of a border-top "cap" ---------- */
+.ps-live .registon-session-box,
+.ps-story .story-quiz-card,
+.ps-verify .cert-verify-card {
+    position: relative;
+    overflow: hidden;
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-top-color: var(--line);
+}
+.ps-live .registon-session-box::before,
+.ps-story .story-quiz-card::before,
+.ps-verify .cert-verify-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #0284c7, #0ea5e9 60%, #f59e0b);
+}
+.ps-story .story-quiz-card::before,
+.ps-verify .cert-verify-card::before { background: linear-gradient(90deg, #047857, #10b981 60%, #f59e0b); }
+.ps-verify .cert-verify-card.is-invalid::before { background: linear-gradient(90deg, #be123c, #f43f5e); }
+
+/* ==========================================================================
+   Dashboard
+   ========================================================================== */
+.ps-dash .stat-tile > div > span { display: block; line-height: 1.35; }
+.ps-dash .review-item .row-between { flex-wrap: nowrap; }
+.ps-dash .review-item .row-between > div { min-width: 0; }
+.ps-dash .review-item .heat { flex: none; }
+
+@media (max-width: 640px) {
+    .ps-dash .section-h { flex-wrap: wrap; row-gap: 4px; font-size: 22px; }
+    .ps-dash .section-h small { flex-basis: 100%; margin-left: 0; font-size: 12.5px; }
+}
+@media (max-width: 520px) {
+    /* two tiles per row: stack the icon above the text so labels get the full width */
+    .ps-dash .stat-tile { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .ps-dash .stat-tile > div { width: 100%; }
+    .ps-dash .stat-tile .stat-ico { width: 34px; height: 34px; }
+    .ps-dash .stat-tile strong { font-size: 19px; }
+    .ps-dash .review-item { padding: 12px; gap: 10px; }
+    .ps-dash .review-item h4 { font-size: 14.5px; }
+}
+
+/* ==========================================================================
+   Profile
+   ========================================================================== */
+.ps-profile.dashboard-page { padding-top: 28px; }
+.ps-profile .ps-profile-hero { margin-bottom: 22px; padding: 26px 32px; }
+.ps-profile .ps-profile-hero h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0 6px;
+    font-size: 34px;
+    color: #fff;
+}
+.ps-profile .ps-profile-hero h1 svg { color: #fde68a; flex: none; }
+.ps-profile .ps-profile-hero p { margin: 0; }
+.ps-profile .admin-card { border-radius: 24px; }
+@media (max-width: 640px) {
+    .ps-profile .ps-profile-hero { padding: 22px 20px; }
+    .ps-profile .ps-profile-hero h1 { font-size: 26px; }
+    .ps-profile .ps-profile-hero h1 svg { width: 24px; height: 24px; }
+}
+
+/* ==========================================================================
+   Live speaking room
+   ========================================================================== */
+.ps-live.live-page { padding-top: 28px; }
+.ps-live .live-header-banner.pg-hero { text-align: center; margin-bottom: 28px; padding: 34px 28px 36px; }
+.ps-live .live-header-banner h1 { color: #fff; font-size: 38px; line-height: 1.15; margin: 10px 0 8px; }
+.ps-live .live-header-banner p { margin: 0 auto; color: #d3e8f6; }
+.ps-live .live-pill { background: rgba(254, 226, 226, .14); color: #fecaca; border: 1px solid rgba(254, 202, 202, .35); margin-bottom: 0; }
+
+.ps-live .session-status-badge {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #be123c;
+    padding: 5px 12px 5px 10px;
+    border-radius: 999px;
+}
+.ps-live .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e11d48;
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, .5);
+    animation: ps-pulse 1.6s ease-out infinite;
+    flex: none;
+}
+@keyframes ps-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, .5); }
+    70% { box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .ps-live .pulse-dot { animation: none; } }
+
+.ps-live .session-box h2 { line-height: 1.25; }
+.ps-live .session-box .small svg { vertical-align: -2px; }
+.ps-live .session-host-info svg { color: var(--registon-blue, #0284c7); }
+.ps-live .time-block { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.ps-live .time-zone { font-weight: 600; }
+.ps-live .live-rules-card { border-radius: 24px; box-shadow: var(--sh-card); align-self: start; }
+.ps-live .live-rules-card h3 svg { color: #059669; }
+.ps-live .rules-list li { padding-left: 14px; border-left: 3px solid #e0f2fe; line-height: 1.55; }
+.ps-live .badge-speaker-earned { align-items: flex-start; gap: 10px; line-height: 1.5; }
+.ps-live .badge-speaker-earned svg { flex: none; width: 22px; height: 22px; color: #b45309; margin-top: 1px; }
+.ps-live .badge-speaker-earned em { font-style: normal; }
+
+@media (max-width: 900px) {
+    .ps-live .live-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 640px) {
+    .ps-live .live-header-banner.pg-hero { padding: 26px 18px 28px; }
+    .ps-live .live-header-banner h1 { font-size: 27px; }
+    .ps-live .live-header-banner p { font-size: 14.5px; }
+    .ps-live .registon-session-box { padding: 24px 18px; }
+    .ps-live .session-box h2 { font-size: 22px; }
+    .ps-live .session-time-grid { padding: 12px; gap: 8px; }
+    .ps-live .time-val { font-size: 16px; }
+    .ps-live .session-action .btn-xl { font-size: 16px; padding-left: 16px; padding-right: 16px; }
+    .ps-live .live-rules-card { padding: 22px 18px; }
+}
+
+/* ==========================================================================
+   Story reading page
+   ========================================================================== */
+.ps-story .ps-toggle-en { background: #fff; color: var(--ink, #0f172a); }
+.ps-story .ps-toggle-en svg { color: #0284c7; }
+.ps-story .ps-toggle-en:hover { background: #f0f9ff; color: #0369a1; }
+
+.ps-story .story-reading-banner { position: relative; isolation: isolate; overflow: hidden; }
+.ps-story .story-reading-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--girih-gold);
+    background-size: 64px 64px;
+    opacity: .12;
+    z-index: -1;
+    pointer-events: none;
+}
+.ps-story .story-reading-banner .tag-gold { flex: none; }
+.ps-story .story-quiz-card { margin-bottom: 8px; }
+.ps-story .story-quiz-card h3 { line-height: 1.35; }
+@media (max-width: 640px) {
+    .ps-story .story-header-nav { gap: 8px; }
+    .ps-story .story-reading-banner { padding: 24px 20px; }
+    .ps-story .story-reading-banner .story-title { font-size: 26px !important; }
+    .ps-story .story-content-card,
+    .ps-story .story-quiz-card { padding: 24px 18px; }
+    .ps-story .story-quiz-card h3 { font-size: 18px !important; }
+}
+
+/* ==========================================================================
+   Certificate
+   ========================================================================== */
+.ps-cert { padding: 28px 0 64px; }
+.ps-cert .ps-cert-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+.ps-cert .ps-cert-toolbar .btn { margin: 0; min-height: 40px; padding: 8px 18px; display: inline-flex; align-items: center; gap: 8px; line-height: 1.2; }
+.ps-cert .cert-qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ps-cert .cert-qr-img { display: block; border-radius: 6px; background: #fff; padding: 3px; border: 1px solid #e2e8f0; }
+.ps-cert .cert-qr-subtext { font-size: 12px; font-weight: 700; color: #0284c7; display: inline-flex; align-items: center; gap: 4px; }
+.ps-cert .cert-code { line-height: 1.7; word-break: break-all; }
+@media (max-width: 650px) {
+    .ps-cert { padding-top: 18px; }
+    .ps-cert .certificate-sheet { margin: 0 12px; }
+    .ps-cert .cert-outer-border { padding: 6px; border-width: 4px; }
+    .ps-cert .cert-institution { font-size: 13px; letter-spacing: 1px; }
+}
+@media print {
+    .ps-cert { padding: 0; }
+}
+
+/* ==========================================================================
+   Certificate verification
+   ========================================================================== */
+@media (max-width: 640px) {
+    .ps-verify .verify-card-title { font-size: 24px; line-height: 1.25; }
+    .ps-verify .cert-verify-card .btn-lg { font-size: 15px; width: 100%; justify-content: center; }
+}

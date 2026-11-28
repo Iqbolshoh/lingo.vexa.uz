@@ -1,0 +1,123 @@
+/* Admin panel polish (src/views/admin/*). Every rule is scoped under .adm-x
+   (the wrapper on each admin view) so nothing outside the admin panel changes. */
+
+/* ---- Tables ---------------------------------------------------------- */
+.adm-x .tbl .t-nowrap { white-space: nowrap; }
+.adm-x .tbl td.t-title:has(> [data-speak]) { white-space: nowrap; }
+.adm-x .tbl td.t-title { min-width: 170px; }
+.adm-x .tbl .t-sub a { color: #0369a1; }
+
+/* Students list: keep the wide table inside the card at laptop widths */
+.adm-x .tbl-students th,
+.adm-x .tbl-students td { padding-left: 8px; padding-right: 8px; }
+.adm-x .tbl-students th { letter-spacing: .2px; font-size: 11.5px; }
+.adm-x .tbl-students .col-index { width: 36px; padding-left: 14px; }
+.adm-x .tbl-students .mini-bar { min-width: 92px; gap: 6px; }
+.adm-x .tbl-students .mini-bar b { width: 32px; }
+.adm-x .tbl-students td .t-sub { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-x .tbl-students td.t-nowrap.t-sub { font-size: 12px; }
+
+/* Enrollments: notes column wraps nicely, date stays on one line */
+.adm-x .tbl td.t-notes { white-space: normal; min-width: 140px; max-width: 220px; }
+
+/* Stats leaderboard: compact so all columns fit in the half-width card */
+.adm-x .tbl-compact th,
+.adm-x .tbl-compact td { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+.adm-x .tbl-compact th { letter-spacing: .3px; }
+
+/* ---- Horizontal bars (stats) ----------------------------------------- */
+.adm-x .hbar-label svg { flex: none; }
+.adm-x .hbar-label .hb-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* Funnel + narrow 3-column cards: label on its own line, bar below */
+.adm-x .hbars-stack .hbar,
+.adm-x .grid-3 .hbar {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "label num pct" "track track track";
+    row-gap: 5px;
+    column-gap: 6px;
+}
+.adm-x .hbars-stack .hbar-label,
+.adm-x .grid-3 .hbar-label { grid-area: label; }
+.adm-x .hbars-stack .hbar-track,
+.adm-x .grid-3 .hbar-track { grid-area: track; height: 8px; }
+.adm-x .hbars-stack .hbar b,
+.adm-x .grid-3 .hbar b { grid-area: num; }
+.adm-x .hbars-stack .hbar small,
+.adm-x .grid-3 .hbar small { grid-area: pct; min-width: 26px; text-align: right; }
+.adm-x .grid-3 .hbars { gap: 11px; }
+.adm-x .grid-3 .card-title { align-items: flex-start; }
+.adm-x .grid-3 .card-title svg { flex: none; margin-top: 3px; }
+
+/* Wider label column where the labels are long (exercise accuracy) */
+.adm-x .hbars-wide .hbar { grid-template-columns: minmax(150px, 46%) 1fr 44px 4px; }
+
+/* ---- Settings: Telegram block ---------------------------------------- */
+.adm-x .tg-wrap { margin-top: 24px; }
+.adm-x .tg-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.adm-x .tg-title { margin: 0; display: flex; align-items: center; gap: 8px; }
+.adm-x .tg-title svg { flex: none; }
+.adm-x .tg-lead { margin-top: 4px; }
+.adm-x .tg-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.adm-x .tg-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; color: var(--ink-soft) !important; }
+.adm-x .tg-save { justify-content: flex-start; margin-top: 4px; }
+.adm-x .tg-tools {
+    margin-top: 18px; padding: 16px; border-radius: 16px;
+    background: var(--sunken, #f4f8fc); border: 1px dashed var(--line, #e2e8f0);
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+}
+.adm-x .tg-tools .btn { background: #fff; }
+.adm-x .tg-tools .tg-accent { color: #0369a1; border-color: #7dd3fc; }
+.adm-x .tg-tools .tg-accent:hover { background: #f0f9ff; }
+.adm-x .tg-cron { flex-basis: 100%; margin-top: 2px; line-height: 1.6; }
+.adm-x .tg-cron code {
+    font-size: 12px; padding: 2px 8px; border-radius: 8px; background: #fff;
+    border: 1px solid var(--line, #e2e8f0); color: var(--ink); word-break: break-all;
+}
+.adm-x .tg-post { margin-top: 18px; padding: 18px; border-radius: 16px; background: #fff; border: 1px solid var(--line, #e2e8f0); }
+.adm-x .tg-post h4 { margin: 0 0 12px; font-family: var(--font-heading); font-size: 16px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.adm-x .tg-post h4 svg { color: #d97706; flex: none; }
+.adm-x .tg-post-form { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.adm-x .tg-post-form input,
+.adm-x .tg-post-form textarea {
+    width: 100%; font: inherit; font-size: 14.5px; color: var(--ink);
+    padding: 11px 14px; border-radius: 14px; border: 1.5px solid var(--line, #e2e8f0);
+    background: var(--sunken, #f4f8fc); outline: none; transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.adm-x .tg-post-form textarea { min-height: 92px; resize: vertical; }
+.adm-x .tg-post-form input:focus,
+.adm-x .tg-post-form textarea:focus { border-color: #38bdf8; background: #fff; box-shadow: 0 0 0 4px rgba(56, 189, 248, .15); }
+
+/* ---- Lesson editor ----------------------------------------------------- */
+.adm-x .q-admin .q-no svg { display: block; }
+.adm-x .q-add { border-style: dashed; }
+.adm-x .q-add .q-no { background: #fef3c7; color: #b45309; }
+.adm-x .q-body textarea { min-height: 112px; }
+
+/* ---- Mobile ------------------------------------------------------------ */
+@media (max-width: 900px) {
+    /* Section switcher: fade the scrollable edge so it reads as a scroller */
+    .adm-x .adm-nav { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 28px; }
+}
+@media (max-width: 720px) {
+    /* Give tables room so text columns don't collapse into 4-line stacks;
+       the .tbl-wrap card scrolls sideways instead of the page. */
+    .adm-x .tbl { min-width: 620px; }
+    .adm-x .tbl.tbl-narrow { min-width: 0; }
+    .adm-x .tbl:not(.tbl-narrow) td:nth-child(2) { min-width: 190px; }
+    .adm-x .tbl:not(.tbl-narrow) td:nth-child(3) { min-width: 120px; }
+    .adm-x .section-h { flex-wrap: wrap; row-gap: 2px; font-size: 21px; }
+    .adm-x .section-h small { flex-basis: 100%; margin-left: 0; text-align: left; }
+    .adm-x .tbl td { font-size: 13.5px; }
+    .adm-x .adm-actions { width: 100%; }
+    .adm-x .adm-actions .search-bar { flex: 1 1 100%; }
+    .adm-x .adm-actions .search-bar input { min-width: 0; }
+    .adm-x .adm-head h1 { font-size: 26px; }
+    .adm-x .tg-tools .btn { width: 100%; justify-content: center; white-space: normal; }
+    .adm-x .tg-tools form { width: 100%; }
+    .adm-x .hbars-wide .hbar { grid-template-columns: minmax(0, 1fr) auto 4px; grid-template-areas: "label num pct" "track track track"; row-gap: 5px; }
+    .adm-x .hbars-wide .hbar-label { grid-area: label; }
+    .adm-x .hbars-wide .hbar-track { grid-area: track; }
+    .adm-x .hbars-wide .hbar b { grid-area: num; }
+    .adm-x .hbars-wide .hbar small { grid-area: pct; }
+}

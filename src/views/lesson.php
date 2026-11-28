@@ -16,7 +16,8 @@ $steps[] = ['mashq', t('Mashq')];
 $steps[] = ['test', t('Test')];
 $n = 0;
 ?>
-<div class="pg">
+<link rel="stylesheet" href="/assets/pages-learn.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-learn.css') ?>">
+<div class="pg pl-lesson">
     <div class="container">
         <section class="pg-hero theme-<?= e($course['theme'] ?? 'lapis') ?>">
             <div class="hero-split">

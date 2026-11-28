@@ -1,0 +1,65 @@
+/* Learn-flow page polish: /courses, /courses/{id}, /lessons/{id}, result, placement, onboarding.
+   Every selector is scoped under a page wrapper class (pl-*) so nothing else on the site changes. */
+
+/* ---------- Course cards (catalogue + onboarding recommendations) ---------- */
+.pl-courses .course-card .btn,
+.pl-onb-done .course-card .btn { flex-wrap: nowrap; min-width: 0; }
+.pl-courses .course-card .btn .cc-label,
+.pl-onb-done .course-card .btn .cc-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-courses .course-card .btn svg,
+.pl-onb-done .course-card .btn svg { flex: none; }
+@media (min-width: 641px) {
+    /* Reserve two subtitle lines so the progress block lines up across a row of cards. */
+    .pl-courses .course-cover p,
+    .pl-onb-done .course-cover p { line-height: 1.5; min-height: 3em; }
+}
+
+/* Catalogue hero: the right half was an empty slab on desktop. */
+.pl-courses .pl-hero-art { display: grid; place-items: center; position: relative; padding-right: 12px; }
+.pl-courses .pl-hero-art::before {
+    content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(253, 230, 138, .28), transparent 70%);
+}
+.pl-courses .pl-hero-art .owl { position: relative; }
+@media (max-width: 860px) { .pl-courses .pl-hero-art { display: none; } }
+
+/* ---------- Course page: the "Boshlash" tip collided with the section heading ---------- */
+.pl-course .path:has(> .path-node:first-child .path-start-tip) { padding-top: 40px; }
+@media (max-width: 640px) {
+    .pl-course .path-card h3 { font-size: 17px; }
+    .pl-course .path-card .row .btn { white-space: nowrap; }
+}
+
+/* ---------- Lesson page ---------- */
+/* Match tiles: keep the word centred when a row is stretched by a two-line neighbour. */
+.pl-lesson .match-card {
+    display: flex; align-items: center; justify-content: center; min-height: 64px;
+    line-height: 1.3; overflow-wrap: anywhere;
+}
+.pl-lesson .ex-foot .btn { white-space: nowrap; flex: none; }
+.pl-lesson .ex-foot .ex-feedback { min-width: 0; }
+@media (max-width: 640px) {
+    .pl-lesson .match-card { min-height: 58px; }
+    .pl-lesson .vocab-cards-grid { gap: 12px; }
+}
+
+/* ---------- Placement & onboarding steppers ---------- */
+.pl-placement .ex-foot .btn,
+.pl-onb .ex-foot .btn { white-space: nowrap; flex: none; }
+/* Step 1 hides "Orqaga" with visibility:hidden, which still reserved its width
+   and squeezed "Davom etish" onto two lines on phones. */
+.pl-onb .ex-foot [data-act="prev"][style*="hidden"] { display: none; }
+.pl-onb .ex-foot .btn-link-muted { white-space: nowrap; }
+@media (max-width: 640px) {
+    .pl-onb .ex-foot, .pl-placement .ex-foot { padding: 14px 16px; gap: 8px; }
+    .pl-onb .ex-foot .btn, .pl-placement .ex-foot .btn { padding-left: 16px; padding-right: 16px; }
+    .pl-placement .ex-kind { line-height: 1.35; }
+}
+
+/* ---------- Onboarding done ---------- */
+.pl-onb-done .rec-badge { top: -12px; padding: 5px 12px; font-size: 12px; }
+.pl-onb-done .course-grid > div { display: flex; }
+.pl-onb-done .course-grid > div > .course-card { flex: 1; }
+@media (max-width: 640px) {
+    .pl-onb-done .form-foot .btn { flex: 1; justify-content: center; }
+}
