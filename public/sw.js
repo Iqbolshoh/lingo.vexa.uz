@@ -1,5 +1,5 @@
 // LingoUz Progressive Web App (PWA) Service Worker - v12 (Ultra-fast & Lightweight)
-const CACHE_NAME = 'lingouz-pwa-v13';
+const CACHE_NAME = 'lingouz-pwa-v14';
 const PRECACHE_ASSETS = [
     '/',
     '/assets/style.css',

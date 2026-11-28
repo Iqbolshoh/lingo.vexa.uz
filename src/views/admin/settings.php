@@ -82,20 +82,20 @@
                     <form method="POST" action="/admin/settings/telegram/webhook" style="display:inline">
                         <?= csrf_field() ?>
                         <button type="submit" class="btn btn-glass" style="border:1px solid #cbd5e1" title="Telegram API ga ushbu sayt webhook manzilini ro‘yxatdan o‘tkazadi">
-                            ⚡ Webhookni o‘rnatish (Set Webhook)
+                            <?= icon('zap', 'ui-ico', 16) ?> Webhookni o‘rnatish (Set Webhook)
                         </button>
                     </form>
                     <form method="POST" action="/admin/settings/telegram/broadcast" style="display:inline" onsubmit="return confirm('Barcha ulangan obunachilarga hozir kunlik so‘z va test yuborilsinmi?')">
                         <?= csrf_field() ?>
                         <button type="submit" class="btn btn-ghost" style="border:1px solid #e2e8f0" title="Barcha ulangan foydalanuvchilarga sinov xabarini yuboradi">
-                            🚀 Kunlik xabarni sinab ko‘rish (Test Broadcast)
+                            <?= icon('send', 'ui-ico', 16) ?> Kunlik xabarni sinab ko‘rish (Test Broadcast)
                         </button>
                     </form>
                     <form method="POST" action="/admin/settings/telegram/dev-notify" style="display:inline">
                         <?= csrf_field() ?>
                         <input type="hidden" name="message" value="🔔 LingoUz test sinovi: Dasturchilar guruhi bilan aloqa to‘liq o‘rnatildi va faol!">
                         <button type="submit" class="btn btn-ghost" style="border:1px solid #0284c7;color:#0284c7" title="Dasturchilar guruhiga test xabarini yuboradi">
-                            💬 Guruhga test yuborish
+                            <?= icon('message-square', 'ui-ico', 16) ?> Guruhga test yuborish
                         </button>
                     </form>
                     <div class="hint">Eslatma: Kunlik avtomatik yuborish uchun cron: <code>php /var/www/startups/lingo/artisan lingo:telegram-daily</code></div>
@@ -103,7 +103,7 @@
 
                 <div style="margin-top:20px;padding:16px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0">
                     <h4 style="margin:0 0 8px 0;font-size:15px;display:flex;align-items:center;gap:6px">
-                        📢 Dasturchilar guruhiga yangilanish / e'lon yuborish
+                        <?= icon('megaphone', 'ui-ico', 16) ?> Dasturchilar guruhiga yangilanish / e'lon yuborish
                     </h4>
                     <form method="POST" action="/admin/settings/telegram/dev-post" style="display:flex;flex-direction:column;gap:10px">
                         <?= csrf_field() ?>
@@ -111,7 +111,7 @@
                         <textarea name="notes" rows="3" placeholder="O‘zgarishlar va yangiliklar (har bir qator 1 ta punkt bo‘ladi)" style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px"></textarea>
                         <div>
                             <button type="submit" class="btn btn-primary" style="font-size:13px;padding:8px 16px">
-                                🚀 Guruhga e'lon sifatida yuborish
+                                <?= icon('send', 'ui-ico', 16) ?> Guruhga e'lon sifatida yuborish
                             </button>
                         </div>
                     </form>

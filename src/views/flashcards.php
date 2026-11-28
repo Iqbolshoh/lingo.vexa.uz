@@ -327,7 +327,7 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
 
         fcMicFeedback.style.display = 'block';
         fcMicFeedback.className = 'fc-mic-feedback is-listening';
-        fcMicFeedback.textContent = '🎙 Tinglayapman... So‘zni aniq talaffuz qiling!';
+        fcMicFeedback.textContent = 'Tinglayapman... So‘zni aniq talaffuz qiling!';
         fcMicBtn.classList.add('is-active');
 
         recognition.onresult = (evt) => {
@@ -348,7 +348,7 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
 
             if (matched) {
                 fcMicFeedback.className = 'fc-mic-feedback is-success';
-                fcMicFeedback.textContent = '🎯 Ajoyib! Talaffuz to‘g‘ri: «' + heard + '»';
+                fcMicFeedback.textContent = 'Ajoyib! Talaffuz to‘g‘ri: «' + heard + '»';
                 // Automatically count as mastered after short pause
                 setTimeout(() => {
                     handleMastered();

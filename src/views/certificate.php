@@ -65,7 +65,7 @@
                         ?>
                         <div class="cert-qr-wrap">
                             <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=2&data=<?= urlencode($verifyUrl) ?>" alt="QR Code" width="68" height="68" class="cert-qr-img">
-                            <a href="/verify/<?= $certCode ?>" target="_blank" class="cert-qr-subtext"><?= t('Tekshirish') ?> ↗</a>
+                            <a href="/verify/<?= $certCode ?>" target="_blank" class="cert-qr-subtext"><?= t('Tekshirish') ?> <?= icon('external-link', 'ui-ico', 14) ?></a>
                         </div>
                     </div>
 

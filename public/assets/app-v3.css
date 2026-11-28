@@ -2540,3 +2540,12 @@ button.btn-header-logout { cursor: pointer; font: inherit; }
     transform: translateY(-2px);
     box-shadow: var(--sh-pop);
 }
+
+/* Inline SVG icons that replaced emojis (2026-11-28) */
+.ui-ico { display: inline-block; vertical-align: -0.18em; flex-shrink: 0; }
+.medal-ico.gold { color: #d4a017; }
+.medal-ico.silver { color: #94a3b8; }
+.medal-ico.bronze { color: #b45309; }
+.crown-ico { color: #f5b301; }
+.mini-rank .ui-ico { vertical-align: middle; }
+.fx-star svg { color: #f5b301; vertical-align: -0.15em; }

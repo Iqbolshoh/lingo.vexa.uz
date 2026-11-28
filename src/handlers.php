@@ -246,7 +246,7 @@ function page_profile(): void
         'currentUser' => $currentUser,
         'stats' => $stats->fetch(),
         'ogTitle' => $targetUser['display_name'] . ' — LingoUz O‘quvchi Profili',
-        'ogDescription' => "⭐ {$targetUser['xp']} XP  |  🔥 {$targetUser['streak_days']} kunlik streak. LingoUz orqali o‘zbek tilini o‘rganing!",
+        'ogDescription' => "{$targetUser['xp']} XP  |  {$targetUser['streak_days']} kunlik streak. LingoUz orqali o‘zbek tilini o‘rganing!",
         'ogImage' => "https://lingo.vexa.uz/og/profile/{$targetUser['id']}.png?v=" . time(),
         'ogUrl' => "https://lingo.vexa.uz/profile?u={$targetUser['id']}",
     ]);
@@ -902,7 +902,7 @@ function page_verify_certificate(string $code): void
         'course' => $course,
         'state' => $state,
         'completedAt' => $date ?: date('Y-m-d'),
-        'ogTitle' => '✅ Rasmiy Sertifikat: ' . $student['display_name'] . ' — LingoUz',
+        'ogTitle' => 'Rasmiy Sertifikat: ' . $student['display_name'] . ' — LingoUz',
         'ogDescription' => "Ushbu sertifikat «{$course['title']}» kursi muvaffaqiyatli tamomlanganligini tasdiqlaydi.",
     ]);
 }
@@ -922,7 +922,7 @@ function page_stories(): void
         'title' => t('Ovozli Ertaklar va Madaniy Hikoyalar — LingoUz'),
         'stories' => $stories,
         'user' => $user,
-        'ogTitle' => '📚 O‘zbek Xalq Ertaklari va Ovozli Hikoyalar — LingoUz',
+        'ogTitle' => 'O‘zbek Xalq Ertaklari va Ovozli Hikoyalar — LingoUz',
         'ogDescription' => 'Zumrad va Qimmat, Susambil, Oltin Tarvuz va Afandi latifalari. Audio talaffuz va interaktiv o‘rganish!',
     ]);
 }
@@ -939,7 +939,7 @@ function page_story(string $id): void
         'title' => (is_en() ? $story['title_en'] : $story['title_uz']) . ' — LingoUz',
         'story' => $story,
         'user' => $user,
-        'ogTitle' => '📖 ' . (is_en() ? $story['title_en'] : $story['title_uz']) . ' — Ovozli O‘zbek Xalq Ertagi',
+        'ogTitle' => (is_en() ? $story['title_en'] : $story['title_uz']) . ' — Ovozli O‘zbek Xalq Ertagi',
         'ogDescription' => is_en() ? $story['subtitle_en'] : $story['subtitle_uz'],
     ]);
 }

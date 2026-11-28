@@ -80,14 +80,14 @@ $user = auth_user();
                 <!-- Utility tools: Sound, Language & PWA -->
                 <div class="header-tools">
                     <button class="sound-toggle-btn" id="soundToggleBtn" type="button" title="<?= t('Ovoz effektlarini yoqish/o‘chirish') ?>" aria-label="<?= t('Ovoz effektlari') ?>">
-                        <span class="sound-icon-on">🔊</span>
-                        <span class="sound-icon-off" style="display:none">🔇</span>
+                        <span class="sound-icon-on"><?= icon('volume-2', 'ui-ico', 18) ?></span>
+                        <span class="sound-icon-off" style="display:none"><?= icon('volume-x', 'ui-ico', 18) ?></span>
                     </button>
                     <div class="lang-switch" role="group" aria-label="Language">
                         <?php foreach (LOCALES as $code => $name): ?><a href="<?= e(lang_url($code)) ?>" class="<?= locale() === $code ? 'is-active' : '' ?>" hreflang="<?= $code ?>" title="<?= $name ?>"><?= strtoupper($code) ?></a><?php endforeach; ?>
                     </div>
                     <button class="pwa-install-pill" id="pwaHeaderInstallBtn" type="button" title="<?= t('LingoUz mobil ilovasini yuklash') ?>">
-                        <span class="pwa-pill-icon">📥</span> <span class="pwa-pill-text"><?= t('Yuklash') ?></span>
+                        <span class="pwa-pill-icon"><?= icon('download', 'ui-ico', 15) ?></span> <span class="pwa-pill-text"><?= t('Yuklash') ?></span>
                     </button>
                 </div>
 
@@ -266,7 +266,7 @@ $user = auth_user();
             <!-- PWA Install Button inside Drawer -->
             <div class="drawer-pwa-wrap" id="drawerPwaWrap" style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08);">
                 <button type="button" class="btn btn-primary btn-block pwa-drawer-install-btn" id="pwaDrawerBtn">
-                    📥 <?= t('LingoUz ilovasini yuklash (PWA)') ?>
+                    <?= icon('download', 'ui-ico', 16) ?> <?= t('LingoUz ilovasini yuklash (PWA)') ?>
                 </button>
             </div>
         </div>
@@ -291,7 +291,7 @@ $user = auth_user();
     <div class="pwa-guide-modal" id="pwaGuideModal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
         <div class="pwa-guide-header">
             <div class="pwa-guide-title-box">
-                <span class="pwa-guide-icon">📱</span>
+                <span class="pwa-guide-icon"><?= icon('smartphone', 'ui-ico', 28) ?></span>
                 <h3 class="pwa-guide-title" id="pwaModalTitle"><?= t('LingoUz ilovasini o‘rnatish') ?></h3>
             </div>
             <button class="pwa-guide-close" id="pwaGuideClose" type="button" aria-label="<?= t('Yopish') ?>">&times;</button>
@@ -437,34 +437,34 @@ $user = auth_user();
             body.innerHTML = isEn ? `
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">1</span>
-                    <span class="pwa-step-text">Tap the <strong>Share</strong> button <span class="pwa-step-badge">⎋ / 📤</span> at the bottom of Safari.</span>
+                    <span class="pwa-step-text">Tap the <strong>Share</strong> button <span class="pwa-step-badge"><?= icon('share', 'ui-ico', 14) ?></span> at the bottom of Safari.</span>
                 </div>
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">2</span>
-                    <span class="pwa-step-text">Scroll down and select <strong>"Add to Home Screen"</strong> <span class="pwa-step-badge">➕</span>.</span>
+                    <span class="pwa-step-text">Scroll down and select <strong>"Add to Home Screen"</strong> <span class="pwa-step-badge"><?= icon('plus-square', 'ui-ico', 14) ?></span>.</span>
                 </div>
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">3</span>
                     <span class="pwa-step-text">Tap <strong>"Add"</strong> in the top right corner.</span>
                 </div>
                 <div class="pwa-guide-note">
-                    ✨ The LingoUz app icon will appear on your home screen and work smoothly even on slow internet!
+                    <?= icon('sparkles', 'ui-ico', 16) ?> The LingoUz app icon will appear on your home screen and work smoothly even on slow internet!
                 </div>
             ` : `
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">1</span>
-                    <span class="pwa-step-text">Safari brauzerining pastki panelidagi <strong>Ulashish ("Share")</strong> tugmasini bosing: <span class="pwa-step-badge">⎋ / 📤</span></span>
+                    <span class="pwa-step-text">Safari brauzerining pastki panelidagi <strong>Ulashish ("Share")</strong> tugmasini bosing: <span class="pwa-step-badge"><?= icon('share', 'ui-ico', 14) ?></span></span>
                 </div>
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">2</span>
-                    <span class="pwa-step-text">Menyuni pastga surib, <strong>"Bosh ekranga qo‘shish" (Add to Home Screen)</strong> tugmasini bosing: <span class="pwa-step-badge">➕</span></span>
+                    <span class="pwa-step-text">Menyuni pastga surib, <strong>"Bosh ekranga qo‘shish" (Add to Home Screen)</strong> tugmasini bosing: <span class="pwa-step-badge"><?= icon('plus-square', 'ui-ico', 14) ?></span></span>
                 </div>
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">3</span>
                     <span class="pwa-step-text">Yuqori o‘ng burchakdagi <strong>"Qo‘shish" (Add)</strong> tugmasini bosing.</span>
                 </div>
                 <div class="pwa-guide-note">
-                    ✨ LingoUz belgisi telefoningiz bosh ekranida paydo bo‘ladi va internet sekin bo‘lganda ham tez ishlaydi!
+                    <?= icon('sparkles', 'ui-ico', 16) ?> LingoUz belgisi telefoningiz bosh ekranida paydo bo‘ladi va internet sekin bo‘lganda ham tez ishlaydi!
                 </div>
             `;
         } else {
@@ -472,8 +472,8 @@ $user = auth_user();
             let inAppWarning = '';
             if (isInApp) {
                 inAppWarning = isEn
-                    ? '<div class="pwa-guide-note" style="margin-top:0;margin-bottom:12px;">⚠️ Opened inside an in-app browser. Tap the <strong>3 dots (⋮)</strong> at the top right and select <strong>"Open in Chrome / Browser"</strong> first.</div>'
-                    : '<div class="pwa-guide-note" style="margin-top:0;margin-bottom:12px;">⚠️ Ilova ichida ochilgan. Avval yuqori o‘ngdagi <strong>3 nuqta (⋮)</strong> ni bosib, <strong>"Brauzerda ochish" (Open in Chrome)</strong> ni tanlang.</div>';
+                    ? '<div class="pwa-guide-note" style="margin-top:0;margin-bottom:12px;">' + <?= json_encode(icon('alert-triangle', 'ui-ico', 16)) ?> + ' Opened inside an in-app browser. Tap the <strong>3 dots (⋮)</strong> at the top right and select <strong>"Open in Chrome / Browser"</strong> first.</div>'
+                    : '<div class="pwa-guide-note" style="margin-top:0;margin-bottom:12px;">' + <?= json_encode(icon('alert-triangle', 'ui-ico', 16)) ?> + ' Ilova ichida ochilgan. Avval yuqori o‘ngdagi <strong>3 nuqta (⋮)</strong> ni bosib, <strong>"Brauzerda ochish" (Open in Chrome)</strong> ni tanlang.</div>';
             }
             body.innerHTML = `
                 ${inAppWarning}

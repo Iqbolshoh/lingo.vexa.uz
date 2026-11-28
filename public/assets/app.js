@@ -106,7 +106,7 @@ const SoundFX = {
         } catch (e) {}
     },
 
-    // Bright, cheerful correct chime (Algor.uz / Duolingo style arpeggio) ✨
+    // Bright, cheerful correct chime (arpeggio)
     correct() {
         // G5 (784Hz) -> C6 (1046Hz) -> E6 (1318Hz)
         this.playTone(783.99, 'sine', 0.12, 0, 0.18);
@@ -114,20 +114,20 @@ const SoundFX = {
         this.playTone(1318.51, 'sine', 0.32, 0.16, 0.25);
     },
 
-    // Gentle 2-tone low wobble for mistakes 🤔
+    // Gentle 2-tone low wobble for mistakes
     wrong() {
         // Eb3 (155Hz) -> C3 (130Hz)
         this.playTone(155.56, 'triangle', 0.13, 0, 0.22);
         this.playTone(130.81, 'triangle', 0.22, 0.11, 0.20);
     },
 
-    // Coin Pickup Sound 🪙
+    // Coin pickup sound
     coin() {
         this.playTone(987.77, 'sine', 0.08, 0, 0.2); // B5
         this.playTone(1318.51, 'sine', 0.25, 0.08, 0.2); // E6
     },
 
-    // Match Success Chime ✨
+    // Match success chime
     match() {
         this.playTone(523.25, 'sine', 0.1, 0, 0.15); // C5
         this.playTone(659.25, 'sine', 0.1, 0.08, 0.15); // E5
@@ -135,7 +135,7 @@ const SoundFX = {
         this.playTone(1046.50, 'sine', 0.3, 0.24, 0.2); // C6
     },
 
-    // Streak / Power-up sound 🔥
+    // Streak / power-up sound
     streak() {
         const notes = [440, 554.37, 659.25, 880];
         notes.forEach((freq, idx) => {
@@ -143,7 +143,7 @@ const SoundFX = {
         });
     },
 
-    // Fanfare for Quiz 80%+ / Lesson / Story Victory 🎺🎉
+    // Fanfare for quiz 80%+ / lesson / story victory
     fanfare() {
         const notes = [523.25, 659.25, 783.99, 1046.50];
         notes.forEach((freq, idx) => {
@@ -169,7 +169,7 @@ window.showFloatingXP = function(targetEl, text = '+10 XP') {
     try {
         const badge = document.createElement('div');
         badge.className = 'floating-xp';
-        badge.innerHTML = `<span class="fx-star">⭐</span><span>${text}</span>`;
+        badge.innerHTML = `<span class="fx-star"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>${text}</span>`;
 
         let x = window.innerWidth / 2;
         let y = window.innerHeight / 2;
@@ -642,7 +642,7 @@ function handleCardClick(card) {
 
         SoundFX.coin();
         if (typeof window.showFloatingXP === 'function') {
-            window.showFloatingXP(card, '+10 🪙');
+            window.showFloatingXP(card, '+10');
         }
 
         const matchedEl = document.getElementById('matchedPairsCount');
@@ -1060,7 +1060,7 @@ document.addEventListener('click', (e) => {
     if (!targetWord) return;
 
     if (!window.speechChecker.isSupported) {
-        showSpeechToast('⚠️ Brauzeringiz mikrofon orqali ovozni tanishni qo‘llab-quvvatlamaydi (Chrome yoki Edge tavsiya etiladi).', 'retry', 4000);
+        showSpeechToast('<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Brauzeringiz mikrofon orqali ovozni tanishni qo‘llab-quvvatlamaydi (Chrome yoki Edge tavsiya etiladi).', 'retry', 4000);
         return;
     }
 
@@ -1071,7 +1071,7 @@ document.addEventListener('click', (e) => {
     }
 
     btn.classList.add('is-recording');
-    showSpeechToast('🎙️ Tinglanmoqda... «<strong>' + targetWord + '</strong>» deb ayting!', 'info', 5000);
+    showSpeechToast('<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg> Tinglanmoqda... «<strong>' + targetWord + '</strong>» deb ayting!', 'info', 5000);
 
     window.speechChecker.start({
         lang: 'uz-UZ',
@@ -1080,13 +1080,13 @@ document.addEventListener('click', (e) => {
             btn.classList.remove('is-recording');
             const res = evaluateSpeech(targetWord, primary, alternatives);
             if (res.ok) {
-                showSpeechToast(`🎉 <strong>${res.score}% moslik!</strong> Ajoyib talaffuz: «${res.recognized}»`, 'success', 3500);
+                showSpeechToast(`<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> <strong>${res.score}% moslik!</strong> Ajoyib talaffuz: «${res.recognized}»`, 'success', 3500);
                 if (typeof SoundFX !== 'undefined') SoundFX.correct();
                 if (typeof window.showFloatingXP === 'function') window.showFloatingXP(btn, '+10 XP');
                 const owl = document.querySelector('[data-owl]');
                 if (window.Owl && owl) Owl.play(owl, 'celebrate', 1500);
             } else {
-                showSpeechToast(`🤔 <strong>${res.score}%</strong>. Eshitildi: «${res.recognized}». Qayta urinib ko‘ring!`, 'retry', 3500);
+                showSpeechToast(`<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> <strong>${res.score}%</strong>. Eshitildi: «${res.recognized}». Qayta urinib ko‘ring!`, 'retry', 3500);
                 if (typeof SoundFX !== 'undefined') SoundFX.wrong();
                 if (typeof window.shakeElement === 'function') window.shakeElement(btn);
                 const owl = document.querySelector('[data-owl]');
@@ -1098,7 +1098,7 @@ document.addEventListener('click', (e) => {
             if (err.error === 'no-speech') {
                 showSpeechToast('Ovoz eshitilmadi. Qayta urinib ko‘ring.', 'retry', 2500);
             } else if (err.error === 'not-allowed') {
-                showSpeechToast('⚠️ Mikrofonga ruxsat berilmadi. Iltimos, brauzerda mikrofonni yoqing.', 'retry', 3500);
+                showSpeechToast('<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Mikrofonga ruxsat berilmadi. Iltimos, brauzerda mikrofonni yoqing.', 'retry', 3500);
             } else {
                 showSpeechToast('Xatolik yuz berdi. Qayta urinib ko‘ring.', 'retry', 2500);
             }

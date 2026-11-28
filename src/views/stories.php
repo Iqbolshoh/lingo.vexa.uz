@@ -10,9 +10,9 @@
                         <?= t('O‘zbek xalqining boy madaniyati, donoligi va qadriyatlarini aks ettiruvchi ertaklar. Har bir gapni ovozli eshiting, yangi so‘zlarni bosing va yakunda test orqali +20 XP ball to‘plang!') ?>
                     </p>
                     <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
-                        <span class="tag tag-emerald">🎧 <?= t('Gapma-gap audio o‘qish') ?></span>
-                        <span class="tag tag-gold">✨ <?= t('Bosiluvchi lug‘at') ?></span>
-                        <span class="tag tag-lapis">🎯 <?= t('Viktorina va XP mukofoti') ?></span>
+                        <span class="tag tag-emerald"><?= icon('headphones', 'ui-ico', 14) ?> <?= t('Gapma-gap audio o‘qish') ?></span>
+                        <span class="tag tag-gold"><?= icon('sparkles', 'ui-ico', 14) ?> <?= t('Bosiluvchi lug‘at') ?></span>
+                        <span class="tag tag-lapis"><?= icon('target', 'ui-ico', 14) ?> <?= t('Viktorina va XP mukofoti') ?></span>
                     </div>
                 </div>
                 <div class="hero-owl-ring">
@@ -31,7 +31,7 @@
                                 <?= e(is_en() ? $story['level_en'] : $story['level']) ?>
                             </span>
                             <span class="story-read-time">
-                                ⏱ <?= e(is_en() ? $story['read_time_en'] : $story['read_time']) ?>
+                                <?= icon('clock', 'ui-ico', 14) ?> <?= e(is_en() ? $story['read_time_en'] : $story['read_time']) ?>
                             </span>
                         </div>
                         <h3 class="story-title">
@@ -45,16 +45,16 @@
                     <div class="story-card-body">
                         <div class="story-meta-box">
                             <div class="story-meta-text">
-                                📖 <?= count($story['paragraphs']) ?> <?= t('ta matn qismi va audio talaffuz') ?>
+                                <?= icon('book-open', 'ui-ico', 14) ?> <?= count($story['paragraphs']) ?> <?= t('ta matn qismi va audio talaffuz') ?>
                             </div>
                             <div class="story-tags-row">
-                                <span class="tag tag-gold">🏆 <?= e($story['badge']) ?></span>
+                                <span class="tag tag-gold"><?= icon('trophy', 'ui-ico', 14) ?> <?= e($story['badge']) ?></span>
                                 <span class="tag tag-emerald">+20 XP</span>
                             </div>
                         </div>
 
                         <a href="/stories/<?= e($story['id']) ?>" class="btn btn-primary btn-block" style="justify-content: center; font-weight: 700;">
-                            <?= icon('play', '', 16) ?> <?= t('Ertakni o‘qish va tinglash') ?> ↗
+                            <?= icon('play', '', 16) ?> <?= t('Ertakni o‘qish va tinglash') ?>
                         </a>
                     </div>
                 </div>

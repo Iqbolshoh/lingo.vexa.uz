@@ -102,7 +102,7 @@ function generate_og_profile_image(int $userId): string
     imagettftext($im, 34, 0, 600, 385, $white, $fontBold, (int) $user['coins'] . " ta");
 
     // Footer info
-    imagettftext($im, 18, 0, 85, 545, $white, $fontBold, "👉 lingo.vexa.uz");
+    imagettftext($im, 18, 0, 85, 545, $white, $fontBold, "lingo.vexa.uz");
     imagettftext($im, 16, 0, 260, 545, $muted, $fontReg, "— O‘zbek tilini qiziqarli darslar orqali o‘rganing!");
 
     // Composite Lingo Mascot
@@ -191,7 +191,7 @@ function generate_og_word_image(int $wordId): string
         imagettftext($im, 22, 0, 85, 430, $muted, $fontReg, "Misol: «" . $example . "»");
     }
 
-    imagettftext($im, 18, 0, 85, 545, $white, $fontBold, "👉 lingo.vexa.uz/flashcards");
+    imagettftext($im, 18, 0, 85, 545, $white, $fontBold, "lingo.vexa.uz/flashcards");
     imagettftext($im, 16, 0, 380, 545, $muted, $fontReg, "— O‘zbek tilini audio va interaktiv o‘rganing!");
 
     // Mascot
@@ -252,7 +252,7 @@ function generate_og_default_image(): string
     imagettftext($im, 20, 0, 85, 425, $white, $fontReg, "• Ovozli audio lug‘at va mikrofonda talaffuz tekshirish");
     imagettftext($im, 20, 0, 85, 470, $white, $fontReg, "• Rasmiy Telegram Bot va kunlik o‘quv trenajyori");
 
-    imagettftext($im, 20, 0, 85, 550, $cyan, $fontBold, "👉 https://lingo.vexa.uz");
+    imagettftext($im, 20, 0, 85, 550, $cyan, $fontBold, "https://lingo.vexa.uz");
 
     $mascotPath = __DIR__ . '/../public/assets/icon-512.png';
     if (file_exists($mascotPath)) {

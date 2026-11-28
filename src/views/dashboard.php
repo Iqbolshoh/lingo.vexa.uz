@@ -60,7 +60,7 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                 </div>
                 <div class="tg-conn-actions">
                     <a href="https://t.me/<?= telegram_bot_username() ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-tg btn-sm">
-                        <?= t('Botni ochish') ?> ↗
+                        <?= t('Botni ochish') ?> <?= icon('external-link', 'ui-ico', 14) ?>
                     </a>
                     <form method="POST" action="/api/telegram/unlink" style="display:inline" onsubmit="return confirm('<?= t('Rostdan ham Telegram botni hisobingizdan uzmoqchimisiz?') ?>')">
                         <?= csrf_field() ?>
@@ -78,23 +78,23 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" fill="#ffffff"/></svg>
                             <span><?= t('Rasmiy Telegram Bot') ?></span>
                         </span>
-                        <span class="tg-chip-bonus">🎁 <?= t('+20 XP va 5 tanga sovg‘a!') ?></span>
+                        <span class="tg-chip-bonus"><?= icon('gift', 'ui-ico', 14) ?> <?= t('+20 XP va 5 tanga sovg‘a!') ?></span>
                     </div>
                     <div class="tg-banner-body">
                         <div class="tg-banner-text">
                             <h2><?= t('Telegram botimizga ulaning va har kuni 1 ta yangi so‘z o‘rganing!') ?></h2>
                             <p><?= t('Darslarni tashlab qo‘ymaslik uchun kundalik streak eslatmalari, mini-viktorinalar va ovozli yangi so‘zlar to‘g‘ridan-to‘g‘ri Telegramingizga keladi.') ?></p>
                             <div class="tg-features">
-                                <span class="tg-feat-item">🔥 <strong><?= t('Streak eslatmasi') ?></strong></span>
-                                <span class="tg-feat-item">📖 <strong><?= t('Kunlik 1 ta yangi so‘z') ?></strong></span>
-                                <span class="tg-feat-item">🎯 <strong><?= t('Interaktiv mini-testlar') ?></strong></span>
-                                <span class="tg-feat-item">⚡ <strong><?= t('1 bosishda ulanish') ?></strong></span>
+                                <span class="tg-feat-item"><?= icon('flame', 'ui-ico', 14) ?> <strong><?= t('Streak eslatmasi') ?></strong></span>
+                                <span class="tg-feat-item"><?= icon('book-open', 'ui-ico', 14) ?> <strong><?= t('Kunlik 1 ta yangi so‘z') ?></strong></span>
+                                <span class="tg-feat-item"><?= icon('target', 'ui-ico', 14) ?> <strong><?= t('Interaktiv mini-testlar') ?></strong></span>
+                                <span class="tg-feat-item"><?= icon('zap', 'ui-ico', 14) ?> <strong><?= t('1 bosishda ulanish') ?></strong></span>
                             </div>
                         </div>
                         <div class="tg-banner-action">
                             <a href="<?= e($telegramLinkUrl) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-telegram-cta" id="btnTgConnect">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" fill="#0284c7"/></svg>
-                                <span><?= t('Botni ulash (1 bosishda)') ?> ↗</span>
+                                <span><?= t('Botni ulash (1 bosishda)') ?></span> <?= icon('external-link', 'ui-ico', 14) ?>
                             </a>
                             <div class="tg-btn-subtext"><?= t('Telegram ochiladi va «Start»ni bosish kifoya') ?></div>
                         </div>
@@ -122,10 +122,10 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                             var banner = document.getElementById('tgBanner');
                             if (banner) {
                                 if (typeof window.showFloatingXP === 'function') {
-                                    window.showFloatingXP(banner, '+20 XP 🎁');
+                                    window.showFloatingXP(banner, '+20 XP');
                                 }
                                 banner.innerHTML = '<div style="padding:28px 24px;text-align:center;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border-radius:18px;box-shadow:0 12px 30px rgba(5,150,105,0.3);">' +
-                                    '<div style="font-size:36px;line-height:1;margin-bottom:10px">🎉</div>' +
+                                    '<div style="line-height:1;margin-bottom:10px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg></div>' +
                                     '<h3 style="font-size:22px;font-weight:800;margin:0 0 6px">Tabriklaymiz! Telegram botingiz ulandi!</h3>' +
                                     '<p style="margin:0 0 16px;opacity:.95;font-size:15px">Hisobingizga <b>+20 XP</b> va <b>5 ta tanga</b> qo‘shildi. (@' + (data.username || data.first_name || 'foydalanuvchi') + ')</p>' +
                                     '<a href="/dashboard" class="btn btn-gold btn-sm" style="font-weight:700">Sahifani yangilash</a>' +
@@ -169,7 +169,7 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                     <div class="bar bar-gold"><i style="width: <?= $level['percent'] ?>%"></i></div>
                 </div>
             </div>
-            <div class="stat-tile tone-ruby" id="streakStatTile" style="cursor:pointer" title="<?= t('Streak quvvatini his qilish uchun bosing!') ?>" onclick="if(typeof SoundFX!=='undefined'){SoundFX.streak();}if(typeof showFloatingXP==='function'){showFloatingXP(this, '🔥 <?= (int)$user['streak_days'] ?> kun streak!');}">
+            <div class="stat-tile tone-ruby" id="streakStatTile" style="cursor:pointer" title="<?= t('Streak quvvatini his qilish uchun bosing!') ?>" onclick="if(typeof SoundFX!=='undefined'){SoundFX.streak();}if(typeof showFloatingXP==='function'){showFloatingXP(this, '<?= (int)$user['streak_days'] ?> kun streak!');}">
                 <span class="stat-ico flame-spark"><?= icon('flame', '', 22) ?></span>
                 <div style="flex:1">
                     <strong><?= $todayXp ?> / <?= $goalXp ?> XP</strong><span><?= $goalPct >= 100 ? t('Bugungi maqsad bajarildi!') : t('bugungi maqsad') ?></span>
@@ -253,9 +253,9 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                             <?php foreach ($topLeaders as $i => $lead): 
                                 $isMe = (int)$lead['id'] === (int)$user['id'];
                                 $rankIco = match($i) {
-                                    0 => '🥇',
-                                    1 => '🥈',
-                                    2 => '🥉',
+                                    0 => icon('medal', 'ui-ico medal-ico gold', 18),
+                                    1 => icon('medal', 'ui-ico medal-ico silver', 18),
+                                    2 => icon('medal', 'ui-ico medal-ico bronze', 18),
                                     default => '#' . ($i + 1)
                                 };
                             ?>
@@ -282,7 +282,7 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                             <p class="small" style="color:#115e59;margin:2px 0 0"><?= t('So‘zlarni 3D kartochkalarda tezkor takrorlang va +2 XP to‘plang!') ?></p>
                         </div>
                     </div>
-                    <a href="/flashcards" class="btn btn-emerald btn-sm btn-block" style="margin-top:12px;background:#0d9488;border-color:#0f766e">
+                    <a href="/flashcards" class="btn btn-emerald btn-sm btn-block" style="margin-top:12px;background:#0d9488;border-color:#0f766e;color:#fff">
                         <?= icon('layers', '', 16) ?> <?= t('Mashqni boshlash') ?>
                     </a>
                 </div>

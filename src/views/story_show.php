@@ -7,7 +7,7 @@
             </a>
             <div style="display: flex; gap: 8px;">
                 <button type="button" class="btn btn-glass btn-sm" id="btnToggleLang" onclick="toggleTranslation()">
-                    🌐 <span id="langToggleText"><?= t('Inglizcha tarjimani ko‘rsatish') ?></span>
+                    <?= icon('globe', 'ui-ico', 16) ?> <span id="langToggleText"><?= t('Inglizcha tarjimani ko‘rsatish') ?></span>
                 </button>
             </div>
         </div>
@@ -19,9 +19,9 @@
                     <span class="story-level-pill">
                         <?= e(is_en() ? $story['level_en'] : $story['level']) ?>
                     </span>
-                    <span class="story-read-time">⏱ <?= e(is_en() ? $story['read_time_en'] : $story['read_time']) ?></span>
+                    <span class="story-read-time"><?= icon('clock', 'ui-ico', 14) ?> <?= e(is_en() ? $story['read_time_en'] : $story['read_time']) ?></span>
                 </div>
-                <span class="tag tag-gold">⭐ +20 XP</span>
+                <span class="tag tag-gold"><?= icon('star', 'ui-ico', 14) ?> +20 XP</span>
             </div>
             <h1 class="story-title" style="font-size: 30px; margin-top: 10px;">
                 <?= e(is_en() ? $story['title_en'] : $story['title_uz']) ?>
@@ -64,7 +64,7 @@
         <!-- Story Comprehension Mini-Quiz -->
         <div class="card story-quiz-card" id="storyQuizBox">
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-                <span class="tag tag-emerald">🎯 <?= t('Ertakni tushunish testi') ?></span>
+                <span class="tag tag-emerald"><?= icon('target', 'ui-ico', 14) ?> <?= t('Ertakni tushunish testi') ?></span>
                 <span style="font-size: 13px; color: var(--ink-soft); font-weight: 700;">+20 XP</span>
             </div>
             <h3 style="font-size: 20px; font-weight: 800; color: var(--ink); margin: 0 0 16px;">
@@ -152,7 +152,7 @@ function checkStoryAnswer(chosen, correct, explanation) {
         quizCompleted = true;
         resBox.style.background = '#dcfce7';
         resBox.style.color = '#065f46';
-        resBox.innerHTML = '🎉 <b>To‘g‘ri javob! +20 XP qo‘shildi!</b><br><small style="opacity:.9">' + explanation + '</small>';
+        resBox.innerHTML = '<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> <b>To‘g‘ri javob! +20 XP qo‘shildi!</b><br><small style="opacity:.9">' + explanation + '</small>';
 
         if (typeof window.SoundFX !== 'undefined') window.SoundFX.correct();
         if (typeof window.showFloatingXP === 'function' && btns[chosen]) {
@@ -177,7 +177,7 @@ function checkStoryAnswer(chosen, correct, explanation) {
         }
         resBox.style.background = '#fee2e2';
         resBox.style.color = '#991b1b';
-        resBox.innerHTML = '❌ <b>Xato javob.</b> To‘g‘ri javob yashil rang bilan belgilandi.<br><small style="opacity:.9">' + explanation + '</small>';
+        resBox.innerHTML = '<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> <b>Xato javob.</b> To‘g‘ri javob yashil rang bilan belgilandi.<br><small style="opacity:.9">' + explanation + '</small>';
     }
 }
 </script>

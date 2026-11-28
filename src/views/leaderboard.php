@@ -41,7 +41,7 @@ $rest = array_slice($leaders, 3);
                     <!-- 2nd Place (Silver) -->
                     <?php if (isset($top3[1])): $s = $top3[1]; $isMe = $currentUser && (int)$currentUser['id'] === (int)$s['id']; ?>
                         <div class="podium-card podium-silver <?= $isMe ? 'is-me' : '' ?>">
-                            <div class="podium-badge medal-silver">🥈 #2</div>
+                            <div class="podium-badge medal-silver"><?= icon('medal', 'ui-ico', 14) ?> #2</div>
                             <div class="podium-avatar">
                                 <?= icon('user', '', 36) ?>
                             </div>
@@ -57,8 +57,8 @@ $rest = array_slice($leaders, 3);
                     <!-- 1st Place (Gold Champion) -->
                     <?php if (isset($top3[0])): $g = $top3[0]; $isMe = $currentUser && (int)$currentUser['id'] === (int)$g['id']; ?>
                         <div class="podium-card podium-gold <?= $isMe ? 'is-me' : '' ?>">
-                            <div class="podium-crown">👑</div>
-                            <div class="podium-badge medal-gold">🥇 #1</div>
+                            <div class="podium-crown"><?= icon('crown', 'ui-ico crown-ico', 28) ?></div>
+                            <div class="podium-badge medal-gold"><?= icon('medal', 'ui-ico', 14) ?> #1</div>
                             <div class="podium-avatar avatar-gold">
                                 <?= icon('trophy', '', 40) ?>
                             </div>
@@ -74,7 +74,7 @@ $rest = array_slice($leaders, 3);
                     <!-- 3rd Place (Bronze) -->
                     <?php if (isset($top3[2])): $b = $top3[2]; $isMe = $currentUser && (int)$currentUser['id'] === (int)$b['id']; ?>
                         <div class="podium-card podium-bronze <?= $isMe ? 'is-me' : '' ?>">
-                            <div class="podium-badge medal-bronze">🥉 #3</div>
+                            <div class="podium-badge medal-bronze"><?= icon('medal', 'ui-ico', 14) ?> #3</div>
                             <div class="podium-avatar">
                                 <?= icon('user', '', 36) ?>
                             </div>
@@ -116,9 +116,9 @@ $rest = array_slice($leaders, 3);
                         ?>
                             <tr class="<?= $isMe ? 'my-rank-row' : '' ?>">
                                 <td>
-                                    <?php if ($rank === 1): ?><span class="rank-badge rank-1">🥇 1</span>
-                                    <?php elseif ($rank === 2): ?><span class="rank-badge rank-2">🥈 2</span>
-                                    <?php elseif ($rank === 3): ?><span class="rank-badge rank-3">🥉 3</span>
+                                    <?php if ($rank === 1): ?><span class="rank-badge rank-1"><?= icon('medal', 'ui-ico medal-ico gold', 14) ?> 1</span>
+                                    <?php elseif ($rank === 2): ?><span class="rank-badge rank-2"><?= icon('medal', 'ui-ico medal-ico silver', 14) ?> 2</span>
+                                    <?php elseif ($rank === 3): ?><span class="rank-badge rank-3"><?= icon('medal', 'ui-ico medal-ico bronze', 14) ?> 3</span>
                                     <?php else: ?><span class="rank-badge">#<?= $rank ?></span>
                                     <?php endif; ?>
                                 </td>
