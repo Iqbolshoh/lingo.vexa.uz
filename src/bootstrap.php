@@ -107,7 +107,27 @@ class LingoPDO extends PDO
     }
 }
 
-const LINGO_ASSET_VERSION = 1795866918;
+const LINGO_ASSET_VERSION = 1795867306;
+
+/** Reads a .env value (Laravel env() when booted, otherwise the raw .env file). */
+function app_env(string $key, mixed $default = null): mixed
+{
+    if (function_exists('env') && env($key) !== null) {
+        return env($key);
+    }
+    static $file = null;
+    if ($file === null) {
+        $file = [];
+        $path = __DIR__ . '/../.env';
+        foreach (is_readable($path) ? (file($path, FILE_IGNORE_NEW_LINES) ?: []) : [] as $line) {
+            $line = trim($line);
+            if ($line === '' || str_starts_with($line, '#') || !str_contains($line, '=')) continue;
+            [$k, $v] = explode('=', $line, 2);
+            $file[trim($k)] = trim($v, " \t\n\r\0\x0B\"'");
+        }
+    }
+    return $file[$key] ?? $default;
+}
 
 function redis_client(): ?Redis
 {
@@ -130,7 +150,11 @@ function redis_client(): ?Redis
             $failed = true;
             return null;
         }
-        $r->auth(['lingo', 'f82a93c71b054e2098b965e631df40a7d903e1cb24a87b12']);
+        $user = (string) app_env('REDIS_USERNAME', '');
+        $pass = (string) app_env('REDIS_PASSWORD', '');
+        if ($pass !== '') {
+            $r->auth($user !== '' ? [$user, $pass] : $pass);
+        }
         $r->setOption(Redis::OPT_PREFIX, 'lingo:app:');
         $r->setOption(Redis::OPT_SERIALIZER, Redis::SERIALIZER_PHP);
         $redis = $r;

@@ -11,6 +11,7 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
     ];
 }, $words)), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
 ?>
+<link rel="stylesheet" href="/assets/flashcards.css?v=<?= filemtime(__DIR__ . '/../../public/assets/flashcards.css') ?>">
 <div class="pg flashcards-pg">
     <div class="container">
         <section class="pg-hero theme-teal">

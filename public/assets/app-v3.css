@@ -2549,3 +2549,18 @@ button.btn-header-logout { cursor: pointer; font: inherit; }
 .crown-ico { color: #f5b301; }
 .mini-rank .ui-ico { vertical-align: middle; }
 .fx-star svg { color: #f5b301; vertical-align: -0.15em; }
+
+/* Header fit on laptop widths (1081–1500px): logged-in admin header overflowed
+   by up to 140px and cut off the logout button. Collapse secondary labels to icons. */
+@media (min-width: 1081px) and (max-width: 1500px) {
+    .pwa-install-pill .pwa-pill-text,
+    .btn-header-logout span,
+    .btn-chip-admin span { display: none; }
+    .pwa-install-pill { padding: 6px 9px; }
+    .user-name { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: middle; }
+    .main-nav.desktop-nav a { padding: 6px 10px; gap: 5px; }
+}
+@media (min-width: 1081px) and (max-width: 1280px) {
+    .main-nav.desktop-nav a svg { display: none; }
+    .user-name { display: none; }
+}
