@@ -1177,4 +1177,6 @@ return array (
   'LingoUz mobil ilovasini yuklash' => 'Download LingoUz mobile app',
   'LingoUz mobil ilovasini yuklash' => 'Download LingoUz mobile app',
   'LingoUz Ilovasi' => 'LingoUz App',
+  'Keyingi o‘ringacha :n XP qoldi' => ':n XP to the next place',
+  'Siz yetakchisiz!' => 'You are the leader!',
 );
