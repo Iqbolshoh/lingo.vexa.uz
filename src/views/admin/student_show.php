@@ -91,6 +91,23 @@
                     <?php $s = $student; require __DIR__ . '/_student_fields.php'; ?>
                     <div class="form-foot"><button class="btn btn-primary btn-sm">Ma’lumotlarni saqlash</button></div>
                 </form>
+                <form method="POST" action="/admin/students/<?= (int) $student['id'] ?>/pilot" class="card">
+                    <?= lingo_csrf_field() ?>
+                    <h3 class="card-title" style="margin-top:0"><?= icon('trending-up', '', 18) ?> Pilot</h3>
+                    <div class="field"><label>Pilot guruhi</label>
+                        <select name="pilot_group"><option value="">Pilotda emas</option>
+                            <?php foreach (PILOT_GROUPS as $gk => $gl): ?><option value="<?= $gk ?>" <?= ($student['pilot_group'] ?? '') === $gk ? 'selected' : '' ?>><?= e($gl) ?></option><?php endforeach; ?>
+                        </select></div>
+                    <div class="field"><label>Rozilik</label>
+                        <select name="consent_by">
+                            <option value="">Olinmagan</option>
+                            <option value="self" <?= ($student['consent_by'] ?? '') === 'self' ? 'selected' : '' ?>>O‘zi rozi (18+)</option>
+                            <option value="parent" <?= ($student['consent_by'] ?? '') === 'parent' ? 'selected' : '' ?>>Ota-ona roziligi (voyaga yetmagan)</option>
+                        </select></div>
+                    <?php if (!empty($student['consent_at'])): ?><p class="small muted">Rozilik sanasi: <?= e(substr((string) $student['consent_at'], 0, 16)) ?></p><?php endif; ?>
+                    <?php if (($student['age_band'] ?? '') !== '18+' && ($student['consent_by'] ?? '') === 'self'): ?><p class="small" style="color:#b91c1c">Yoshi 18 dan kichik: ota-ona roziligi kerak.</p><?php endif; ?>
+                    <div class="form-foot"><button class="btn btn-primary btn-sm">Saqlash</button></div>
+                </form>
                 <form method="POST" action="/admin/students/<?= (int) $student['id'] ?>/password" class="card field">
                     <?= lingo_csrf_field() ?>
                     <label>Yangi parol o‘rnatish</label>

@@ -37,6 +37,19 @@ $passed = $result['passed'];
             </div>
         </section>
 
+        <form method="POST" action="/lessons/<?= (int) $lesson['id'] ?>/feedback" class="card lesson-feedback">
+            <?= lingo_csrf_field() ?>
+            <h3 class="card-title" style="margin-top:0"><?= icon('message-square', '', 20) ?> <?= $feedback ? t('Bahoingiz uchun rahmat!') : t('Bu dars sizga qanchalik foydali bo‘ldi?') ?></h3>
+            <div class="rating-stars" role="radiogroup" aria-label="<?= t('Baho') ?>">
+                <?php for ($r = 5; $r >= 1; $r--): ?>
+                    <input type="radio" id="rate<?= $r ?>" name="rating" value="<?= $r ?>" <?= (int) ($feedback['rating'] ?? 0) === $r ? 'checked' : '' ?> required>
+                    <label for="rate<?= $r ?>" title="<?= $r ?>/5"><?= icon('star', '', 28) ?></label>
+                <?php endfor; ?>
+            </div>
+            <textarea name="comment" rows="2" maxlength="500" placeholder="<?= t('Izoh (ixtiyoriy): nima yoqdi, nima qiyin bo‘ldi?') ?>"><?= e((string) ($feedback['comment'] ?? '')) ?></textarea>
+            <div class="form-foot"><button class="btn btn-primary btn-sm"><?= $feedback ? t('Yangilash') : t('Yuborish') ?></button></div>
+        </form>
+
         <?php if ($result['details']): ?>
             <h2 class="section-h"><?= icon('check-circle', '', 24) ?> <?= t('Javoblar tahlili') ?></h2>
             <div class="review-list">

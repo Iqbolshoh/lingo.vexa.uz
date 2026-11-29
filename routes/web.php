@@ -14,6 +14,7 @@ require_once base_path('src/og.php');
 require_once base_path('src/stories.php');
 require_once base_path('src/auth.php');
 require_once base_path('src/course_tests.php');
+require_once base_path('src/pilot.php');
 
 // Helper wrapper for request handling
 if (!function_exists('run_action')) {
@@ -62,6 +63,8 @@ Route::get('/lessons/{id}', function ($id) { run_action('page_lesson', (int) $id
 Route::post('/lessons/{id}/quiz', function ($id) { run_action('action_submit_quiz', (int) $id); });
 Route::post('/lessons/{id}/game', function ($id) { run_action('action_game_complete', (int) $id); });
 Route::get('/lessons/{id}/result', function ($id) { run_action('page_quiz_result', (int) $id); });
+Route::post('/lessons/{id}/feedback', function ($id) { run_action('action_lesson_feedback', (int) $id); });
+Route::post('/premium/interest', function () { run_action('action_premium_interest'); });
 
 // Profile & Live & Certificate
 Route::get('/profile', function () { run_action('page_profile'); });
@@ -136,6 +139,8 @@ Route::prefix('admin')->group(function () {
     Route::post('/unlock', function () { run_action('action_admin_unlock'); });
     Route::get('/gradebook', function () { run_action('page_admin_gradebook'); });
     Route::get('/stats', function () { run_action('page_admin_stats'); });
+    Route::get('/pilot', function () { run_action('page_admin_pilot'); });
+    Route::post('/students/{id}/pilot', function ($id) { run_action('action_admin_student_pilot', (int) $id); });
     Route::get('/export/students', function () { run_action('action_admin_export_students'); });
     Route::get('/export/gradebook', function () { run_action('action_admin_export_gradebook'); });
     Route::get('/export', function () { run_action('action_admin_export'); });

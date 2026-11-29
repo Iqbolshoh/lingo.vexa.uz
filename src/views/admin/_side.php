@@ -5,6 +5,7 @@ $items = [
     ['courses', '/admin/courses', 'book-open', 'Kurslar va darslar'],
     ['students', '/admin/students', 'users', 'O‘quvchilar'],
     ['stats', '/admin/stats', 'star', 'Statistika'],
+    ['pilot', '/admin/pilot', 'trending-up', 'Pilot hisoboti'],
     ['gradebook', '/admin/gradebook', 'target', 'Baholar jurnali'],
     ['enrollments', '/admin/enrollments', 'message-square', 'Arizalar'],
     ['live', '/admin/live', 'video', 'Jonli darslar'],

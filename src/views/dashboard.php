@@ -197,6 +197,25 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                         </div>
                     </div>
                 <?php endif; ?>
+                <?php $premiumPicked = premium_interest_plans((int) $user['id']); ?>
+                <div class="card premium-teaser" id="premium">
+                    <div style="flex:1;min-width:220px">
+                        <div class="small" style="font-weight:800;letter-spacing:.6px;color:#b45309;text-transform:uppercase"><?= t('Tez orada') ?></div>
+                        <strong style="font-family:var(--font-heading);font-size:18px;color:var(--ink)"><?= t('LingoUz Premium') ?></strong>
+                        <p class="small muted" style="margin:4px 0 0"><?= t('Asosiy darslar bepul qoladi. Qiziq bo‘lsa, belgilang — ishga tushganda birinchi bo‘lib xabar beramiz.') ?></p>
+                    </div>
+                    <?php foreach (PREMIUM_PLANS as $plan => [$name, $price, $desc]): ?>
+                        <form method="POST" action="/premium/interest" class="premium-plan">
+                            <?= lingo_csrf_field() ?><input type="hidden" name="plan" value="<?= $plan ?>"><input type="hidden" name="source" value="dashboard">
+                            <strong><?= e($name) ?></strong><span class="small"><?= e(t($price)) ?></span><span class="small muted"><?= e(t($desc)) ?></span>
+                            <?php if (in_array($plan, $premiumPicked, true)): ?>
+                                <span class="tag tag-emerald"><?= icon('check-circle', '', 12) ?> <?= t('Belgilandi') ?></span>
+                            <?php else: ?>
+                                <button class="btn btn-ghost btn-sm"><?= t('Menga qiziq') ?></button>
+                            <?php endif; ?>
+                        </form>
+                    <?php endforeach; ?>
+                </div>
                 <h2 class="section-h"><?= icon('layers', '', 24) ?> <?= t('Mening kurslarim') ?> <small><?= t('Keyingi dars uchun testdan 80%+ kerak') ?></small></h2>
                 <div class="course-grid">
                     <?php foreach ($courseStates as $cs): $c = $cs['course']; ?>

@@ -195,3 +195,8 @@
     .ps-verify .verify-card-title { font-size: 24px; line-height: 1.25; }
     .ps-verify .cert-verify-card .btn-lg { font-size: 15px; width: 100%; justify-content: center; }
 }
+
+/* "Premium coming soon" interest card on the dashboard */
+.premium-teaser { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; margin-bottom: 18px; }
+.premium-plan { display: flex; flex-direction: column; gap: 4px; min-width: 160px; flex: 1; padding: 12px; border: 1px solid var(--line); border-radius: 14px; }
+.premium-plan .btn, .premium-plan .tag { margin-top: auto; align-self: flex-start; }

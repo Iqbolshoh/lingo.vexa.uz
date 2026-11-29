@@ -600,6 +600,7 @@ function page_quiz_result(int $lessonId): void
             'details' => json_decode((string) $attempt['details_json'], true) ?: [],
         ],
         'nextLesson' => next_lesson_in_course($lesson),
+        'feedback' => lesson_feedback_for((int) $user['id'], $lessonId),
     ]);
 }
 
