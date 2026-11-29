@@ -9,7 +9,7 @@
                     <div class="q-step <?= $i === 0 ? 'is-active' : '' ?>" data-type="choice">
                         <span class="ex-kind"><?= icon('target', '', 13) ?> <?= t('Daraja testi · bilmasangiz, taxmin qilmang') ?></span>
                         <h3 class="ex-prompt"><?= t('«:word» — nima degani?', ['word' => $q['word']]) ?></h3>
-                        <?php if (!is_en()): ?><p class="ex-sub">What does it mean?</p><?php endif; ?>
+                        <?php if (!is_en()): ?><p class="ex-sub"><?= is_ru() ? 'Что это значит?' : 'What does it mean?' ?></p><?php endif; ?>
                         <div class="ex-options">
                             <?php foreach ($q['options'] as $oi => $opt): ?>
                                 <label class="ex-opt"><input type="radio" name="p_<?= $i ?>" value="<?= $oi ?>"><span class="key"><?= chr(65 + $oi) ?></span><span><?= e($opt) ?></span></label>

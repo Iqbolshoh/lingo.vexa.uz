@@ -107,7 +107,7 @@ class LingoPDO extends PDO
     }
 }
 
-const LINGO_ASSET_VERSION = 1795961526;
+const LINGO_ASSET_VERSION = 1795962338;
 
 /** Reads a .env value (Laravel env() when booted, otherwise the raw .env file). */
 function app_env(string $key, mixed $default = null): mixed
@@ -533,7 +533,7 @@ function render(string $view, array $data = []): void
         ob_start();
         require $layoutPath;
         $html = ob_get_clean();
-        if (locale() === 'uz') {
+        if (locale() !== 'en') {
             $html = to_std_latin_html($html);
         }
         echo $html;

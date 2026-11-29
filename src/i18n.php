@@ -7,10 +7,12 @@ declare(strict_types=1);
  * src/lang/en.php keyed by the exact Uzbek text. Missing keys fall back to
  * Uzbek, so a forgotten string never breaks a page.
  *
- * Locale: ?lang=uz|en (remembered in a cookie) → cookie → Accept-Language.
+ * Locale: ?lang=uz|en|ru (remembered in a cookie) → cookie → Accept-Language.
+ * Russian (src/lang/ru.php) translates the interface only: lesson content keeps the Uzbek
+ * view with its translation line, which holds Russian in the Russian-speakers course.
  */
 
-const LOCALES = ['uz' => 'O‘zbekcha', 'en' => 'English'];
+const LOCALES = ['uz' => 'O‘zbekcha', 'en' => 'English', 'ru' => 'Русский'];
 
 /**
  * Normalizes Uzbek text to the standard Latin alphabet (o‘, g‘, sh, ch).
@@ -104,14 +106,23 @@ function is_en(): bool
     return locale() === 'en';
 }
 
+function is_ru(): bool
+{
+    return locale() === 'ru';
+}
+
 /** Translate a UI string; :name placeholders are filled with escaped values. */
 function t(string $uz, array $params = [], bool $escape = true): string
 {
-    static $dict = null;
+    static $dicts = [];
     $text = $uz;
-    if (is_en()) {
-        $dict ??= (require __DIR__ . '/lang/en.php') + (require __DIR__ . '/lang/en_extra.php');
-        $text = $dict[$uz] ?? $dict[to_std_latin($uz)] ?? $uz;
+    $lang = locale();
+    if ($lang === 'en' || $lang === 'ru') {
+        $dicts[$lang] ??= $lang === 'en'
+            ? (require __DIR__ . '/lang/en.php') + (require __DIR__ . '/lang/en_extra.php')
+            : (is_file(__DIR__ . '/lang/ru.php') ? require __DIR__ . '/lang/ru.php' : []);
+        $dict = $dicts[$lang];
+        $text = $dict[$uz] ?? $dict[to_std_latin($uz)] ?? to_std_latin($uz);
     } else {
         $text = to_std_latin($text);
     }
@@ -139,7 +150,7 @@ function lang_url(string $lang): string
     return $path . '?' . http_build_query($params);
 }
 
-/** Strings used by public/assets/*.js; sent as window.I18N in English mode. */
+/** Strings used by public/assets/*.js; sent as window.I18N in English and Russian mode. */
 const JS_STRINGS = [
     'Parolni ko‘rsatish', 'Parolni yashirish',
     'Tarjimani yashirish', 'Tarjimani ko‘rsatish', '+:n tanga hisobingizga qo‘shildi! Jami: :total.',
@@ -152,7 +163,7 @@ const JS_STRINGS = [
 
 function js_translations(): array
 {
-    if (!is_en()) {
+    if (locale() === 'uz') {
         return [];
     }
     $out = [];

@@ -2571,3 +2571,15 @@ button.btn-header-logout { cursor: pointer; font: inherit; }
 .pw-toggle { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 10px; background: transparent; color: var(--ink-soft); cursor: pointer; }
 .pw-toggle:hover { background: var(--sunken); color: var(--ink); }
 .pw-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+
+/* Three-language switch (UZ/EN/RU): on phones the install pill shrinks to its icon so the menu button stays on screen. */
+@media (max-width: 520px) {
+    .site-header .pwa-install-pill .pwa-pill-text { display: none; }
+    .site-header .pwa-install-pill { padding: 6px 8px; }
+    .site-header .lang-switch { margin-right: 0; padding: 2px; }
+    .site-header .lang-switch a { padding: 4px 6px; font-size: 10.5px; }
+}
+@media (max-width: 360px) {
+    .site-header #soundToggleBtn { display: none !important; }
+    .site-header .brand-name { font-size: 17px; }
+}

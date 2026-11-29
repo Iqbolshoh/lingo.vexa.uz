@@ -371,7 +371,7 @@ $user = auth_user();
         </div>
     </footer>
 
-    <?php if (is_en()): ?><script>window.I18N = <?= json_encode(js_translations(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script><?php endif; ?>
+    <?php if (locale() !== 'uz'): ?><script>window.I18N = <?= json_encode(js_translations(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script><?php endif; ?>
     <script src="/assets/app.js?v=<?= LINGO_ASSET_VERSION ?>"></script>
     <script>
     // PWA Service Worker & Install Prompt Flow

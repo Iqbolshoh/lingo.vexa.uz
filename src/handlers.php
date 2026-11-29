@@ -731,7 +731,9 @@ function page_flashcards(): void
             return $stmt->fetchAll();
         });
     } else {
-        $allVocab = cache_remember("flashcards:all", 300, function() use ($pdo) {
+        // The Russian-speakers course stores Russian meanings: mix it only into a Russian-track deck.
+        $ruDeck = ($user['track'] ?? '') === 'ru';
+        $allVocab = cache_remember('flashcards:all:' . ($ruDeck ? 'ru' : 'en'), 300, function() use ($pdo, $ruDeck) {
             return $pdo->query('
                 SELECT v.id, v.lesson_id, v.word_uz, v.word_en, v.pronunciation, v.example,
                        l.title as lesson_title, l.title_en as lesson_title_en,
@@ -739,6 +741,7 @@ function page_flashcards(): void
                 FROM vocabulary v
                 JOIN lessons l ON l.id = v.lesson_id
                 JOIN courses c ON c.id = l.course_id
+                WHERE ' . ($ruDeck ? "c.track = 'ru'" : "(c.track IS NULL OR c.track <> 'ru')") . '
             ')->fetchAll();
         });
     }

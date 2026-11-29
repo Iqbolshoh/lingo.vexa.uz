@@ -121,12 +121,18 @@ function recommended_courses(array $user): array
 function build_placement(): array
 {
     $pdo = db();
-    $starter = $pdo->query("SELECT id FROM courses WHERE status = 'published' AND category = 'language' ORDER BY sort_order, id LIMIT 1")->fetchColumn();
+    // Russian speakers are placed with their own course (its meanings are in Russian).
+    $ru = (auth_user()['track'] ?? '') === 'ru';
+    $starter = $pdo->query("SELECT id FROM courses WHERE status = 'published' AND category = 'language' AND " . ($ru ? "track = 'ru'" : "(track IS NULL OR track <> 'ru')") . " ORDER BY sort_order, id LIMIT 1")->fetchColumn()
+        ?: $pdo->query("SELECT id FROM courses WHERE status = 'published' AND category = 'language' ORDER BY sort_order, id LIMIT 1")->fetchColumn();
     if (!$starter) {
         return [];
     }
     $lessons = course_lessons((int) $starter);
-    $allWords = $pdo->query('SELECT word_en FROM vocabulary')->fetchAll(PDO::FETCH_COLUMN);
+    // Distractors from the same course, so they share its translation language.
+    $words = $pdo->prepare('SELECT v.word_en FROM vocabulary v JOIN lessons l ON l.id = v.lesson_id WHERE l.course_id = ?');
+    $words->execute([(int) $starter]);
+    $allWords = $words->fetchAll(PDO::FETCH_COLUMN);
     $questions = [];
     foreach ($lessons as $l) {
         $stmt = $pdo->prepare('SELECT word_uz, word_en FROM vocabulary WHERE lesson_id = ? ORDER BY random() LIMIT 2');
