@@ -72,18 +72,18 @@ function generate_og_profile_image(int $userId): string
     $muted = imagecolorallocate($im, 203, 213, 225);
 
     // Brand Title
-    imagettftext($im, 20, 0, 85, 105, $cyan, $fontBold, "LINGOUZ  ·  O‘ZBEK TILINI O‘RGANISH PLATFORMASI");
+    imagettftext($im, 20, 0, 85, 105, $cyan, $fontBold, to_new_latin("LINGOUZ  ·  O‘ZBEK TILINI O‘RGANISH PLATFORMASI"));
 
     // Student Display Name
-    $displayName = to_std_latin($user['display_name']);
+    $displayName = to_new_latin($user['display_name']);
     if (mb_strlen($displayName) > 24) {
         $displayName = mb_substr($displayName, 0, 22) . '...';
     }
     imagettftext($im, 46, 0, 85, 200, $white, $fontBold, $displayName);
 
     // Subtitle / Level
-    $levelName = to_std_latin($user['language_level'] ?: 'A0 Boshlang‘ich');
-    imagettftext($im, 22, 0, 85, 250, $muted, $fontReg, "O‘quvchi profili  |  Daraja: " . $levelName);
+    $levelName = to_new_latin($user['language_level'] ?: 'A0 Boshlang‘ich');
+    imagettftext($im, 22, 0, 85, 250, $muted, $fontReg, to_new_latin("O‘quvchi profili  |  Daraja: " . $levelName));
 
     // Stat Box 1: Streak
     $boxBg = imagecolorallocatealpha($im, 0, 0, 0, 100);
@@ -103,7 +103,7 @@ function generate_og_profile_image(int $userId): string
 
     // Footer info
     imagettftext($im, 18, 0, 85, 545, $white, $fontBold, "lingo.vexa.uz");
-    imagettftext($im, 16, 0, 260, 545, $muted, $fontReg, "— O‘zbek tilini qiziqarli darslar orqali o‘rganing!");
+    imagettftext($im, 16, 0, 260, 545, $muted, $fontReg, to_new_latin("— O‘zbek tilini qiziqarli darslar orqali o‘rganing!"));
 
     // Composite Lingo Mascot
     $mascotPath = __DIR__ . '/../public/assets/icon-512.png';
@@ -171,10 +171,10 @@ function generate_og_word_image(int $wordId): string
     $glassBg = imagecolorallocatealpha($im, 0, 0, 0, 110);
     gd_draw_rounded_rect($im, 40, 40, $w - 40, $h - 40, 24, $glassBg);
 
-    imagettftext($im, 20, 0, 85, 105, $cyan, $fontBold, "LINGOUZ  ·  KUNLIK SO‘Z / WORD OF THE DAY");
+    imagettftext($im, 20, 0, 85, 105, $cyan, $fontBold, to_new_latin("LINGOUZ  ·  KUNLIK SO‘Z / WORD OF THE DAY"));
 
     // Uzbek Word
-    $wordUz = to_std_latin($word['word_uz']);
+    $wordUz = to_new_latin($word['word_uz']);
     imagettftext($im, 56, 0, 85, 220, $gold, $fontBold, $wordUz);
 
     // Pronunciation
@@ -187,12 +187,12 @@ function generate_og_word_image(int $wordId): string
 
     // Example
     if (!empty($word['example'])) {
-        $example = to_std_latin($word['example']);
+        $example = to_new_latin($word['example']);
         imagettftext($im, 22, 0, 85, 430, $muted, $fontReg, "Misol: «" . $example . "»");
     }
 
-    imagettftext($im, 18, 0, 85, 545, $white, $fontBold, "lingo.vexa.uz/flashcards");
-    imagettftext($im, 16, 0, 380, 545, $muted, $fontReg, "— O‘zbek tilini audio va interaktiv o‘rganing!");
+    imagettftext($im, 18, 0, 85, 545, $white, $fontBold, to_new_latin("lingo.vexa.uz/flashcards"));
+    imagettftext($im, 16, 0, 380, 545, $muted, $fontReg, to_new_latin("— O‘zbek tilini audio va interaktiv o‘rganing!"));
 
     // Mascot
     $mascotPath = __DIR__ . '/../public/assets/icon-512.png';
@@ -246,11 +246,11 @@ function generate_og_default_image(): string
     $cyan = imagecolorallocate($im, 224, 242, 254);
 
     imagettftext($im, 22, 0, 85, 120, $cyan, $fontBold, "LINGOUZ PLATFORMASI");
-    imagettftext($im, 48, 0, 85, 230, $white, $fontBold, "O‘zbek Tilini O‘rganing!");
+    imagettftext($im, 48, 0, 85, 230, $white, $fontBold, to_new_latin("O‘zbek Tilini O‘rganing!"));
     imagettftext($im, 26, 0, 85, 300, $gold, $fontBold, "Learn Uzbek Online — Interaktiv, Ovozli va Qiziqarli");
     imagettftext($im, 20, 0, 85, 380, $white, $fontReg, "• 17+ Interaktiv darslar va video darsliklar");
-    imagettftext($im, 20, 0, 85, 425, $white, $fontReg, "• Ovozli audio lug‘at va mikrofonda talaffuz tekshirish");
-    imagettftext($im, 20, 0, 85, 470, $white, $fontReg, "• Rasmiy Telegram Bot va kunlik o‘quv trenajyori");
+    imagettftext($im, 20, 0, 85, 425, $white, $fontReg, to_new_latin("• Ovozli audio lug‘at va mikrofonda talaffuz tekshirish"));
+    imagettftext($im, 20, 0, 85, 470, $white, $fontReg, to_new_latin("• Rasmiy Telegram Bot va kunlik o‘quv trenajyori"));
 
     imagettftext($im, 20, 0, 85, 550, $cyan, $fontBold, "https://lingo.vexa.uz");
 

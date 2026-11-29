@@ -7,7 +7,8 @@
     'use strict';
 
     // UI strings: Uzbek source text, English from window.I18N (set by the layout).
-    const L0 = (s) => (window.I18N && window.I18N[s]) || s;
+    const U = (s) => (window.uzShow ? window.uzShow(s) : String(s));   // Uzbek shown in the new Latin alphabet
+    const L0 = (s) => U((window.I18N && window.I18N[s]) || s);
     // In the Russian-speakers course the meanings are Russian, so "English" labels say "Russian".
     const RU_SWAP = { 'Inglizcha:': 'Ruscha:', 'Inglizcha ma’nosini tanlang': 'Ruscha ma’nosini tanlang' };
     const L = (s) => L0(window.LESSON_TRANSLATION_LANG === 'ru' && RU_SWAP[s] ? RU_SWAP[s] : s);
@@ -106,7 +107,7 @@
         } catch (_) { /* offline: the banner still shows */ }
     });
 
-    // Typing helpers for o‘ / g‘ / sh / ch.
+    // Typing helpers for ö / ğ / ş / ç (answers accept o‘ / g‘ / sh / ch too).
     document.addEventListener('click', (e) => {
         const key = e.target.closest('[data-char]');
         if (!key) return;
@@ -264,7 +265,7 @@
                     <button type="button" class="listen-big" data-speak="${esc(t.item.word_uz)}" aria-label="${L('Tinglash')}">${ICON_SPEAKER}</button>`;
             } else if (t.kind === 'speak') {
                 html = `<span class="ex-kind">${L('Talaffuz qiling')}</span>
-                    <h3 class="ex-prompt">${L('«:word» — baland ovozda ayting').replace(':word', esc(t.item.word_uz))}</h3>
+                    <h3 class="ex-prompt">${L('«:word» — baland ovozda ayting').replace(':word', esc(U(t.item.word_uz)))}</h3>
                     <p class="ex-sub">${L('Inglizcha:')} ${esc(t.item.word_en)}${t.item.pronunciation ? ' · [' + esc(t.item.pronunciation) + ']' : ''}</p>
                     <div style="text-align:center;margin-bottom:8px;">
                         <button type="button" class="btn btn-outline btn-sm" data-speak="${esc(t.item.word_uz)}" style="border-radius:99px;padding:6px 14px;">
@@ -279,17 +280,17 @@
                         <div id="practiceSpeechResult"></div>
                     </div>`;
             } else if (t.kind === 'uz2en') {
-                html = `<span class="ex-kind">${L('Tarjima qiling')}</span><h3 class="ex-prompt">${L('«:word» — bu nima?').replace(':word', esc(t.item.word_uz))}</h3><p class="ex-sub">${L('Inglizcha ma’nosini tanlang')}</p>`;
+                html = `<span class="ex-kind">${L('Tarjima qiling')}</span><h3 class="ex-prompt">${L('«:word» — bu nima?').replace(':word', esc(U(t.item.word_uz)))}</h3><p class="ex-sub">${L('Inglizcha ma’nosini tanlang')}</p>`;
             } else if (t.kind === 'en2uz') {
                 html = `<span class="ex-kind">${L('O‘zbekcha toping')}</span><h3 class="ex-prompt">${esc(t.item.word_en)}</h3><p class="ex-sub">${L('O‘zbekcha qanday bo‘ladi?')}</p>`;
             } else {
                 html = `<span class="ex-kind">${L('Yozing')}</span><h3 class="ex-prompt">${esc(t.item.word_en)}</h3><p class="ex-sub">${L('O‘zbekcha yozing')}</p>
                     <input class="fill-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L('Javob…')}">
-                    <div class="char-keys"><button type="button" data-char="o‘">o‘</button><button type="button" data-char="g‘">g‘</button></div>`;
+                    <div class="char-keys"><button type="button" data-char="ö">ö</button><button type="button" data-char="ğ">ğ</button><button type="button" data-char="ş">ş</button><button type="button" data-char="ç">ç</button></div>`;
             }
             if (t.options) {
                 html += '<div class="ex-options">' + t.options.map((o, i) =>
-                    `<button type="button" class="ex-opt" data-val="${esc(o)}"><span class="key">${i + 1}</span><span>${esc(o)}</span></button>`).join('') + '</div>';
+                    `<button type="button" class="ex-opt" data-val="${esc(o)}"><span class="key">${i + 1}</span><span>${esc(t.kind === 'en2uz' ? U(o) : o)}</span></button>`).join('') + '</div>';
             }
             body.innerHTML = html;
 
@@ -420,7 +421,7 @@
             foot.classList.add(ok ? 'is-right' : 'is-wrong');
             feedback.innerHTML = ok
                 ? `<span>${L('Barakalla! To‘g‘ri.')} ${evalResult ? '<small>(' + evalResult.score + '% ' + L('moslik') + ')</small>' : ''}</span>`
-                : `<span>${L('To‘g‘ri javob:')} ${esc(t.answer)}<small>${esc(t.item.word_uz)} — ${esc(t.item.word_en)}</small></span>`;
+                : `<span>${L('To‘g‘ri javob:')} ${esc(t.kind === 'uz2en' ? t.answer : U(t.answer))}<small>${esc(U(t.item.word_uz))} — ${esc(t.item.word_en)}</small></span>`;
             if (ok) {
                 if (typeof fx.correct === 'function') fx.correct(); else fx.coin();
                 if (typeof window.showFloatingXP === 'function') {

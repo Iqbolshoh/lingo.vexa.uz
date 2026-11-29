@@ -244,7 +244,7 @@ $n = 0;
                                     <h3 class="ex-prompt"><?= e($promptMain($q)) ?></h3>
                                     <?php if ($promptSub($q) !== ''): ?><p class="ex-sub"><?= e($promptSub($q)) ?></p><?php endif; ?>
                                     <input class="fill-input" type="text" name="q_<?= (int) $q['id'] ?>" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="<?= t('Javobni o‘zbekcha yozing…') ?>">
-                                    <div class="char-keys"><button type="button" data-char="o‘">o‘</button><button type="button" data-char="g‘">g‘</button></div>
+                                    <div class="char-keys"><button type="button" data-char="ö">ö</button><button type="button" data-char="ğ">ğ</button><button type="button" data-char="ş">ş</button><button type="button" data-char="ç">ç</button></div>
                                 <?php else: ?>
                                     <?php if ($type === 'listen'): ?>
                                         <h3 class="ex-prompt"><?= e($promptMain($q)) ?></h3>

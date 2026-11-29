@@ -3,6 +3,36 @@
  */
 
 // Global Audio Context for zero-latency Sound FX
+/**
+ * New Latin alphabet (ö, ğ, ş, ç) for the Uzbek text scripts put on the page (owner 2026-11-29),
+ * the same rule as to_new_latin() in src/i18n.php. Text is stored in standard Latin; uzShow() is
+ * for display only (never for data-* values, answers or speech).
+ */
+const NEW_LATIN_KEEP = new Set(['chrome', 'speech', 'english', 'push', 'shop', 'teacher', 'church', 'watch', 'chat', 'check', 'match', 'search', 'flashcard', 'flashcards', 'dashboard', 'shadowing']);
+function toNewLatin(text) {
+    return String(text).replace(/(:[A-Za-z_]+)|([\p{L}'‘’ʻʼ`]+)/gu, (m, param, word) => {
+        if (param) return m;
+        if (/\p{Ll}\p{Lu}/u.test(word) || NEW_LATIN_KEEP.has(word.toLowerCase())) return word;
+        return word
+            .replace(/O['‘’ʻʼ`]/g, 'Ö').replace(/o['‘’ʻʼ`]/g, 'ö')
+            .replace(/G['‘’ʻʼ`]/g, 'Ğ').replace(/g['‘’ʻʼ`]/g, 'ğ')
+            .replace(/CH(?=\p{Lu}|$)/gu, 'Ç').replace(/SH(?=\p{Lu}|$)/gu, 'Ş')
+            .replace(/Ch/g, 'Ç').replace(/ch/g, 'ç').replace(/Sh/g, 'Ş').replace(/sh/g, 'ş');
+    });
+}
+/** New Latin back to the stored spelling (for speech and matching). */
+function toStdLatin(text) {
+    return String(text)
+        .replace(/Ö/g, 'O‘').replace(/ö/g, 'o‘').replace(/Ğ/g, 'G‘').replace(/ğ/g, 'g‘')
+        .replace(/Ş(?=\p{Lu})/gu, 'SH').replace(/Ç(?=\p{Lu})/gu, 'CH')
+        .replace(/Ş/g, 'Sh').replace(/ş/g, 'sh').replace(/Ç/g, 'Ch').replace(/ç/g, 'ch');
+}
+const USES_NEW_LATIN = document.documentElement.lang !== 'en';
+const uzShow = (text) => (USES_NEW_LATIN ? toNewLatin(text) : String(text));
+window.toNewLatin = toNewLatin;
+window.toStdLatin = toStdLatin;
+window.uzShow = uzShow;
+
 let audioCtx = null;
 let soundEnabled = (function() {
     try {
@@ -395,6 +425,7 @@ function prepareUzbekSpeech(text, family) {
 
 function speakUzbek(text, slow = false) {
     if (!text || !('speechSynthesis' in window)) return null;
+    text = toStdLatin(text);   // voices read the standard spelling
 
     if (!uzVoiceCache) {
         updateUzbekVoiceCache();
@@ -1041,7 +1072,7 @@ function showSpeechToast(message, type = 'info', duration = 3500) {
         document.body.appendChild(toast);
     }
     toast.className = 'speech-toast ' + (type === 'success' ? 'is-success' : type === 'retry' ? 'is-retry' : '');
-    toast.innerHTML = message;
+    toast.innerHTML = uzShow(message);
     toast.classList.add('show');
     clearTimeout(toast._timer);
     toast._timer = setTimeout(() => {
@@ -1111,7 +1142,7 @@ document.addEventListener('click', (e) => {
 
 // Show/hide toggle on every password field (login, register, profile, admin forms).
 (function () {
-    const L = (s) => (window.I18N && window.I18N[s]) || s;
+    const L = (s) => uzShow((window.I18N && window.I18N[s]) || s);
     const svg = (paths) => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
     const EYE = svg('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
     const EYE_OFF = svg('<path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 7 10 7a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/>');

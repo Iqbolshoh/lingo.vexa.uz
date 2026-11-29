@@ -139,10 +139,25 @@ function telegram_answer_callback(string $callbackQueryId, string $text = '', bo
 {
     $params = [
         'callback_query_id' => $callbackQueryId,
-        'text' => to_std_latin($text),
+        'text' => to_new_latin($text),
         'show_alert' => $showAlert,
     ];
     return telegram_api('answerCallbackQuery', $params);
+}
+
+/** Button labels of a reply/inline keyboard in the new Latin alphabet (callback data stays). */
+function telegram_new_latin_markup(array $markup): array
+{
+    foreach (['keyboard', 'inline_keyboard'] as $kind) {
+        foreach ($markup[$kind] ?? [] as $r => $row) {
+            foreach ($row as $c => $button) {
+                if (is_array($button) && isset($button['text'])) {
+                    $markup[$kind][$r][$c]['text'] = to_new_latin((string) $button['text']);
+                }
+            }
+        }
+    }
+    return $markup;
 }
 
 /**
@@ -157,7 +172,7 @@ function telegram_send_message(
     ?int $messageThreadId = null,
     ?int $replyToMessageId = null
 ): ?array {
-    $formattedText = $lang === 'uz' ? to_std_latin($text) : $text;
+    $formattedText = $lang === 'uz' ? to_new_latin($text) : $text;
     $params = [
         'chat_id' => $chatId,
         'text' => $formattedText,
@@ -174,7 +189,7 @@ function telegram_send_message(
         ];
     }
     if ($replyMarkup !== null) {
-        $params['reply_markup'] = $replyMarkup;
+        $params['reply_markup'] = $lang === 'uz' ? telegram_new_latin_markup($replyMarkup) : $replyMarkup;
     }
     return telegram_api('sendMessage', $params);
 }
@@ -188,7 +203,7 @@ function telegram_send_photo(
     string $lang = 'uz',
     ?int $messageThreadId = null
 ): ?array {
-    $formattedCaption = $lang === 'uz' ? to_std_latin($caption) : $caption;
+    $formattedCaption = $lang === 'uz' ? to_new_latin($caption) : $caption;
     $params = [
         'chat_id' => $chatId,
         'caption' => $formattedCaption,
@@ -201,13 +216,13 @@ function telegram_send_photo(
     if (file_exists($photoPathOrUrl)) {
         $params['photo'] = new CURLFile($photoPathOrUrl);
         if ($replyMarkup !== null) {
-            $params['reply_markup'] = is_string($replyMarkup) ? $replyMarkup : json_encode($replyMarkup, JSON_UNESCAPED_UNICODE);
+            $params['reply_markup'] = is_string($replyMarkup) ? $replyMarkup : json_encode($lang === 'uz' ? telegram_new_latin_markup($replyMarkup) : $replyMarkup, JSON_UNESCAPED_UNICODE);
         }
         return telegram_api('sendPhoto', $params, true);
     } else {
         $params['photo'] = $photoPathOrUrl;
         if ($replyMarkup !== null) {
-            $params['reply_markup'] = is_array($replyMarkup) ? $replyMarkup : json_decode($replyMarkup, true);
+            $params['reply_markup'] = is_array($replyMarkup) ? ($lang === 'uz' ? telegram_new_latin_markup($replyMarkup) : $replyMarkup) : json_decode($replyMarkup, true);
         }
         return telegram_api('sendPhoto', $params, false);
     }
@@ -218,8 +233,8 @@ function telegram_send_photo(
  */
 function telegram_send_poll(string|int $chatId, string $question, array $options, int $correctOptionId, string $explanation = '', string $lang = 'uz'): ?array
 {
-    $formattedQuestion = $lang === 'uz' ? to_std_latin($question) : $question;
-    $formattedOptions = array_map(fn ($opt) => $lang === 'uz' ? to_std_latin((string) $opt) : (string) $opt, array_values($options));
+    $formattedQuestion = $lang === 'uz' ? to_new_latin($question) : $question;
+    $formattedOptions = array_map(fn ($opt) => $lang === 'uz' ? to_new_latin((string) $opt) : (string) $opt, array_values($options));
 
     $params = [
         'chat_id' => $chatId,
@@ -230,7 +245,7 @@ function telegram_send_poll(string|int $chatId, string $question, array $options
         'is_anonymous' => false,
     ];
     if ($explanation !== '') {
-        $formattedExplanation = $lang === 'uz' ? to_std_latin($explanation) : $explanation;
+        $formattedExplanation = $lang === 'uz' ? to_new_latin($explanation) : $explanation;
         $params['explanation'] = mb_substr($formattedExplanation, 0, 200);
         $params['explanation_parse_mode'] = 'HTML';
     }
@@ -429,7 +444,8 @@ function handle_telegram_webhook(array $update): void
     }
 
     $chatId = $chat['id'] ?? null;
-    $text = trim((string) ($message['text'] ?? ''));
+    // Buttons show the new Latin letters; match what comes back in the stored spelling.
+    $text = to_std_latin(trim((string) ($message['text'] ?? '')));
 
     if (!$chatId) {
         return;
