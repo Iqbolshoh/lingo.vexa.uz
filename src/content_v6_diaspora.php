@@ -1,0 +1,148 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Track 2 "O‘zbek oilalari va diaspora farzandlari": five lessons for children
+ * of Uzbek families abroad. Same row shape as travel_course_lessons().
+ */
+function diaspora_v6_lessons(): array
+{
+    return [
+        [
+            'title' => 'Uyimiz va kundalik hayot',
+            'title_en' => 'Our home and everyday life',
+            'icon' => 'home',
+            'duration' => 6,
+            'objective' => 'Uy, xona, oshxona, karavot, deraza va eshik so‘zlarini bilish va uyni o‘zbekcha ko‘rsatib bera olish.',
+            'summary' => 'Bugun uyimiz bo‘ylab sayohat qilamiz! Har bir xonaning o‘zbekcha nomini bilib olamiz. Let’s take a little tour of our home in Uzbek.',
+            'reading_uz' => "Bu bizning uyimiz.\nUyimizda to‘rtta xona bor.\nOyim oshxonada choy damlayaptilar.\nMening xonam kichkina, lekin chiroyli.\nKaravotim deraza yonida turadi.\nEshikni yoping, iltimos!",
+            'reading_en' => "This is our home.\nOur home has four rooms.\nMom is making tea in the kitchen.\nMy room is small, but pretty.\nMy bed stands next to the window.\nPlease close the door!",
+            'culture_title' => 'Uyga kirishdan oldin',
+            'culture_note' => 'O‘zbek oilalarida uyga kirganda poyabzal eshik oldida yechiladi. Mehmonga ham shippak beriladi. Uyning eng yaxshi joyi — «to‘r», ya’ni eshikdan eng uzoq o‘rin — hurmatli mehmon va kattalarga beriladi. Tip for parents: name things around the house in Uzbek every day, at home it sticks best.',
+            'vocab' => [
+                ['Uy', 'House / home', 'Ooy', 'Bu bizning uyimiz.'],
+                ['Xona', 'Room', 'KHO-na', 'Mening xonam kichkina.'],
+                ['Oshxona', 'Kitchen', 'Osh-kho-NA', 'Oyim oshxonada.'],
+                ['Karavot', 'Bed', 'Ka-ra-VOT', 'Karavotim juda yumshoq.'],
+                ['Deraza', 'Window', 'De-ra-ZA', 'Derazani oching, iltimos.'],
+                ['Eshik', 'Door', 'E-SHIK', 'Eshikni yoping, iltimos.'],
+            ],
+            'quiz' => [
+                ['type' => 'choice', 'prompt' => '«Kitchen» o‘zbekcha qanday?', 'prompt_en' => 'How do you say "kitchen" in Uzbek?', 'options' => ['Xona', 'Oshxona', 'Eshik', 'Deraza'], 'correct' => 1, 'explanation' => '«Oshxona» — «Kitchen». Osh + xona = ovqat xonasi!'],
+                ['type' => 'listen', 'prompt' => 'Tinglang va ma’nosini toping', 'prompt_en' => 'Listen and choose the meaning', 'audio_text' => 'Deraza', 'options' => ['Door', 'Bed', 'Window', 'Room'], 'correct' => 2, 'explanation' => '«Deraza» — «Window».'],
+                ['type' => 'build', 'prompt' => 'Gapni o‘zbekcha tuzing', 'prompt_en' => 'My room is small.', 'answer_text' => 'Mening xonam kichkina', 'options' => ['eshik', 'katta'], 'explanation' => '«Mening xonam kichkina» — «My room is small».'],
+                ['type' => 'listen', 'prompt' => 'Tinglang va ma’nosini toping', 'prompt_en' => 'Listen and choose the meaning of the phrase', 'audio_text' => 'Eshikni yoping', 'options' => ['Open the window', 'Close the door', 'Go to bed', 'Come to the kitchen'], 'correct' => 1, 'explanation' => '«Eshikni yoping» — «Close the door».'],
+                ['type' => 'fill', 'prompt' => '«Bed» so‘zini o‘zbekcha yozing', 'prompt_en' => 'Write "bed" in Uzbek', 'answer_text' => 'karavot', 'explanation' => '«Karavot» — «Bed».'],
+            ],
+        ],
+        [
+            'title' => 'Mening kunim',
+            'title_en' => 'My day',
+            'icon' => 'sun',
+            'duration' => 6,
+            'objective' => 'Kun tartibini oddiy ketma-ketlikda aytish: uyg‘onaman, nonushta qilaman, maktabga boraman, o‘ynayman, uxlayman.',
+            'summary' => 'Ertalabdan kechqurungacha kunimiz qanday o‘tadi? Har bir ishni o‘zbekcha aytamiz. From morning to night, we say each step of our day in Uzbek.',
+            'reading_uz' => "Ertalab soat yettida uyg‘onaman.\nKeyin oyim bilan nonushta qilaman.\nSoat sakkizda maktabga boraman.\nMaktabdan keyin do‘stlarim bilan o‘ynayman.\nKechqurun buvimga qo‘ng‘iroq qilaman.\nSoat to‘qqizda uxlayman. Xayrli tun!",
+            'reading_en' => "In the morning I wake up at seven.\nThen I have breakfast with my mom.\nAt eight I go to school.\nAfter school I play with my friends.\nIn the evening I call my grandma.\nAt nine I go to sleep. Good night!",
+            'culture_title' => 'Xayrli tong, xayrli tun',
+            'culture_note' => 'O‘zbek oilalarida ertalab kattalarga birinchi bo‘lib salom berish — yaxshi odob. Kechqurun esa «Xayrli tun!» deyiladi. Bobo-buvilar uzoqda bo‘lsa, ularga har kuni qisqa qo‘ng‘iroq qilish ham chiroyli odat. Tip for parents: let your child tell you their day in Uzbek at dinner, even with just three verbs.',
+            'vocab' => [
+                ['Uyg‘onaman', 'I wake up', 'Ooy-gho-na-MAN', 'Ertalab yettida uyg‘onaman.'],
+                ['Nonushta qilaman', 'I have breakfast', 'No-noosh-TA qi-la-MAN', 'Oyim bilan nonushta qilaman.'],
+                ['Maktabga boraman', 'I go to school', 'Mak-tab-GA bo-ra-MAN', 'Soat sakkizda maktabga boraman.'],
+                ['O‘ynayman', 'I play', 'Oy-nay-MAN', 'Do‘stlarim bilan o‘ynayman.'],
+                ['Uxlayman', 'I sleep / I go to bed', 'Ookh-lay-MAN', 'Soat to‘qqizda uxlayman.'],
+                ['Ertalab', 'In the morning', 'Er-ta-LAB', 'Ertalab quyosh chiqadi.'],
+            ],
+            'quiz' => [
+                ['type' => 'listen', 'prompt' => 'Tinglang va ma’nosini toping', 'prompt_en' => 'Listen and choose the meaning', 'audio_text' => 'Uyg‘onaman', 'options' => ['I sleep', 'I wake up', 'I play', 'I eat'], 'correct' => 1, 'explanation' => '«Uyg‘onaman» — «I wake up».'],
+                ['type' => 'choice', 'prompt' => 'Kunning boshida nima qilamiz?', 'prompt_en' => 'What do we do first in the day?', 'options' => ['Uxlayman', 'Uyg‘onaman', 'O‘ynayman', 'Maktabdan kelaman'], 'correct' => 1, 'explanation' => 'Avval uyg‘onamiz, keyin nonushta qilamiz.'],
+                ['type' => 'choice', 'prompt' => '«In the evening» o‘zbekcha qanday?', 'prompt_en' => 'How do you say "in the evening"?', 'options' => ['Ertalab', 'Kechqurun', 'Bugun', 'Ertaga'], 'correct' => 1, 'explanation' => '«Kechqurun» — «In the evening», «Ertalab» — «In the morning».'],
+                ['type' => 'build', 'prompt' => 'Gapni o‘zbekcha tuzing', 'prompt_en' => 'I go to school in the morning.', 'answer_text' => 'Ertalab maktabga boraman', 'options' => ['uxlayman', 'kechqurun'], 'explanation' => '«Ertalab maktabga boraman» — «I go to school in the morning».'],
+                ['type' => 'fill', 'prompt' => 'Bo‘sh joyni to‘ldiring: «Soat to‘qqizda ___» (I sleep)', 'prompt_en' => 'Fill in: "At nine I ___" (sleep)', 'answer_text' => 'uxlayman', 'explanation' => '«Uxlayman» — «I sleep».'],
+            ],
+        ],
+        [
+            'title' => 'Dasturxon atrofida',
+            'title_en' => 'Around the family table',
+            'icon' => 'utensils',
+            'duration' => 6,
+            'objective' => 'Dasturxonda muloyim taklif qilish va so‘rash: marhamat, osh qiling, yana bering, bo‘ldi, rahmat.',
+            'summary' => 'Butun oila dasturxon atrofida yig‘ildi. Taom taklif qilish va muloyim so‘rashni o‘rganamiz. The whole family is at the table: let’s learn to offer and ask politely.',
+            'reading_uz' => "Buvim: Dasturxonga marhamat!\nOyim: Osh qiling, bolalar.\nMen: Juda mazali ekan!\nOyim: Yana beraymi?\nMen: Ha, yana bering, iltimos.\nMen: Bo‘ldi, rahmat. Choy bering, iltimos.",
+            'reading_en' => "Grandma: Please, come to the table!\nMom: Please eat, children.\nMe: It’s really tasty!\nMom: Shall I give you more?\nMe: Yes, more please.\nMe: That’s enough, thank you. Some tea, please.",
+            'culture_title' => 'Avval kattalar',
+            'culture_note' => 'O‘zbek dasturxonida ovqatni oila boshi yoki eng katta odam boshlaydi. Choyni ham avval kattalarga quyiladi. Ovqatdan keyin kattalar duo qiladi, keyin hamma birga turadi. Mezbonga «Mazali ekan, rahmat!» deyish — eng yaxshi sovg‘a. Tip for parents: practise «marhamat» and «rahmat» at every family meal.',
+            'vocab' => [
+                ['Marhamat', 'Please / Here you are / Welcome', 'Mar-ha-MAT', 'Dasturxonga marhamat!'],
+                ['Osh qiling', 'Please eat (polite offer)', 'Osh qi-LING', 'Osh qiling, bolalar.'],
+                ['Yana bering', 'More, please / Give me more', 'Ya-NA be-RING', 'Yana bering, iltimos.'],
+                ['Bo‘ldi', 'That’s enough', 'Bohl-DI', 'Bo‘ldi, rahmat.'],
+                ['Mazali ekan', 'It’s tasty (I just found out!)', 'Ma-za-LI e-KAN', 'Osh juda mazali ekan!'],
+                ['Osh bo‘lsin', 'Enjoy your meal', 'Osh bohl-SIN', 'Osh bo‘lsin, buvijon!'],
+            ],
+            'quiz' => [
+                ['type' => 'choice', 'prompt' => 'Mehmonni dasturxonga taklif qilganda nima deymiz?', 'prompt_en' => 'What do we say to invite a guest to the table?', 'options' => ['Xayr', 'Marhamat', 'Bo‘ldi', 'Kechirasiz'], 'correct' => 1, 'explanation' => '«Dasturxonga marhamat!» — «Please, come to the table!».'],
+                ['type' => 'listen', 'prompt' => 'Tinglang va ma’nosini toping', 'prompt_en' => 'Listen and choose the meaning', 'audio_text' => 'Yana bering', 'options' => ['That’s enough', 'More, please', 'Enjoy your meal', 'Thank you'], 'correct' => 1, 'explanation' => '«Yana bering» — «More, please».'],
+                ['type' => 'listen', 'prompt' => 'Tinglang va ma’nosini toping', 'prompt_en' => 'Listen and choose the meaning of the phrase', 'audio_text' => 'Osh bo‘lsin', 'options' => ['Enjoy your meal', 'Cook the plov', 'Good night', 'I am hungry'], 'correct' => 0, 'explanation' => '«Osh bo‘lsin» — «Enjoy your meal».'],
+                ['type' => 'build', 'prompt' => 'Gapni o‘zbekcha tuzing', 'prompt_en' => 'That’s enough, thank you.', 'answer_text' => 'Bo‘ldi rahmat', 'options' => ['yana', 'bering'], 'explanation' => '«Bo‘ldi, rahmat» — to‘yganingizni muloyim aytish.'],
+                ['type' => 'fill', 'prompt' => 'Bo‘sh joyni to‘ldiring: «Osh juda ___ ekan!» (tasty)', 'prompt_en' => 'Fill in: "The plov is very ___!" (tasty)', 'answer_text' => 'mazali', 'explanation' => '«Mazali» — «Tasty».'],
+            ],
+        ],
+        [
+            'title' => 'Milliy bayramlar va an’analar',
+            'title_en' => 'National holidays and traditions',
+            'icon' => 'sparkles',
+            'duration' => 7,
+            'objective' => 'Navro‘z, Mustaqillik kuni va hayitlar qachon nishonlanishini bilish, bayram bilan tabriklay olish.',
+            'summary' => 'O‘zbekistonda qanday bayramlar bor? Navro‘z, Mustaqillik kuni, Ramazon va Qurbon hayiti haqida bilib olamiz. Let’s meet the big Uzbek holidays and learn to say «Happy holiday!».',
+            'reading_uz' => "Navro‘z 21-martda nishonlanadi.\nNavro‘zda sumalak pishiriladi.\nMustaqillik kuni — 1-sentabr.\nHayitda bolalar qo‘shnilarnikiga boradi.\nUyimizga mehmonlar keladi.\nMen buvimga: «Bayramingiz bilan tabriklayman!» deyman.",
+            'reading_en' => "Navruz is celebrated on March 21.\nAt Navruz, sumalak is cooked.\nIndependence Day is September 1.\nAt Eid, children visit the neighbours.\nGuests come to our home.\nI say to my grandma: «Happy holiday to you!»",
+            'culture_title' => 'Hayit — har yili boshqa kunda',
+            'culture_note' => 'Navro‘z (21-mart) va Mustaqillik kuni (1-sentabr) har yili bir kunda bo‘ladi. O‘zbekiston 1991-yil 31-avgustda mustaqil deb e’lon qilingan, bayram esa 1-sentabrda nishonlanadi. Ramazon hayiti ro‘za oyi tugaganda, Qurbon hayiti esa undan taxminan 70 kun keyin keladi. Ular oy taqvimi bo‘yicha hisoblangani uchun har yili taxminan 11 kun oldinroq keladi. Tip for parents: call relatives on each holiday and let your child say «Bayramingiz muborak!».',
+            'vocab' => [
+                ['Mustaqillik kuni', 'Independence Day', 'Moos-ta-qil-LIK koo-NI', 'Mustaqillik kuni — 1-sentabr.'],
+                ['Hayit', 'Eid (religious holiday)', 'Ha-YIT', 'Hayitda qo‘shnilarnikiga boramiz.'],
+                ['Tabriklayman', 'I congratulate (you)', 'Tab-rik-lay-MAN', 'Bayramingiz bilan tabriklayman!'],
+                ['Mehmon', 'Guest', 'Meh-MON', 'Bizga mehmonlar keldi.'],
+                ['An’ana', 'Tradition', 'An-a-NA (short stop after «an»)', 'Bu — chiroyli an’ana.'],
+                ['Ro‘za', 'Fast (in Ramadan)', 'ROH-za', 'Ramazonda kattalar ro‘za tutadi.'],
+            ],
+            'quiz' => [
+                ['type' => 'choice', 'prompt' => 'Mustaqillik kuni qachon nishonlanadi?', 'prompt_en' => 'When is Independence Day celebrated in Uzbekistan?', 'options' => ['21-mart', '1-sentabr', '4-iyul', '1-yanvar'], 'correct' => 1, 'explanation' => 'Mustaqillik kuni — 1-sentabr. 4-iyul esa AQShning mustaqillik kuni.'],
+                ['type' => 'listen', 'prompt' => 'Tinglang va ma’nosini toping', 'prompt_en' => 'Listen and choose the meaning', 'audio_text' => 'Mehmon', 'options' => ['Neighbour', 'Holiday', 'Guest', 'Teacher'], 'correct' => 2, 'explanation' => '«Mehmon» — «Guest».'],
+                ['type' => 'choice', 'prompt' => 'Nega hayit har yili boshqa kunga to‘g‘ri keladi?', 'prompt_en' => 'Why does Eid fall on a different date each year?', 'options' => ['Oy taqvimi bo‘yicha hisoblanadi', 'Har yili ovoz berib tanlanadi', 'Faqat yakshanba kuni bo‘ladi', 'Qor yog‘ganda boshlanadi'], 'correct' => 0, 'explanation' => 'Hayitlar oy taqvimi bo‘yicha hisoblanadi, shuning uchun har yili taxminan 11 kun oldinroq keladi.'],
+                ['type' => 'build', 'prompt' => 'Tabrikni o‘zbekcha tuzing', 'prompt_en' => 'Happy holiday to you! (I congratulate you on your holiday)', 'answer_text' => 'Bayramingiz bilan tabriklayman', 'options' => ['mehmon', 'sumalak'], 'explanation' => '«Bayramingiz bilan tabriklayman!» — kattalarga aytiladigan hurmatli tabrik.'],
+                ['type' => 'fill', 'prompt' => 'Bo‘sh joyni to‘ldiring: «Navro‘zda ___ pishiriladi» (sweet wheat dish)', 'prompt_en' => 'Fill in: "At Navruz, ___ is cooked" (sweet wheat dish)', 'answer_text' => 'sumalak', 'explanation' => '«Sumalak» — Navro‘zning asosiy taomi, bug‘doy maysasidan tun bo‘yi pishiriladi.'],
+            ],
+        ],
+        [
+            'title' => 'Mening oilam va ildizlarim',
+            'title_en' => 'My family and my roots',
+            'icon' => 'heart',
+            'duration' => 7,
+            'objective' => 'O‘z oilasi va ildizlari haqida qisqa hikoya aytish: qayerda tug‘ilgani, ota-onasi qayerdan ekani, ikki tilda gapirishi.',
+            'summary' => 'Har bir bolaning o‘z hikoyasi bor. Bugun o‘zimiz va ildizlarimiz haqida o‘zbekcha gapirib beramiz. Everyone has a story: today you tell yours in Uzbek.',
+            'reading_uz' => "Mening ismim Amir.\nMen Nyu-Yorkda tug‘ilganman.\nOta-onam O‘zbekistondan, Samarqanddan.\nBobom va buvim hozir ham Samarqandda yashaydilar.\nYozda ularning oldiga boramiz.\nMen ikki tilda gapiraman: o‘zbekcha va inglizcha.\nMen o‘zbek ekanimdan faxrlanaman!",
+            'reading_en' => "My name is Amir.\nI was born in New York.\nMy parents are from Uzbekistan, from Samarkand.\nMy grandpa and grandma still live in Samarkand.\nIn summer we go to visit them.\nI speak two languages: Uzbek and English.\nI am proud to be Uzbek!",
+            'culture_title' => 'Ikki til — ikki qanot',
+            'culture_note' => 'O‘zbeklar «Ildizini bilmagan daraxt qurir» deydi: o‘z ildizini bilgan odam mustahkam bo‘ladi. Ikki tilda gapirish — kamchilik emas, katta boylik. Bola uyda o‘zbekcha, maktabda inglizcha gapirsa, ikkala til ham rivojlanadi. Tip for parents: keep one language rule at home, «at home we speak Uzbek», and praise every try.',
+            'vocab' => [
+                ['Ildiz', 'Root (family roots)', 'Il-DIZ', 'Mening ildizim — O‘zbekistonda.'],
+                ['Tug‘ilganman', 'I was born', 'Tooh-ghil-gan-MAN', 'Men Londonda tug‘ilganman.'],
+                ['Ota-onam', 'My parents', 'O-TA o-NAM', 'Ota-onam O‘zbekistondan.'],
+                ['Ikki tilda gapiraman', 'I speak two languages', 'Ik-KI til-DA ga-pi-ra-MAN', 'Men ikki tilda gapiraman.'],
+                ['Faxrlanaman', 'I am proud', 'Fakhr-la-na-MAN', 'Men oilam bilan faxrlanaman.'],
+                ['Vatan', 'Homeland', 'Va-TAN', 'O‘zbekiston — ota-onamning vatani.'],
+            ],
+            'quiz' => [
+                ['type' => 'listen', 'prompt' => 'Tinglang va ma’nosini toping', 'prompt_en' => 'Listen and choose the meaning', 'audio_text' => 'Faxrlanaman', 'options' => ['I am tired', 'I am proud', 'I am happy', 'I am sorry'], 'correct' => 1, 'explanation' => '«Faxrlanaman» — «I am proud».'],
+                ['type' => 'choice', 'prompt' => '«I was born» o‘zbekcha qanday?', 'prompt_en' => 'How do you say "I was born" in Uzbek?', 'options' => ['Yashayman', 'Tug‘ilganman', 'Boraman', 'Gapiraman'], 'correct' => 1, 'explanation' => '«Tug‘ilganman» — «I was born». Masalan: «Men Chikagoda tug‘ilganman».'],
+                ['type' => 'listen', 'prompt' => 'Tinglang va ma’nosini toping', 'prompt_en' => 'Listen and choose the meaning of the sentence', 'audio_text' => 'Ota-onam O‘zbekistondan', 'options' => ['My parents are from Uzbekistan', 'My grandma lives in Uzbekistan', 'I was born in Uzbekistan', 'We go to Uzbekistan'], 'correct' => 0, 'explanation' => '«Ota-onam O‘zbekistondan» — «My parents are from Uzbekistan».'],
+                ['type' => 'build', 'prompt' => 'Gapni o‘zbekcha tuzing', 'prompt_en' => 'I speak two languages.', 'answer_text' => 'Men ikki tilda gapiraman', 'options' => ['uch', 'tug‘ilganman'], 'explanation' => '«Men ikki tilda gapiraman» — «I speak two languages».'],
+                ['type' => 'fill', 'prompt' => '«Homeland» so‘zini o‘zbekcha yozing', 'prompt_en' => 'Write "homeland" in Uzbek', 'answer_text' => 'vatan', 'explanation' => '«Vatan» — «Homeland».'],
+            ],
+        ],
+    ];
+}
