@@ -44,7 +44,7 @@
 | Google orqali kirish | Qisman | Kod tayyor; Google Cloud'da OAuth mijoz kaliti qo‘shilishi kerak |
 | HTTPS, HTTP/2 | Ishlaydi | Let’s Encrypt sertifikati |
 | Zaxira nusxa | Ishlaydi | Server bo‘yicha kunlik zaxira (Server Pult) + har bir katta o‘zgarishdan oldin qo‘lda dump |
-| Admin harakatlari jurnali (audit log) | **Kerak** | Kim qaysi darsni/o‘quvchini o‘zgartirgani yozilmaydi |
+| Admin harakatlari jurnali (audit log) | Ishlaydi | 2026-11-29: `/admin/journal` — har bir admin o‘zgartirishi (kim, nima, qachon, IP) yoziladi; parol va tokenlar yozilmaydi |
 | Bolalar ma’lumotlari | Ishlaydi | Pilot ishtirokchisi uchun rozilik turi (o‘zi / ota-ona) va sanasi saqlanadi; 18 yoshdan kichikda ota-ona roziligi yo‘q bo‘lsa ogohlantiriladi |
 
 ## 4. Mobil va tezlik
@@ -57,7 +57,7 @@
 
 ## 5. Keyingi ustuvor ishlar (backlog)
 
-1. Admin harakatlari jurnali.
+1. ~~Admin harakatlari jurnali.~~ Bajarildi 2026-11-29 (`/admin/journal`).
 2. Yozib olingan audio fayllarni yuklash.
 3. Ota-ona / o‘qituvchi rollari.
 4. Premium to‘lovi (Payme/Click) — pilotda narx tasdiqlangach.

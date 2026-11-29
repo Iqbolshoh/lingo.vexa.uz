@@ -41,6 +41,14 @@ Manba: `temp/lingo/` dagi 3 ta PDF (loyiha hujjati, pitch, dars rejasi). Har bir
 - Laravel `SESSION_DRIVER=file` o‘z papkasidagi hamma fayllarni 120 daqiqada tozalaydi. Lingo sessiyalarini u yerga qaytarmang.
 - Ruscha kurs (`track = 'ru'`) lug‘ati flashcards va daraja testida boshqa kurslar bilan aralashtirilmaydi.
 
+## 2026-11-29: admin harakatlari jurnali (`/admin/journal`)
+
+- Yangi jadval `admin_actions` (user_id, action, target_type, target_id, summary, ip, created_at UTC; `created_at` va `(user_id, created_at)` indekslari). Migratsiya: `src/schema.php` → `migrate_v6` (SCHEMA_VERSION = 6; MySQL'da tranzaksiyasiz, chunki DDL o‘zi commit qiladi). Lockfayl endi `storage/framework/schema_v6.ok`. Oldidan dump: `/root/backups/lingo_vexa_db-before-admin-journal-2026-11-29.sql.gz`.
+- `admin_log($action, $targetType, $targetId, $summary)` (`src/journal.php`) admin panelning har bir yozish amalidan chaqiriladi: kurs, dars (yaratish/tahrir/o‘chirish/surish), lug‘at, test savollari, o‘quvchi (yaratish/tahrir/parol/o‘chirish/dars ochish/natijani nollash/pilot), ariza holati, jonli dars, sozlamalar (parol, yangi admin, Telegram), CSV eksportlar. Parol, token va maxfiy qiymatlar hech qachon yozilmaydi; xatolik admin amalini to‘xtatmaydi (faqat error_log).
+- Sahifa: eng yangisi tepada, 50 tadan sahifalash, admin / harakat turi / sana (Toshkent vaqti) bo‘yicha saralash, mavjud bo‘lsa obyektga havola, bo‘sh holat. Demo-hakam (viewer) IP manzillarni ko‘rmaydi.
+- Tekshiruv: CLI orqali soxta admin seansi bilan 11 ta admin sahifasi render qilindi, admin amallari jurnalga qator yozdi (tranzaksiya ichida, keyin rollback); viewer POST jurnalga tushmaydi. Login bilan HTTP tekshiruvi qilinmadi (admin paroli o‘zgargan).
+- Yangi harakat qo‘shganda: `admin_log()` ni muvaffaqiyatli yozishdan keyin chaqiring va yangi guruh bo‘lsa `ADMIN_ACTION_GROUPS` ga qo‘shing.
+
 ## 0. Tizim Arxitekturasi va Hozirgi Holati (100% Tayyor)
 
 | # | Modul / Tizim | Texnologiya / Xizmat | Hozirgi holati va Imkoniyatlari |

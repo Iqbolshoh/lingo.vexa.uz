@@ -146,6 +146,7 @@ Route::prefix('admin')->group(function () {
     Route::get('/export', function () { run_action('action_admin_export'); });
 
     Route::get('/settings', function () { run_action('page_admin_settings'); });
+    Route::get('/journal', function () { run_action('page_admin_journal'); });
     Route::post('/settings/password', function () { run_action('action_admin_password'); });
     Route::post('/settings/admins', function () { run_action('action_admin_create_admin'); });
     Route::post('/settings/telegram', function () { run_action('action_admin_telegram_save'); });

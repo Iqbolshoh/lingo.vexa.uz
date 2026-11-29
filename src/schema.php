@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-const SCHEMA_VERSION = 5;
+const SCHEMA_VERSION = 6;
 
 function migrate(PDO $pdo): void
 {
@@ -27,7 +27,10 @@ function migrate(PDO $pdo): void
         if ($version < 4) {
             migrate_v4($pdo);
         }
-        migrate_v5($pdo);
+        if ($version < 5) {
+            migrate_v5($pdo);
+        }
+        migrate_v6($pdo);
         return;
     }
 
@@ -171,6 +174,7 @@ function migrate(PDO $pdo): void
     migrate_v3($pdo);
     migrate_v4($pdo);
     migrate_v5($pdo);
+    migrate_v6($pdo);
 }
 
 /**
@@ -303,7 +307,48 @@ function migrate_v5(PDO $pdo): void
     }
     require_once __DIR__ . '/content_v5.php';
     seed_v5_content($pdo);
-    $pdo->prepare("INSERT OR REPLACE INTO startup_meta (key, value) VALUES ('schema_version', ?)")
-        ->execute([(string) SCHEMA_VERSION]);
+    $pdo->prepare("INSERT OR REPLACE INTO startup_meta (key, value) VALUES ('schema_version', '5')")->execute();
+    $pdo->commit();
+}
+
+/** Version 6: admin action journal (who changed what in the admin panel, and when; times in UTC). */
+function migrate_v6(PDO $pdo): void
+{
+    if ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') {
+        // MySQL commits DDL implicitly, so this step runs without a transaction; IF NOT EXISTS makes it safe to repeat.
+        $pdo->exec("
+            CREATE TABLE IF NOT EXISTS admin_actions (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                user_id INT NULL,
+                action VARCHAR(40) NOT NULL,
+                target_type VARCHAR(20) NOT NULL DEFAULT '',
+                target_id INT NULL,
+                summary VARCHAR(255) NOT NULL,
+                ip VARCHAR(45) NULL,
+                created_at DATETIME NOT NULL,
+                KEY idx_admin_actions_created (created_at),
+                KEY idx_admin_actions_user (user_id, created_at),
+                CONSTRAINT fk_admin_actions_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ");
+        $pdo->exec("REPLACE INTO startup_meta (`key`, `value`) VALUES ('schema_version', '6')");
+        return;
+    }
+    $pdo->beginTransaction();
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS admin_actions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+            action TEXT NOT NULL,
+            target_type TEXT NOT NULL DEFAULT '',
+            target_id INTEGER,
+            summary TEXT NOT NULL,
+            ip TEXT,
+            created_at DATETIME NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_admin_actions_created ON admin_actions (created_at);
+        CREATE INDEX IF NOT EXISTS idx_admin_actions_user ON admin_actions (user_id, created_at);
+    ");
+    $pdo->prepare("INSERT OR REPLACE INTO startup_meta (key, value) VALUES ('schema_version', '6')")->execute();
     $pdo->commit();
 }

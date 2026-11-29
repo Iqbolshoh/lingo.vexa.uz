@@ -160,8 +160,10 @@ function action_admin_student_store(): void
     }
     db()->prepare("INSERT INTO users (role, display_name, email, password_hash, age_band, language_level, timezone) VALUES ('student', ?, ?, ?, ?, ?, ?)")
         ->execute([$d['display_name'], $d['email'], password_hash($password, PASSWORD_DEFAULT), $d['age_band'], $d['language_level'], $d['timezone']]);
+    $newId = (int) db()->lastInsertId();
+    admin_log('student.create', 'student', $newId, 'O‘quvchi yaratildi: ' . admin_log_name($d['display_name']));
     flash('success', 'O‘quvchi yaratildi. Birinchi kirishda u tanishuv savollariga javob beradi.');
-    app_redirect('/admin/students/' . db()->lastInsertId());
+    app_redirect('/admin/students/' . $newId);
 }
 
 function action_admin_student_update(int $userId): void
@@ -175,6 +177,7 @@ function action_admin_student_update(int $userId): void
     } else {
         db()->prepare("UPDATE users SET display_name = ?, email = ?, age_band = ?, language_level = ?, timezone = ? WHERE id = ? AND role = 'student'")
             ->execute([...array_values($d), $userId]);
+        admin_log('student.update', 'student', $userId, 'O‘quvchi ma’lumotlari tahrirlandi: ' . admin_log_name($d['display_name']));
         flash('success', 'O‘quvchi ma’lumotlari saqlandi.');
     }
     app_redirect("/admin/students/{$userId}");
@@ -190,6 +193,7 @@ function action_admin_student_reset_progress(int $userId): void
     }
     $pdo->prepare("UPDATE users SET xp = 0, coins = 0, streak_days = 0, last_active_date = NULL WHERE id = ? AND role = 'student'")->execute([$userId]);
     $pdo->commit();
+    admin_log('student.reset_progress', 'student', $userId, 'O‘quvchi natijalari nolga tushirildi: ' . admin_log_name(admin_log_lookup("SELECT display_name FROM users WHERE id = ? AND role = 'student'", $userId)));
     flash('success', 'O‘quvchining natijalari, XP va nishonlari nolga tushirildi.');
     app_redirect("/admin/students/{$userId}");
 }
@@ -224,6 +228,7 @@ function action_admin_export_students(): void
             $labels($u['motives_json'], ONB_MOTIVES), $labels($u['places_json'], ONB_PLACES), $labels($u['interests_json'], ONB_INTERESTS),
             $u['created_at'], $u['last_seen_at']];
     }
+    admin_log('export.students', '', null, 'O‘quvchilar CSV yuklab olindi (' . count($rows) . ' ta)');
     csv_download('lingouz_students', ['ID', 'Ism', 'Email', 'Yosh', 'Daraja', 'O‘z bahosi', 'Daraja testi %', 'Vaqt zonasi', 'XP', 'Tugatgan darslar', 'Ketma-ket kun',
         'Maqsadlar', 'Joylar', 'Qiziqishlar', 'Ro‘yxatdan o‘tgan', 'Oxirgi faollik'], $rows);
 }
@@ -245,6 +250,7 @@ function action_admin_export_gradebook(): void
         $scores = array_map(fn ($l) => $grid[(int) $s['id']][(int) $l['id']] ?? 0, $lessons);
         $rows[] = [$s['display_name'], ...$scores, $scores ? (int) round(array_sum($scores) / count($scores)) : 0];
     }
+    admin_log('export.gradebook', 'course', (int) $course['id'], 'Baholar jurnali CSV yuklab olindi: ' . admin_log_name($course['title']));
     csv_download('lingouz_gradebook_' . $course['id'], ['O‘quvchi', ...array_map(fn ($l) => $l['position'] . '. ' . $l['title'], $lessons), 'O‘rtacha'], $rows);
 }
 
@@ -284,6 +290,7 @@ function action_admin_password(): void
         flash('error', 'Yangi parol kamida 8 ta belgi bo‘lsin.');
     } else {
         db()->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([password_hash($new, PASSWORD_DEFAULT), $me['id']]);
+        admin_log('settings.password', 'settings', null, 'Admin o‘z parolini o‘zgartirdi');
         flash('success', 'Parolingiz yangilandi.');
     }
     app_redirect('/admin/settings');
@@ -302,6 +309,7 @@ function action_admin_create_admin(): void
     } else {
         db()->prepare("INSERT INTO users (role, display_name, email, password_hash, onboarded_at) VALUES ('admin', ?, ?, ?, NOW())")
             ->execute([$name, $email, password_hash($password, PASSWORD_DEFAULT)]);
+        admin_log('settings.admin_create', 'admin', (int) db()->lastInsertId(), 'Yangi administrator qo‘shildi: ' . admin_log_name($name));
         flash('success', 'Yangi administrator qo‘shildi.');
     }
     app_redirect('/admin/settings');
@@ -323,6 +331,7 @@ function action_admin_telegram_save(): void
         $pdo->prepare("REPLACE INTO startup_meta (`key`, `value`) VALUES ('telegram_dev_chat_id', ?)")->execute([$devChatId]);
     }
 
+    admin_log('settings.telegram', 'settings', null, 'Telegram bot sozlamalari saqlandi' . ($username !== '' ? ' (@' . mb_substr($username, 0, 40) . ')' : ''));
     flash('success', 'Telegram bot va dasturchilar guruhi sozlamalari saqlandi.');
     app_redirect('/admin/settings');
 }
@@ -333,6 +342,7 @@ function action_admin_telegram_webhook_set(): void
     verify_csrf();
 
     $res = telegram_set_webhook();
+    admin_log('settings.webhook', 'settings', null, 'Telegram webhook o‘rnatildi' . (!empty($res['ok']) ? '' : ' (xato bilan)'));
     if (!empty($res['ok'])) {
         flash('success', 'Telegram Webhook muvaffaqiyatli o‘rnatildi!');
     } else {
@@ -347,6 +357,7 @@ function action_admin_telegram_test_broadcast(): void
     verify_csrf();
 
     $res = telegram_send_daily_broadcast();
+    admin_log('settings.broadcast', 'settings', null, "Kunlik xabar obunachilarga yuborildi: {$res['sent']} / {$res['total']}");
     flash('success', "Kunlik xabar yuborildi: Jami obunachilar: {$res['total']}, Yuborildi: {$res['sent']}, Xato: {$res['failed']}.");
     app_redirect('/admin/settings');
 }
@@ -362,6 +373,7 @@ function action_admin_telegram_dev_notify(): void
     }
 
     $ok = telegram_notify_dev($message);
+    admin_log('settings.dev_notify', 'settings', null, 'Dasturchilar guruhiga test xabari yuborildi' . ($ok ? '' : ' (xato bilan)'));
     if ($ok) {
         flash('success', 'Dasturchilar guruhiga xabar yetkazildi!');
     } else {
@@ -385,6 +397,7 @@ function action_admin_telegram_dev_post(): void
 
     $lines = array_filter(array_map('trim', explode("\n", $rawNotes)));
     $ok = telegram_notify_release($title, 'v1.2.6', $lines, 'Administrator');
+    admin_log('settings.dev_post', 'settings', null, 'Guruhga yangilanish e’loni yuborildi: ' . admin_log_name($title) . ($ok ? '' : ' (xato bilan)'));
     if ($ok) {
         flash('success', "Guruhga yangilanish e'loni yuborildi!");
     } else {

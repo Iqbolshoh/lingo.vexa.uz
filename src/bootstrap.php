@@ -287,7 +287,7 @@ function db(): PDO
         }
 
         // Only run migrate() if not previously migrated (checked via lockfile)
-        $lockFile = __DIR__ . '/../storage/framework/schema_v5.ok';
+        $lockFile = __DIR__ . '/../storage/framework/schema_v6.ok';
         if (!file_exists($lockFile)) {
             require_once __DIR__ . '/schema.php';
             migrate($pdo);

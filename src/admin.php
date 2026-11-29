@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 // LingoUz admin panel: courses → lessons → vocabulary/questions, students, gradebook, enrollments, live sessions
 
+require_once __DIR__ . '/journal.php';
+
 function require_admin(): array
 {
     if (!auth_check()) {
@@ -189,11 +191,13 @@ function action_admin_course_save(?int $courseId = null): void
     if ($courseId) {
         $pdo->prepare('UPDATE courses SET title=?, subtitle=?, description=?, title_en=?, subtitle_en=?, description_en=?, level=?, age_range=?, category=?, icon=?, theme=?, status=?, sort_order=? WHERE id=?')
             ->execute([...array_values($d), $courseId]);
+        admin_log('course.update', 'course', $courseId, 'Kurs tahrirlandi: ' . admin_log_name($d['title']));
         flash('success', 'Kurs saqlandi.');
     } else {
         $pdo->prepare("INSERT INTO courses (title, subtitle, description, title_en, subtitle_en, description_en, level, age_range, category, icon, theme, status, sort_order, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?, datetime('now'))")
             ->execute(array_values($d));
         $courseId = (int) $pdo->lastInsertId();
+        admin_log('course.create', 'course', $courseId, 'Kurs yaratildi: ' . admin_log_name($d['title']));
         flash('success', 'Kurs yaratildi. Endi unga dars qo‘shing.');
     }
     invalidate_course_cache($courseId);
@@ -204,10 +208,15 @@ function action_admin_course_delete(int $courseId): void
 {
     require_admin();
     $pdo = db();
+    $courseTitle = admin_log_lookup('SELECT title FROM courses WHERE id = ?', $courseId);
     $pdo->beginTransaction();
     $pdo->prepare('DELETE FROM lessons WHERE course_id = ?')->execute([$courseId]);
-    $pdo->prepare('DELETE FROM courses WHERE id = ?')->execute([$courseId]);
+    $deleted = $pdo->prepare('DELETE FROM courses WHERE id = ?');
+    $deleted->execute([$courseId]);
     $pdo->commit();
+    if ($deleted->rowCount() > 0) {
+        admin_log('course.delete', 'course', $courseId, 'Kurs va uning darslari o‘chirildi: ' . admin_log_name($courseTitle));
+    }
     invalidate_course_cache($courseId);
     flash('success', 'Kurs va uning barcha darslari o‘chirildi.');
     app_redirect('/admin/courses');
@@ -261,6 +270,7 @@ function action_admin_lesson_move(int $lessonId): void
     if ($otherId = $other->fetchColumn()) {
         $pdo->prepare('UPDATE lessons SET position = ? WHERE id = ?')->execute([$lesson['position'], $otherId]);
         $pdo->prepare('UPDATE lessons SET position = ? WHERE id = ?')->execute([$target, $lessonId]);
+        admin_log('lesson.move', 'lesson', $lessonId, 'Dars ' . (($_POST['dir'] ?? '') === 'up' ? 'yuqoriga' : 'pastga') . ' surildi: ' . admin_log_name($lesson['title']));
     }
     app_redirect('/admin/courses/' . $lesson['course_id']);
 }
@@ -340,6 +350,7 @@ function action_admin_lesson_store(int $courseId): void
     ')->execute([$seq, $courseId, $pos, ...array_values($d)]);
     $lessonId = (int) $pdo->lastInsertId();
     lesson_quiz($lessonId);
+    admin_log('lesson.create', 'lesson', $lessonId, 'Dars yaratildi: ' . admin_log_name($d['title']));
     flash('success', 'Dars yaratildi. Endi lug‘at va test savollarini qo‘shing.');
     app_redirect("/admin/lessons/{$lessonId}");
 }
@@ -399,6 +410,7 @@ function action_admin_lesson_update(int $lessonId): void
     ')->execute([...array_values($d), $lessonId]);
     db()->prepare('UPDATE quizzes SET pass_score = ? WHERE lesson_id = ?')->execute([$d['passing_score'], $lessonId]);
     invalidate_course_cache((int) ($lesson['course_id'] ?? null));
+    admin_log('lesson.update', 'lesson', $lessonId, 'Dars tahrirlandi: ' . admin_log_name($d['title']));
     flash($raw !== '' && $d['video_url'] === '' ? 'error' : 'success', $raw !== '' && $d['video_url'] === ''
         ? 'Dars saqlandi, lekin video havolasi tanilmadi (YouTube, Vimeo yoki https://….mp4).'
         : 'Dars saqlandi.');
@@ -413,6 +425,7 @@ function action_admin_lesson_delete(int $lessonId): void
         db()->prepare('DELETE FROM lessons WHERE id = ?')->execute([$lessonId]);
         renumber_lessons((int) $lesson['course_id']);
         invalidate_course_cache((int) $lesson['course_id']);
+        admin_log('lesson.delete', 'course', (int) $lesson['course_id'], 'Dars o‘chirildi: ' . admin_log_name($lesson['title']));
         flash('success', '«' . $lesson['title'] . '» darsi o‘chirildi.');
     }
     app_redirect('/admin/courses/' . ($lesson['course_id'] ?? ''));
@@ -430,11 +443,14 @@ function action_admin_vocab_save(int $lessonId, ?int $vocabId = null): void
         app_redirect("/admin/lessons/{$lessonId}?tab=vocab");
     }
     $row = [$uz, $en, input_str('pronunciation', 120), input_str('example', 300)];
+    $lessonTitle = admin_log_name(admin_log_lookup('SELECT title FROM lessons WHERE id = ?', $lessonId));
     if ($vocabId) {
         db()->prepare('UPDATE vocabulary SET word_uz=?, word_en=?, pronunciation=?, example=? WHERE id=? AND lesson_id=?')->execute([...$row, $vocabId, $lessonId]);
+        admin_log('vocab.update', 'lesson', $lessonId, 'Lug‘atdagi so‘z tahrirlandi: ' . admin_log_name($uz) . ' (' . $lessonTitle . ' darsi)');
         flash('success', 'So‘z yangilandi.');
     } else {
         db()->prepare("INSERT INTO vocabulary (lesson_id, word_uz, word_en, pronunciation, example, icon) VALUES (?, ?, ?, ?, ?, '')")->execute([$lessonId, ...$row]);
+        admin_log('vocab.create', 'lesson', $lessonId, 'Lug‘atga so‘z qo‘shildi: ' . admin_log_name($uz) . ' (' . $lessonTitle . ' darsi)');
         flash('success', '«' . $uz . '» so‘zi qo‘shildi.');
     }
     app_redirect("/admin/lessons/{$lessonId}?tab=vocab");
@@ -443,7 +459,12 @@ function action_admin_vocab_save(int $lessonId, ?int $vocabId = null): void
 function action_admin_vocab_delete(int $lessonId, int $vocabId): void
 {
     require_admin();
-    db()->prepare('DELETE FROM vocabulary WHERE id = ? AND lesson_id = ?')->execute([$vocabId, $lessonId]);
+    $word = admin_log_lookup('SELECT word_uz FROM vocabulary WHERE id = ?', $vocabId);
+    $deleted = db()->prepare('DELETE FROM vocabulary WHERE id = ? AND lesson_id = ?');
+    $deleted->execute([$vocabId, $lessonId]);
+    if ($deleted->rowCount() > 0) {
+        admin_log('vocab.delete', 'lesson', $lessonId, 'Lug‘atdan so‘z o‘chirildi: ' . admin_log_name($word) . ' (' . admin_log_name(admin_log_lookup('SELECT title FROM lessons WHERE id = ?', $lessonId)) . ' darsi)');
+    }
     flash('success', 'So‘z o‘chirildi.');
     app_redirect("/admin/lessons/{$lessonId}?tab=vocab");
 }
@@ -484,11 +505,13 @@ function action_admin_question_save(int $lessonId, ?int $questionId = null): voi
     if ($questionId) {
         db()->prepare('UPDATE questions SET type=?, prompt=?, prompt_en=?, options_json=?, correct_index=?, answer_text=?, audio_text=?, explanation=? WHERE id=? AND quiz_id=?')
             ->execute([...$row, $questionId, $quiz['id']]);
+        admin_log('question.update', 'lesson', $lessonId, 'Test savoli tahrirlandi: ' . admin_log_name($prompt));
         flash('success', 'Savol yangilandi.');
     } else {
         $order = (int) db()->query("SELECT COALESCE(MAX(order_num),0)+1 FROM questions WHERE quiz_id = {$quiz['id']}")->fetchColumn();
         db()->prepare('INSERT INTO questions (type, prompt, prompt_en, options_json, correct_index, answer_text, audio_text, explanation, quiz_id, order_num) VALUES (?,?,?,?,?,?,?,?,?,?)')
             ->execute([...$row, $quiz['id'], $order]);
+        admin_log('question.create', 'lesson', $lessonId, 'Test savoli qo‘shildi: ' . admin_log_name($prompt));
         flash('success', 'Savol qo‘shildi.');
     }
     app_redirect($back);
@@ -498,7 +521,12 @@ function action_admin_question_delete(int $lessonId, int $questionId): void
 {
     require_admin();
     $quiz = lesson_quiz($lessonId);
-    db()->prepare('DELETE FROM questions WHERE id = ? AND quiz_id = ?')->execute([$questionId, $quiz['id']]);
+    $prompt = admin_log_lookup('SELECT prompt FROM questions WHERE id = ?', $questionId);
+    $deleted = db()->prepare('DELETE FROM questions WHERE id = ? AND quiz_id = ?');
+    $deleted->execute([$questionId, $quiz['id']]);
+    if ($deleted->rowCount() > 0) {
+        admin_log('question.delete', 'lesson', $lessonId, 'Test savoli o‘chirildi: ' . admin_log_name($prompt));
+    }
     flash('success', 'Savol o‘chirildi.');
     app_redirect("/admin/lessons/{$lessonId}?tab=questions");
 }
@@ -515,6 +543,7 @@ function action_admin_question_move(int $lessonId, int $questionId): void
     $j = $i === false ? false : $i + (($_POST['dir'] ?? '') === 'up' ? -1 : 1);
     if ($i !== false && isset($ids[$j])) {
         [$ids[$i], $ids[$j]] = [$ids[$j], $ids[$i]];
+        admin_log('question.move', 'lesson', $lessonId, 'Test savoli ' . (($_POST['dir'] ?? '') === 'up' ? 'yuqoriga' : 'pastga') . ' surildi: ' . admin_log_name(admin_log_lookup('SELECT prompt FROM questions WHERE id = ?', $questionId)));
     }
     $upd = $pdo->prepare('UPDATE questions SET order_num = ? WHERE id = ?');
     foreach ($ids as $n => $id) {
@@ -587,6 +616,7 @@ function action_admin_unlock(): void
             INSERT INTO lesson_progress (user_id, lesson_id, status, manual_override) VALUES (?, ?, \'available\', 1)
             ON DUPLICATE KEY UPDATE manual_override = 1
         ')->execute([$userId, $lessonId]);
+        admin_log('student.unlock', 'student', $userId, 'Dars qo‘lda ochildi: ' . admin_log_name(admin_log_lookup('SELECT title FROM lessons WHERE id = ?', $lessonId)) . ' — ' . admin_log_name(admin_log_lookup('SELECT display_name FROM users WHERE id = ?', $userId)));
         flash('success', 'Dars o‘quvchi uchun qo‘lda ochildi.');
     }
     admin_back("/admin/students/{$userId}");
@@ -601,6 +631,7 @@ function action_admin_student_reset_password(int $userId): void
     } else {
         db()->prepare("UPDATE users SET password_hash = ? WHERE id = ? AND role = 'student'")->execute([password_hash($password, PASSWORD_DEFAULT), $userId]);
         remember_forget_all($userId);
+        admin_log('student.password', 'student', $userId, 'O‘quvchi paroli yangilandi: ' . admin_log_name(admin_log_lookup("SELECT display_name FROM users WHERE id = ? AND role = 'student'", $userId)));
         flash('success', 'Parol yangilandi.');
     }
     app_redirect("/admin/students/{$userId}");
@@ -609,7 +640,12 @@ function action_admin_student_reset_password(int $userId): void
 function action_admin_student_delete(int $userId): void
 {
     require_admin();
-    db()->prepare("DELETE FROM users WHERE id = ? AND role = 'student'")->execute([$userId]);
+    $name = admin_log_lookup("SELECT display_name FROM users WHERE id = ? AND role = 'student'", $userId);
+    $deleted = db()->prepare("DELETE FROM users WHERE id = ? AND role = 'student'");
+    $deleted->execute([$userId]);
+    if ($deleted->rowCount() > 0) {
+        admin_log('student.delete', 'student', $userId, 'O‘quvchi va uning natijalari o‘chirildi: ' . admin_log_name($name));
+    }
     flash('success', 'O‘quvchi va uning natijalari o‘chirildi.');
     app_redirect('/admin/students');
 }
@@ -659,6 +695,8 @@ function action_admin_enrollment_status(): void
     $status = (string) ($_POST['status'] ?? '');
     if ($id > 0 && in_array($status, ['pending', 'contacted', 'approved', 'rejected'], true)) {
         db()->prepare('UPDATE enrollments SET status = ? WHERE id = ?')->execute([$status, $id]);
+        $statusLabels = ['pending' => 'Yangi', 'contacted' => 'Bog‘lanildi', 'approved' => 'Qabul qilindi', 'rejected' => 'Rad etildi'];
+        admin_log('enrollment.status', 'enrollment', $id, "Ariza #{$id} holati: {$statusLabels[$status]}");
         flash('success', "Ariza #{$id} holati yangilandi.");
     }
     admin_back('/admin/enrollments');
@@ -668,6 +706,7 @@ function action_admin_export(): void
 {
     require_admin();
     $enrollments = db()->query('SELECT * FROM enrollments ORDER BY id DESC')->fetchAll();
+    admin_log('export.enrollments', '', null, 'Arizalar CSV yuklab olindi (' . count($enrollments) . ' ta)');
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="lingouz_enrollments_' . date('Y-m-d') . '.csv"');
     $out = fopen('php://output', 'w');
@@ -711,8 +750,10 @@ function action_admin_live_save(?int $id = null): void
     $row = [$title, input_str('description', 1000), $startsUtc, $zone, $zoom, input_str('mentor_name', 80) ?: 'Gulomov Ustoz', ($_POST['status'] ?? '') === 'cancelled' ? 'cancelled' : 'scheduled'];
     if ($id) {
         db()->prepare('UPDATE live_sessions SET title=?, description=?, starts_at=?, timezone=?, zoom_url=?, mentor_name=?, status=? WHERE id=?')->execute([...$row, $id]);
+        admin_log('live.update', 'live', $id, 'Jonli dars tahrirlandi: ' . admin_log_name($title));
     } else {
         db()->prepare('INSERT INTO live_sessions (title, description, starts_at, timezone, zoom_url, mentor_name, status) VALUES (?,?,?,?,?,?,?)')->execute($row);
+        admin_log('live.create', 'live', (int) db()->lastInsertId(), 'Jonli dars qo‘shildi: ' . admin_log_name($title));
     }
     flash('success', 'Jonli dars saqlandi.');
     app_redirect('/admin/live');
@@ -721,7 +762,12 @@ function action_admin_live_save(?int $id = null): void
 function action_admin_live_delete(int $id): void
 {
     require_admin();
-    db()->prepare('DELETE FROM live_sessions WHERE id = ?')->execute([$id]);
+    $title = admin_log_lookup('SELECT title FROM live_sessions WHERE id = ?', $id);
+    $deleted = db()->prepare('DELETE FROM live_sessions WHERE id = ?');
+    $deleted->execute([$id]);
+    if ($deleted->rowCount() > 0) {
+        admin_log('live.delete', 'live', $id, 'Jonli dars o‘chirildi: ' . admin_log_name($title));
+    }
     flash('success', 'Jonli dars o‘chirildi.');
     app_redirect('/admin/live');
 }

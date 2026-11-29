@@ -9,6 +9,7 @@ $items = [
     ['gradebook', '/admin/gradebook', 'target', 'Baholar jurnali'],
     ['enrollments', '/admin/enrollments', 'message-square', 'Arizalar'],
     ['live', '/admin/live', 'video', 'Jonli darslar'],
+    ['journal', '/admin/journal', 'clock', 'Harakatlar jurnali'],
     ['settings', '/admin/settings', 'settings', 'Sozlamalar'],
 ];
 ?>

@@ -89,6 +89,7 @@ function action_admin_student_pilot(int $userId): void
         $consentBy ? ($hadConsent !== '' ? $hadConsent : date('Y-m-d H:i:s')) : null,
         $userId,
     ]);
+    admin_log('student.pilot', 'student', $userId, 'Pilot ma’lumotlari saqlandi: ' . admin_log_name(admin_log_lookup('SELECT display_name FROM users WHERE id = ?', $userId)));
     flash('success', 'Pilot ma’lumotlari saqlandi.');
     app_redirect("/admin/students/{$userId}");
 }
