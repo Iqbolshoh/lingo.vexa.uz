@@ -376,6 +376,14 @@ $user = auth_user();
     <script>
     // PWA Service Worker & Install Prompt Flow
     if ('serviceWorker' in navigator) {
+        // A new worker took over (after a deploy): reload once so the page runs the fresh JS/CSS.
+        const hadController = !!navigator.serviceWorker.controller;
+        let reloadedForSw = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!hadController || reloadedForSw) return;
+            reloadedForSw = true;
+            window.location.reload();
+        });
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('/sw.js').then(reg => {
                 reg.update();

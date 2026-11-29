@@ -1,5 +1,5 @@
 // LingoUz Progressive Web App (PWA) Service Worker - v12 (Ultra-fast & Lightweight)
-const CACHE_NAME = 'lingouz-pwa-v14';
+const CACHE_NAME = 'lingouz-pwa-v15';
 const PRECACHE_ASSETS = [
     '/',
     '/assets/style.css',
@@ -59,8 +59,10 @@ self.addEventListener('fetch', (event) => {
 
     // Static assets: cache-first with network fallback
     if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/favicon') || url.pathname === '/manifest.webmanifest') {
+        // Versioned assets (?v=…) must match exactly: ignoring the query served stale app.js/CSS after every deploy.
+        const versioned = url.searchParams.has('v');
         event.respondWith(
-            caches.match(req, { ignoreSearch: true }).then((cached) => {
+            caches.match(req, { ignoreSearch: !versioned }).then((cached) => {
                 if (cached) {
                     // Update cache in background
                     fetch(req).then((res) => {
