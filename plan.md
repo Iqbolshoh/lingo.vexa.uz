@@ -137,3 +137,10 @@ php tools/i18n/check_t.php /var/www/startups/lingo
 # Baza holatini tekshirish:
 php artisan status
 ```
+
+## 2026-11-29: new Latin alphabet is back (owner)
+- The owner reversed the 11-28 revert: Uzbek is shown in ö/ğ/ş/ç, like algor.uz (commit 98a800e).
+- Storage stays standard Latin. Output conversion: render() → to_new_latin_html() on uz/ru pages; bot texts and keyboard labels; OG cards; JS uzShow() in app.js (lesson practice, toasts).
+- English words with sh/ch are protected by src/lang/english_guard.php (tools/i18n/build_english_guard.php). Also protected: URLs, :placeholders, value/data-* attributes, script/textarea. Uzbek words that also exist in English (mash, bosh, tosh…) are in NEW_LATIN_UZBEK_WORDS.
+- Speech always reads standard Latin (toStdLatin). Answers accept both spellings (normalize_answer, norm). Letter keys: ö ğ ş ç.
+- Open: logged-in pages (admin, lessons) not checked over HTTP, because admin@lingo.uz/admin123 no longer logs in ("Login yoki parol noto‘g‘ri").
