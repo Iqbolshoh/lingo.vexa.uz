@@ -390,9 +390,11 @@ function page_course(int $courseId): void
         not_found(t('Kurs topilmadi'));
         return;
     }
+    $state = course_state($course, (int) $user['id'], is_admin());
     render('course', [
         'title' => loc($course, 'title') . ' — LingoUz',
-        'state' => course_state($course, (int) $user['id'], is_admin()),
+        'state' => $state,
+        'tests' => course_test_offer($state, (int) $user['id']),
     ]);
 }
 

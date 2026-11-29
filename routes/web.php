@@ -13,6 +13,7 @@ require_once base_path('src/telegram.php');
 require_once base_path('src/og.php');
 require_once base_path('src/stories.php');
 require_once base_path('src/auth.php');
+require_once base_path('src/course_tests.php');
 
 // Helper wrapper for request handling
 if (!function_exists('run_action')) {
@@ -55,6 +56,8 @@ Route::get('/onboarding/done', function () { run_action('page_onboarding_done');
 // Courses & Lessons
 Route::get('/courses', function () { run_action('page_courses'); });
 Route::get('/courses/{id}', function ($id) { run_action('page_course', (int) $id); });
+Route::get('/courses/{id}/test/{kind}', function ($id, $kind) { run_action('page_course_test', (int) $id, (string) $kind); })->whereIn('kind', ['pre', 'post']);
+Route::post('/courses/{id}/test/{kind}', function ($id, $kind) { run_action('action_course_test', (int) $id, (string) $kind); })->whereIn('kind', ['pre', 'post']);
 Route::get('/lessons/{id}', function ($id) { run_action('page_lesson', (int) $id); });
 Route::post('/lessons/{id}/quiz', function ($id) { run_action('action_submit_quiz', (int) $id); });
 Route::post('/lessons/{id}/game', function ($id) { run_action('action_game_complete', (int) $id); });

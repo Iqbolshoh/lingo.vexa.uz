@@ -22,6 +22,22 @@
 
         <div class="layout-main-side" style="margin-top:28px">
             <div>
+                <?php if (!empty($tests['offer'])): ?>
+                    <div class="card course-test-card">
+                        <span class="pick-ico"><?= icon('target', '', 22) ?></span>
+                        <div style="flex:1;min-width:200px">
+                            <strong><?= $tests['offer'] === 'pre' ? t('Kurs boshidagi test · 2 daqiqa') : t('Yakuniy test · 2 daqiqa') ?></strong>
+                            <p class="small muted" style="margin:4px 0 0"><?= $tests['offer'] === 'pre' ? t('10 ta savol. Kurs oxirida xuddi shu savollar qaytadi va o‘sishingiz ko‘rinadi.') : t('Kurs boshidagi savollar qaytadi: qancha o‘sganingizni ko‘ring.') ?></p>
+                        </div>
+                        <a href="/courses/<?= (int) $c['id'] ?>/test/<?= $tests['offer'] ?>" class="btn btn-primary btn-sm"><?= icon('play', '', 14) ?> <?= t('Testni boshlash') ?></a>
+                    </div>
+                <?php elseif (!empty($tests['pre']) && !empty($tests['post'])): ?>
+                    <div class="card course-test-card">
+                        <span class="pick-ico"><?= icon('trending-up', '', 22) ?></span>
+                        <div><strong><?= t('O‘sishingiz: :pre% → :post%', ['pre' => (int) $tests['pre']['score'], 'post' => (int) $tests['post']['score']]) ?></strong>
+                            <p class="small muted" style="margin:4px 0 0"><?= t('Kurs boshidagi va yakuniy test natijasi.') ?></p></div>
+                    </div>
+                <?php endif; ?>
                 <h2 class="section-h mt-0"><?= icon('map-pin', '', 24) ?> <?= t('Darslar yo‘li') ?></h2>
                 <?php if (!$state['lessons']): ?>
                     <div class="card empty"><?= mascot('sleeping', 90) ?><p><?= t('Bu kursga darslar tez orada qo‘shiladi.') ?></p></div>

@@ -63,3 +63,6 @@
 @media (max-width: 640px) {
     .pl-onb-done .form-foot .btn { flex: 1; justify-content: center; }
 }
+
+/* Pre-test / post-test card on the course page */
+.course-test-card { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
