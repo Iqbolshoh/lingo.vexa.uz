@@ -7,7 +7,7 @@
             <?= lingo_csrf_field() ?>
             <?php $s = ['display_name' => '', 'email' => '', 'age_band' => '18+', 'language_level' => 'A0', 'timezone' => 'Asia/Tashkent']; require __DIR__ . '/_student_fields.php'; ?>
             <div class="adm-form" style="margin-top:14px">
-                <div class="field"><label>Parol *</label><input type="text" name="password" required minlength="6" autocomplete="off" placeholder="Kamida 6 belgi"><div class="hint">O‘quvchiga yuboring; u profilida o‘zgartira oladi.</div></div>
+                <div class="field"><label>Parol *</label><input type="password" name="password" required minlength="6" autocomplete="new-password" placeholder="Kamida 6 belgi"><div class="hint">O‘quvchiga yuboring; u profilida o‘zgartira oladi.</div></div>
             </div>
             <div class="form-foot"><a href="/admin/students" class="btn btn-ghost">Bekor qilish</a><button class="btn btn-primary"><?= icon('check-circle', '', 16) ?> Yaratish</button></div>
         </form>

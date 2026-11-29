@@ -2583,3 +2583,4 @@ button.btn-header-logout { cursor: pointer; font: inherit; }
     .site-header #soundToggleBtn { display: none !important; }
     .site-header .brand-name { font-size: 17px; }
 }
+.search-bar .pw-field { flex: 1; min-width: 0; }

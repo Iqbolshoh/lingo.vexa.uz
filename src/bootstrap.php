@@ -107,7 +107,7 @@ class LingoPDO extends PDO
     }
 }
 
-const LINGO_ASSET_VERSION = 1795962338;
+const LINGO_ASSET_VERSION = 1795962904;
 
 /** Reads a .env value (Laravel env() when booted, otherwise the raw .env file). */
 function app_env(string $key, mixed $default = null): mixed

@@ -111,7 +111,7 @@
                 <form method="POST" action="/admin/students/<?= (int) $student['id'] ?>/password" class="card field">
                     <?= lingo_csrf_field() ?>
                     <label>Yangi parol o‘rnatish</label>
-                    <div class="search-bar"><input type="text" name="password" minlength="6" required placeholder="Kamida 6 belgi" autocomplete="off"><button class="btn btn-primary btn-sm">Saqlash</button></div>
+                    <div class="search-bar"><input type="password" name="password" minlength="6" required placeholder="Kamida 6 belgi" autocomplete="new-password"><button class="btn btn-primary btn-sm">Saqlash</button></div>
                 </form>
                 <form method="POST" action="/admin/students/<?= (int) $student['id'] ?>/reset-progress" class="card" onsubmit="return confirm('Barcha natijalar, XP va nishonlar o‘chiriladi. Davom etasizmi?')">
                     <?= lingo_csrf_field() ?>

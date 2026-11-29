@@ -30,7 +30,7 @@
                     <div class="adm-form" style="grid-template-columns:1fr">
                         <div class="field"><label>Ism</label><input type="text" name="display_name" required maxlength="80"></div>
                         <div class="field"><label>Email</label><input type="email" name="email" required maxlength="160"></div>
-                        <div class="field"><label>Parol</label><input type="text" name="password" required minlength="8" autocomplete="off"></div>
+                        <div class="field"><label>Parol</label><input type="password" name="password" required minlength="8" autocomplete="new-password"></div>
                     </div>
                     <div class="form-foot"><button class="btn btn-primary"><?= icon('check-circle', '', 16) ?> Qo‘shish</button></div>
                 </form>
