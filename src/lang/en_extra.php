@@ -123,4 +123,7 @@ return [
     'Bir obuna — oiladagi bir nechta o‘quvchi' => 'One subscription for several learners in a family',
     'Belgilandi' => 'Noted',
     'Menga qiziq' => 'I’m interested',
+    'Ruscha:' => 'Russian:',
+    'Ruscha ma’nosini tanlang' => 'Choose the Russian meaning',
+    'Inglizcha:' => 'English:',
 ];

@@ -282,5 +282,7 @@ $n = 0;
 <script>
     window.LESSON_VOCAB = <?= json_encode($vocabulary, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
     window.LESSON_ID = <?= (int) $lesson['id'] ?>;
+    // The Russian-speakers course keeps Russian in its translation fields.
+    window.LESSON_TRANSLATION_LANG = <?= json_encode(($course['track'] ?? '') === 'ru' ? 'ru' : 'en') ?>;
 </script>
 <script src="/assets/lesson.js?v=<?= filemtime(__DIR__ . '/../../public/assets/lesson.js') ?>" defer></script>

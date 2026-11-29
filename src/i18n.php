@@ -152,7 +152,7 @@ function lang_url(string $lang): string
 
 /** Strings used by public/assets/*.js; sent as window.I18N in English and Russian mode. */
 const JS_STRINGS = [
-    'Parolni ko‘rsatish', 'Parolni yashirish',
+    'Parolni ko‘rsatish', 'Parolni yashirish', 'Inglizcha:', 'Ruscha:', 'Ruscha ma’nosini tanlang',
     'Tarjimani yashirish', 'Tarjimani ko‘rsatish', '+:n tanga hisobingizga qo‘shildi! Jami: :total.',
     'Zo‘r takrorlash! Tangalar bu dars uchun avval berilgan.', 'Ba’zi savollarga javob berilmagan. Baribir yakunlaysizmi?',
     'Tekshirish', 'Tinglang', 'Nima deyildi?', 'Tinglash', 'Tarjima qiling', '«:word» — bu nima?', 'Inglizcha ma’nosini tanlang',

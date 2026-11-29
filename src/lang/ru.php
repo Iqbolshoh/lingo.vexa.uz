@@ -847,4 +847,7 @@ return [
     'Bir obuna — oiladagi bir nechta o‘quvchi' => 'Одна подписка для нескольких учеников в семье',
     'Belgilandi' => 'Отмечено',
     'Menga qiziq' => 'Мне интересно',
+    'Ruscha:' => 'По-русски:',
+    'Ruscha ma’nosini tanlang' => 'Выберите значение на русском',
+    'Inglizcha:' => 'По-английски:',
 ];

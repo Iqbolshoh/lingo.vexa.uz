@@ -7,7 +7,10 @@
     'use strict';
 
     // UI strings: Uzbek source text, English from window.I18N (set by the layout).
-    const L = (s) => (window.I18N && window.I18N[s]) || s;
+    const L0 = (s) => (window.I18N && window.I18N[s]) || s;
+    // In the Russian-speakers course the meanings are Russian, so "English" labels say "Russian".
+    const RU_SWAP = { 'Inglizcha:': 'Ruscha:', 'Inglizcha ma’nosini tanlang': 'Ruscha ma’nosini tanlang' };
+    const L = (s) => L0(window.LESSON_TRANSLATION_LANG === 'ru' && RU_SWAP[s] ? RU_SWAP[s] : s);
     const csrf = document.querySelector('meta[name="csrf-token"]')?.content || '';
     // SoundFX global instance with fallback
     const fx = (typeof window.SoundFX !== 'undefined') ? window.SoundFX : (typeof SoundFX !== 'undefined' ? SoundFX : { click() {}, coin() {}, correct() {}, wrong() {}, match() {}, flip() {}, encourage() {}, fanfare() {} });
