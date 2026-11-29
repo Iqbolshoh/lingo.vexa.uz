@@ -787,10 +787,10 @@ function action_flashcards_done(): void
 
 function action_telegram_webhook(): void
 {
-    // Check webhook secret header if provided
-    $secretHeader = $_SERVER['HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN'] ?? '';
+    // Telegram always sends the secret set by setWebhook; a request without it is forged.
+    $secretHeader = (string) ($_SERVER['HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN'] ?? '');
     $expectedSecret = telegram_webhook_secret();
-    if ($secretHeader !== '' && $secretHeader !== $expectedSecret) {
+    if ($expectedSecret === '' || !hash_equals($expectedSecret, $secretHeader)) {
         json_response(['ok' => false, 'error' => 'Unauthorized webhook token'], 403);
     }
 
