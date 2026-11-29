@@ -259,6 +259,7 @@ function action_update_profile(): void
     $ageBand = in_array($_POST['age_band'] ?? '', AGE_BANDS, true) ? $_POST['age_band'] : $user['age_band'];
     $languageLevel = in_array($_POST['language_level'] ?? '', LEVELS, true) ? $_POST['language_level'] : $user['language_level'];
     $timezone = normalize_timezone($_POST['timezone'] ?? $user['timezone']);
+    $track = isset(ONB_TRACKS[$_POST['track'] ?? '']) ? (string) $_POST['track'] : (array_key_exists('track', $_POST) ? null : ($user['track'] ?? null));
     $newPassword = (string) ($_POST['new_password'] ?? '');
 
     if ($displayName === '' || mb_strlen($displayName) > 80) {
@@ -271,8 +272,8 @@ function action_update_profile(): void
     }
 
     $pdo = db();
-    $pdo->prepare('UPDATE users SET display_name = ?, age_band = ?, language_level = ?, timezone = ? WHERE id = ?')
-        ->execute([$displayName, $ageBand, $languageLevel, $timezone, $user['id']]);
+    $pdo->prepare('UPDATE users SET display_name = ?, age_band = ?, language_level = ?, timezone = ?, track = ? WHERE id = ?')
+        ->execute([$displayName, $ageBand, $languageLevel, $timezone, $track, $user['id']]);
     if ($newPassword !== '') {
         $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([password_hash($newPassword, PASSWORD_DEFAULT), $user['id']]);
         // A new password signs out every other device; this one stays signed in.
@@ -292,7 +293,7 @@ function page_dashboard(): void
     }
     $pdo = db();
 
-    $courseStates = array_map(fn ($c) => course_state($c, (int) $user['id'], is_admin()), published_courses());
+    $courseStates = array_map(fn ($c) => course_state($c, (int) $user['id'], is_admin()), courses_for_user($user));
     $continue = null;
     foreach ($courseStates as $cs) {
         if ($cs['next']) {
@@ -377,7 +378,7 @@ function page_courses(): void
     $user = require_login();
     render('courses', [
         'title' => t('Kurslar — LingoUz'),
-        'courseStates' => array_map(fn ($c) => course_state($c, (int) $user['id'], is_admin()), published_courses()),
+        'courseStates' => array_map(fn ($c) => course_state($c, (int) $user['id'], is_admin()), courses_for_user($user)),
     ]);
 }
 

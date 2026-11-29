@@ -8,6 +8,33 @@ declare(strict_types=1);
  * optional placement test built from the starter course vocabulary.
  */
 
+/** Learning tracks from the methodology plan; each maps to the course built for it (courses.track). */
+const ONB_TRACKS = [
+    'travel' => ['Sayohatchi yoki xalqaro talaba', 'O‘zbekistonga keldim yoki kelaman: bozor, taksi, choyxona', 'map-pin'],
+    'diaspora' => ['O‘zbek oilasi farzandi', 'Chet elda yashayman, oilam bilan o‘zbekcha gaplashmoqchiman', 'users'],
+    'ru' => ['Rus tilida so‘zlashaman', 'O‘zbek tilini ruscha izohlar bilan boshlamoqchiman', 'book-open'],
+    'culture' => ['Madaniyatga qiziqaman', 'Osh, Navro‘z, Samarqand — til orqali madaniyat', 'registon'],
+];
+
+/** The learner's track, or null before they pick one. */
+function user_track(?array $user): ?string
+{
+    $t = (string) ($user['track'] ?? '');
+    return isset(ONB_TRACKS[$t]) ? $t : null;
+}
+
+/** Published courses with the learner's own track first (the rest keep their order). */
+function courses_for_user(?array $user): array
+{
+    $courses = published_courses();
+    $track = user_track($user);
+    if ($track === null) {
+        return $courses;
+    }
+    usort($courses, fn ($a, $b) => [($a['track'] ?? '') !== $track, $a['sort_order'], $a['id']] <=> [($b['track'] ?? '') !== $track, $b['sort_order'], $b['id']]);
+    return $courses;
+}
+
 const ONB_MOTIVES = [
     'family' => ['Oila va ildizlar', 'Bobo-buvim, qarindoshlarim bilan gaplashish', 'users'],
     'travel' => ['Sayohat', 'O‘zbekistonga borib, o‘zim gaplashish', 'map-pin'],
@@ -69,8 +96,9 @@ function recommended_courses(array $user): array
     $interests = decode_list($user['interests_json'] ?? null, ONB_INTERESTS);
     $places = decode_list($user['places_json'] ?? null, ONB_PLACES);
     $scored = [];
+    $track = user_track($user);
     foreach (published_courses() as $c) {
-        $score = 0;
+        $score = ($track !== null && ($c['track'] ?? '') === $track) ? 20 : 0;
         $isTravel = str_contains(mb_strtolower($c['title']), 'sayohat');
         if ($isTravel) {
             $score += in_array('travel', $motives, true) ? 5 : 0;
@@ -144,13 +172,15 @@ function action_onboarding(): void
     $user = require_student_login();
     $pick = fn (string $key, array $allowed) => array_values(array_intersect((array) ($_POST[$key] ?? []), array_keys($allowed)));
     $selfLevel = isset(ONB_LEVELS[$_POST['self_level'] ?? '']) ? $_POST['self_level'] : 'none';
+    $track = isset(ONB_TRACKS[$_POST['track'] ?? '']) ? (string) $_POST['track'] : user_track($user);
     $goal = isset(ONB_GOALS[(int) ($_POST['daily_goal'] ?? 0)]) ? (int) $_POST['daily_goal'] : 50;
 
     db()->prepare('
-        UPDATE users SET motives_json = ?, places_json = ?, interests_json = ?, self_level = ?, daily_goal_xp = ?,
+        UPDATE users SET track = ?, motives_json = ?, places_json = ?, interests_json = ?, self_level = ?, daily_goal_xp = ?,
                          language_level = ?, onboarded_at = COALESCE(onboarded_at, datetime(\'now\'))
         WHERE id = ?
     ')->execute([
+        $track,
         json_encode($pick('motives', ONB_MOTIVES)),
         json_encode($pick('places', ONB_PLACES)),
         json_encode($pick('interests', ONB_INTERESTS)),

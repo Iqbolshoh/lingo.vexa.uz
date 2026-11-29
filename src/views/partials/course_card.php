@@ -4,6 +4,7 @@
         <div class="cover-tags">
             <span class="tag"><?= e($c['level']) ?></span>
             <?php if ($c['category'] === 'culture'): ?><span class="tag"><?= t('Madaniyat') ?></span><?php endif; ?>
+            <?php if (!empty($c['track']) && $c['track'] === user_track(auth_user())): ?><span class="tag"><?= icon('target', '', 12) ?> <?= t('Sizning yo‘nalishingiz') ?></span><?php endif; ?>
         </div>
         <div class="cover-ico"><?= icon($c['icon'], '', 26) ?></div>
         <h3><?= e(loc($c, 'title')) ?></h3>

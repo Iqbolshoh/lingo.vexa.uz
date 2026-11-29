@@ -42,6 +42,14 @@
                     </div>
 
                     <div class="form-group">
+                        <label for="track"><?= t('O‘quv yo‘nalishi') ?></label>
+                        <select id="track" name="track">
+                            <option value=""><?= t('Tanlanmagan') ?></option>
+                            <?php foreach (ONB_TRACKS as $trackKey => [$trackLabel]): ?><option value="<?= $trackKey ?>" <?= ($user['track'] ?? '') === $trackKey ? 'selected' : '' ?>><?= t($trackLabel) ?></option><?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
                         <label for="language_level"><?= t('Til Darajasi') ?></label>
                         <select id="language_level" name="language_level">
                             <option value="A0" <?= $user['language_level'] === 'A0' ? 'selected' : '' ?>><?= t('A0 — Boshlang‘ich') ?></option>

@@ -1,7 +1,9 @@
 <?php
 $selfLevel = $user['self_level'] ?: 'none';
 $goal = (int) ($user['daily_goal_xp'] ?: 50);
+$track = user_track($user);
 $steps = [
+    [t('Siz kimsiz?'), t('Shunga qarab sizga mos o‘quv yo‘lini tanlayman.'), 'welcome'],
     [t('Nima uchun o‘zbek tilini o‘rganmoqchisiz?'), t('Bir nechtasini tanlashingiz mumkin. Shunga qarab darslarni moslayman!'), 'welcome'],
     [t('Qayerlarga borishni orzu qilasiz?'), t('O‘zbekistonda har bir shahar — alohida ertak.'), 'thinking'],
     [t('Nimalarga qiziqasiz?'), t('Qiziqishlaringizga mos so‘z va hikoyalar tanlayman.'), 'learning'],
@@ -27,27 +29,34 @@ $steps = [
                     </div>
 
                     <?php if ($i === 0): ?>
+                        <div class="pick-list">
+                            <?php foreach (ONB_TRACKS as $k => [$label, $desc, $ico]): ?>
+                                <label class="pick pick-row"><input type="radio" name="track" value="<?= $k ?>" <?= $track === $k ? 'checked' : '' ?>>
+                                    <span class="pick-ico"><?= icon($ico, '', 22) ?></span><span><strong><?= t($label) ?></strong><small><?= t($desc) ?></small></span></label>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php elseif ($i === 1): ?>
                         <div class="pick-grid">
                             <?php foreach (ONB_MOTIVES as $k => [$label, $desc, $ico]): ?>
                                 <label class="pick"><input type="checkbox" name="motives[]" value="<?= $k ?>" <?= in_array($k, $motives, true) ? 'checked' : '' ?>>
                                     <span class="pick-ico"><?= icon($ico, '', 22) ?></span><span><strong><?= t($label) ?></strong><small><?= t($desc) ?></small></span></label>
                             <?php endforeach; ?>
                         </div>
-                    <?php elseif ($i === 1): ?>
+                    <?php elseif ($i === 2): ?>
                         <div class="pick-grid">
                             <?php foreach (ONB_PLACES as $k => [$label, $desc]): ?>
                                 <label class="pick"><input type="checkbox" name="places[]" value="<?= $k ?>" <?= in_array($k, $places, true) ? 'checked' : '' ?>>
                                     <span class="pick-ico"><?= icon($k === 'notsure' ? 'sparkles' : 'map-pin', '', 22) ?></span><span><strong><?= t($label) ?></strong><small><?= t($desc) ?></small></span></label>
                             <?php endforeach; ?>
                         </div>
-                    <?php elseif ($i === 2): ?>
+                    <?php elseif ($i === 3): ?>
                         <div class="pick-grid">
                             <?php foreach (ONB_INTERESTS as $k => [$label, $desc, $ico]): ?>
                                 <label class="pick"><input type="checkbox" name="interests[]" value="<?= $k ?>" <?= in_array($k, $interests, true) ? 'checked' : '' ?>>
                                     <span class="pick-ico"><?= icon($ico, '', 22) ?></span><span><strong><?= t($label) ?></strong><small><?= t($desc) ?></small></span></label>
                             <?php endforeach; ?>
                         </div>
-                    <?php elseif ($i === 3): ?>
+                    <?php elseif ($i === 4): ?>
                         <div class="pick-list">
                             <?php $bars = ['none' => 1, 'words' => 2, 'basic' => 3, 'good' => 4]; foreach (ONB_LEVELS as $k => [$label, $desc, $cefr]): ?>
                                 <label class="pick pick-row"><input type="radio" name="self_level" value="<?= $k ?>" <?= $selfLevel === $k ? 'checked' : '' ?>>
