@@ -10,6 +10,15 @@ function require_admin(): array
         flash('info', 'Admin panelga kirish uchun tizimga kiring.');
         app_redirect('/login');
     }
+    if (is_viewer()) {
+        $path = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET' || str_starts_with($path, '/admin/export')) {
+            flash('info', 'Bu demo hisob: admin panelni faqat ko‘rish mumkin, o‘zgartirish va yuklab olish o‘chirilgan.');
+            $back = (string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH);
+            app_redirect(str_starts_with($back, '/admin') ? $back : '/admin');
+        }
+        return auth_user();
+    }
     if (!is_admin()) {
         flash('error', 'Bu sahifaga faqat administratorlar kira oladi.');
         app_redirect('/dashboard');

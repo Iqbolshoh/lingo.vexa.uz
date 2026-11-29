@@ -6,7 +6,7 @@
             <div>
                 <div class="crumbs"><a href="/admin">Admin</a> / <a href="/admin/students">O‘quvchilar</a> / <?= e($student['display_name']) ?></div>
                 <h1><?= e($student['display_name']) ?></h1>
-                <div class="course-meta" style="margin-top:4px"><span><?= e($student['email']) ?></span><span><?= e($student['age_band']) ?> yosh · <?= e($student['language_level']) ?></span><span><?= e(TIMEZONES[normalize_timezone($student['timezone'])]) ?></span></div>
+                <div class="course-meta" style="margin-top:4px"><span><?= e(admin_email($student['email'])) ?></span><span><?= e($student['age_band']) ?> yosh · <?= e($student['language_level']) ?></span><span><?= e(TIMEZONES[normalize_timezone($student['timezone'])]) ?></span></div>
             </div>
         </div>
 

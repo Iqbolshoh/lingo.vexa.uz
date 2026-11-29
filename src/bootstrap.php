@@ -416,6 +416,29 @@ function is_admin(): bool
     return $u && ($u['role'] === 'admin');
 }
 
+/** Read-only demo admin (shown to the jury): sees the admin panel, changes nothing, gets no personal data. */
+function is_viewer(): bool
+{
+    $u = auth_user();
+    return $u && ($u['role'] === 'viewer');
+}
+
+function is_staff(): bool
+{
+    return is_admin() || is_viewer();
+}
+
+/** E-mail as shown in the admin panel: masked for the demo viewer. */
+function admin_email(?string $email): string
+{
+    $email = (string) $email;
+    if (!is_viewer() || !str_contains($email, '@')) {
+        return $email;
+    }
+    [$local, $domain] = explode('@', $email, 2);
+    return mb_substr($local, 0, 2) . '***@' . $domain;
+}
+
 /** Signs in and remembers this device for a year, so the user is not asked to sign in again. */
 function login_user(array $user): void
 {

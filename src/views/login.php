@@ -12,7 +12,7 @@
                 <div class="current-session-box pp-session-box">
                     <div class="pp-session-text"><?= icon('user', '', 16) ?> <?= t('Siz hozir :name sifatida tizimdasiz.', ['name' => $currentUser['display_name']]) ?></div>
                     <div class="pp-session-actions">
-                        <a href="<?= $currentUser['role'] === 'admin' ? '/admin' : '/dashboard' ?>" class="btn btn-primary btn-sm">
+                        <a href="<?= in_array($currentUser['role'], ['admin', 'viewer'], true) ? '/admin' : '/dashboard' ?>" class="btn btn-primary btn-sm">
                             <?= icon('layers', '', 14) ?> <?= t('Panelga o‘tish') ?>
                         </a>
                         <form action="/logout" method="POST" class="inline-form">

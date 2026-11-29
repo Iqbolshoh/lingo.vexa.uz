@@ -21,7 +21,7 @@
                 <?php foreach ($enrollments as $i => $en): ?>
                     <tr>
                         <td class="col-index"><?= $i + 1 ?></td>
-                        <td><span class="t-title"><?= e($en['parent_name']) ?></span><div class="t-sub"><a href="mailto:<?= e($en['parent_email']) ?>"><?= e($en['parent_email']) ?></a><?= $en['parent_phone'] ? ' · ' . e($en['parent_phone']) : '' ?></div></td>
+                        <td><span class="t-title"><?= e($en['parent_name']) ?></span><div class="t-sub"><a href="mailto:<?= e(admin_email($en['parent_email'])) ?>"><?= e(admin_email($en['parent_email'])) ?></a><?= $en['parent_phone'] ? ' · ' . e(is_viewer() ? mb_substr((string) $en['parent_phone'], 0, 4) . ' *** ** **' : $en['parent_phone']) : '' ?></div></td>
                         <td><?= e($en['child_name']) ?><div class="t-sub"><?= e($en['child_age']) ?> yosh · <?= e($en['language_level']) ?></div></td>
                         <td class="t-sub"><?= e($en['timezone']) ?></td>
                         <td class="t-sub t-notes"><?= e($en['notes']) ?></td>

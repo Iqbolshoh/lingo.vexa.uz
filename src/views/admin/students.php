@@ -21,7 +21,7 @@
                 <?php foreach ($students as $i => $s): $avg = (int) round((float) $s['avg_best']); ?>
                     <tr>
                         <td class="col-index"><?= $i + 1 ?></td>
-                        <td><a class="t-title" href="/admin/students/<?= (int) $s['id'] ?>"><?= e($s['display_name']) ?></a><div class="t-sub"><?= e($s['email']) ?></div></td>
+                        <td><a class="t-title" href="/admin/students/<?= (int) $s['id'] ?>"><?= e($s['display_name']) ?></a><div class="t-sub"><?= e(admin_email($s['email'])) ?></div></td>
                         <td class="t-nowrap"><?= e($s['age_band']) ?> · <?= e($s['language_level']) ?></td>
                         <td><div class="mini-bar"><div class="bar"><i style="width: <?= $totalLessons ? (int) round($s['completed_lessons'] / $totalLessons * 100) : 0 ?>%"></i></div><b><?= (int) $s['completed_lessons'] ?>/<?= $totalLessons ?></b></div></td>
                         <td><?= $s['avg_best'] !== null ? '<span class="heat heat-' . mastery_label($avg)[1] . '">' . $avg . '%</span>' : '<span class="t-sub">—</span>' ?></td>

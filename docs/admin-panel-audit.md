@@ -27,7 +27,7 @@
 |---|---|---|
 | `admin` | Butun admin panel | Ishlaydi |
 | `student` | O‘z darslari, progress, profil, reyting | Ishlaydi |
-| Demo (faqat ko‘rish) admin | Himoyada ko‘rsatish uchun, hech narsani o‘zgartira olmaydi | 2-bandda qo‘shiladi |
+| `viewer` — demo (faqat ko‘rish) admin | Butun admin panelni ko‘radi; o‘zgartirish, eksport o‘chirilgan; email/telefon/bot tokeni yashirilgan | Ishlaydi (2026-11-29) |
 | Ota-ona, o‘qituvchi | Farzand/guruh progressini ko‘rish | **Kerak** (keyingi bosqich) |
 
 ## 3. Xavfsizlik
@@ -58,7 +58,6 @@
 
 1. Pilot ko‘rsatkichlari sahifasi: darsni boshlagan/tugatganlar, 1- va 4-hafta qaytish, 80%+ ulushi.
 2. Pre-test / post-test.
-3. Demo (faqat ko‘rish) admin hisobi.
-4. Admin harakatlari jurnali.
-5. Yozib olingan audio fayllarni yuklash.
-6. Ota-ona / o‘qituvchi rollari.
+3. Admin harakatlari jurnali.
+4. Yozib olingan audio fayllarni yuklash.
+5. Ota-ona / o‘qituvchi rollari.

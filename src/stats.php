@@ -264,7 +264,7 @@ function page_admin_settings(): void
         'title' => 'Admin — Sozlamalar',
         'me' => $me,
         'admins' => $pdo->query("SELECT id, display_name, email, created_at FROM users WHERE role = 'admin' ORDER BY id")->fetchAll(),
-        'tgToken' => telegram_bot_token(),
+        'tgToken' => is_viewer() ? '' : telegram_bot_token(),
         'tgUsername' => telegram_bot_username(),
         'tgDevChatId' => telegram_dev_chat_id(),
         'tgLinkedCount' => $linkedCount,

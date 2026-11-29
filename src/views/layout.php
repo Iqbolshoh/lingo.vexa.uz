@@ -97,7 +97,7 @@ $user = auth_user();
                 <div class="header-auth">
                     <?php if ($user): ?>
                         <div class="user-chip desktop-only">
-                            <?php if (is_admin()): ?>
+                            <?php if (is_staff()): ?>
                                 <a href="/admin" class="btn-chip-admin <?= is_nav_active('/admin') ? 'is-active' : '' ?>" title="<?= t('Admin Boshqaruv Markazi') ?>">
                                     <?= icon('shield-check', '', 14) ?> <span>Admin</span>
                                 </a>
@@ -175,7 +175,7 @@ $user = auth_user();
                 </div>
                 <div class="drawer-user-details">
                     <div class="drawer-user-name"><?= e($user['display_name']) ?></div>
-                    <div class="drawer-user-role"><?= $user['role'] === 'admin' ? t('Administrator') : t('O‘quvchi') ?> • <a href="/profile"><?= t('Sozlamalar') ?></a></div>
+                    <div class="drawer-user-role"><?= $user['role'] === 'viewer' ? t('Demo (faqat ko‘rish)') : ($user['role'] === 'admin' ? t('Administrator') : t('O‘quvchi')) ?> • <a href="/profile"><?= t('Sozlamalar') ?></a></div>
                 </div>
             </div>
         <?php endif; ?>
@@ -207,7 +207,7 @@ $user = auth_user();
                     <span class="drawer-icon"><?= icon('video', '', 18) ?></span>
                     <span><?= t('Zoom Jonli Muloqot') ?></span>
                 </a>
-                <?php if (is_admin()): ?>
+                <?php if (is_staff()): ?>
                     <a href="/admin" class="drawer-link admin-link <?= is_nav_active('/admin') ? 'active' : '' ?>">
                         <span class="drawer-icon"><?= icon('shield-check', '', 18) ?></span>
                         <span><?= t('Admin Boshqaruv Markazi') ?></span>

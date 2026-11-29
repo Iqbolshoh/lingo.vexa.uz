@@ -156,7 +156,7 @@ function action_login(): void
     clear_login_failures($ip);
     login_user($user);
     flash('success', t('Xush kelibsiz, :name!', ['name' => $user['display_name']], false));
-    app_redirect($user['role'] === 'admin' ? '/admin' : '/dashboard');
+    app_redirect(in_array($user['role'], ['admin', 'viewer'], true) ? '/admin' : '/dashboard');
 }
 
 function action_logout(): void

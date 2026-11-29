@@ -19,7 +19,7 @@
                         <thead><tr><th class="col-index">#</th><th>Administrator</th><th>Qo‘shilgan</th></tr></thead>
                         <tbody>
                         <?php foreach ($admins as $i => $a): ?>
-                            <tr><td class="col-index"><?= $i + 1 ?></td><td><span class="t-title"><?= e($a['display_name']) ?></span><?= (int) $a['id'] === (int) $me['id'] ? ' <span class="tag tag-emerald">siz</span>' : '' ?><div class="t-sub"><?= e($a['email']) ?></div></td><td class="t-sub"><?= e(substr((string) $a['created_at'], 0, 10)) ?></td></tr>
+                            <tr><td class="col-index"><?= $i + 1 ?></td><td><span class="t-title"><?= e($a['display_name']) ?></span><?= (int) $a['id'] === (int) $me['id'] ? ' <span class="tag tag-emerald">siz</span>' : '' ?><div class="t-sub"><?= e(admin_email($a['email'])) ?></div></td><td class="t-sub"><?= e(substr((string) $a['created_at'], 0, 10)) ?></td></tr>
                         <?php endforeach; ?>
                         </tbody>
                     </table>
