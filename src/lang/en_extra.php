@@ -66,4 +66,12 @@ return [
     'Kurslar katalogiga o‘tish' => 'Go to the course catalogue',
     'Boshlash va 1-darsni ochish' => 'Start and open lesson 1',
     'Inglizcha tarjimani yashirish' => 'Hide English translation',
+    'Parolni ko‘rsatish' => 'Show password',
+    'Parolni yashirish' => 'Hide password',
+    'Google orqali kirish' => 'Continue with Google',
+    'Google orqali ro‘yxatdan o‘tish' => 'Sign up with Google',
+    'yoki' => 'or',
+    'Google orqali kirish hozircha sozlanmagan. Email va parol bilan kiring.' => 'Google sign-in is not set up yet. Please sign in with e-mail and password.',
+    'Google orqali kirish bekor qilindi.' => 'Google sign-in was cancelled.',
+    'Google orqali kirib bo‘lmadi. Qaytadan urinib ko‘ring.' => 'Google sign-in failed. Please try again.',
 ];

@@ -2564,3 +2564,10 @@ button.btn-header-logout { cursor: pointer; font: inherit; }
     .main-nav.desktop-nav a svg { display: none; }
     .user-name { display: none; }
 }
+
+/* Password show/hide toggle (added by app.js to every password input) */
+.pw-field { position: relative; display: block; }
+.pw-field > input { width: 100%; padding-right: 46px !important; }
+.pw-toggle { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 10px; background: transparent; color: var(--ink-soft); cursor: pointer; }
+.pw-toggle:hover { background: var(--sunken); color: var(--ink); }
+.pw-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }

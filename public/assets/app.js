@@ -1108,3 +1108,40 @@ document.addEventListener('click', (e) => {
         }
     });
 });
+
+// Show/hide toggle on every password field (login, register, profile, admin forms).
+(function () {
+    const L = (s) => (window.I18N && window.I18N[s]) || s;
+    const svg = (paths) => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+    const EYE = svg('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+    const EYE_OFF = svg('<path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 7 10 7a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/>');
+    function enhance(input) {
+        if (input.dataset.pwToggle) return;
+        input.dataset.pwToggle = '1';
+        const wrap = document.createElement('div');
+        wrap.className = 'pw-field';
+        input.parentNode.insertBefore(wrap, input);
+        wrap.appendChild(input);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pw-toggle';
+        const sync = () => {
+            const shown = input.type === 'text';
+            btn.innerHTML = shown ? EYE_OFF : EYE;
+            btn.setAttribute('aria-label', L(shown ? 'Parolni yashirish' : 'Parolni ko‘rsatish'));
+            btn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+            btn.title = btn.getAttribute('aria-label');
+        };
+        btn.addEventListener('click', () => {
+            input.type = input.type === 'password' ? 'text' : 'password';
+            sync();
+            input.focus({ preventScroll: true });
+        });
+        // Never submit a visible password field: browsers then skip saving it as a password.
+        input.form && input.form.addEventListener('submit', () => { input.type = 'password'; sync(); });
+        sync();
+        wrap.appendChild(btn);
+    }
+    const run = () => document.querySelectorAll('input[type="password"]').forEach(enhance);
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run();
+})();
