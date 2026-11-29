@@ -14,6 +14,32 @@
 - Javob tekshirish, talaffuz va ovoz tanish (learning.php, app.js, lesson.js `norm`) ichida ö/ş — faqat solishtirish uchun ichki shakl, foydalanuvchiga ko‘rinmaydi.
 - Baza 11-28 qaytarildi (447 qator), zaxira: /root/backups/lingo_vexa_db-before-latin-revert-2026-11-28-1150.sql.gz
 
+## 2026-11-29: loyiha hujjatlari bo‘yicha ishlar
+
+Manba: `temp/lingo/` dagi 3 ta PDF (loyiha hujjati, pitch, dars rejasi). Har bir band alohida commit qilingan.
+
+| # | Nima qilindi | Asosiy fayllar |
+|---|---|---|
+| 1 | Google orqali kirish/ro‘yxatdan o‘tish (algor.uz kabi) va 1 yillik "eslab qolish". Laravel'ning sessiya GC'si lingo sessiyalarini 2 soatda o‘chirib, hammani chiqarib yuborardi; sessiyalar endi `storage/framework/lingo-sessions` da | `src/auth.php`, `database/mysql/2026_11_29_google_auth_remember.sql` |
+| 2 | Har bir parol maydonida ko‘rsatish/yashirish tugmasi | `public/assets/app.js` |
+| 3 | Xavfsizlik: CSRF endi har bir POST'da tekshiriladi (avval admin amallarining ko‘pida tekshiruv yo‘q edi, `csrf_field()` Laravel'niki bo‘lib chiqqan); Telegram webhook maxfiy kalitsiz rad etiladi | `src/bootstrap.php` (`lingo_csrf_*`, `require_csrf_or_bounce`) |
+| 4 | Admin panel auditi hujjati | `docs/admin-panel-audit.md` |
+| 5 | Hakamlar uchun faqat ko‘rish huquqli demo admin (`role = viewer`, login `hakam`; email, telefon va bot tokeni yashirilgan, o‘zgartirish/eksport yo‘q). Parol: serverda `/root/.lingo-demo-viewer` | `src/admin.php` |
+| 6 | O‘quv yo‘nalishlari: onboarding "Siz kimsiz?" (sayohatchi / diaspora / ruscha / madaniyat), `users.track` va `courses.track` | `src/onboarding.php` |
+| 7 | README hujjatga moslandi | `README.md` |
+| 8 | Sayohatchilar va diaspora kurslari dars rejasidagi 10 tadan mavzuga yetkazildi (+9 dars). Qo‘shishdan oldin ochiq bo‘lgan darslar ochiqligicha qoldirildi | `src/content_v6_*.php`, `bin/seed-v6-lessons.php` |
+| 9 | Pre-test / post-test (kurs boshida va oxirida bir xil 10 savol) | `src/course_tests.php` |
+| 10 | Pilot: guruh + rozilik (admin), dars bahosi 1–5, "Premium tez orada" qiziqish tugmasi, `/admin/pilot` hisoboti | `src/pilot.php` |
+| 11 | Ruscha interfeys (UZ/EN/RU) | `src/lang/ru.php` |
+| 12 | Ruscha so‘zlashuvchilar kursi (10 dars). Bu kursda `*_en` maydonlarda rus tili turadi | `src/content_v7_russian.php`, `bin/seed-v7-russian-course.php` |
+
+**Kutilmoqda (egasidan):** Google Cloud'da OAuth mijozi: redirect URI `https://lingo.vexa.uz/auth/google/callback`, keyin `.env` ga `GOOGLE_CLIENT_ID` va `GOOGLE_CLIENT_SECRET`.
+
+**Tuzoqlar:**
+- `csrf_token()`/`csrf_field()` Laravel helperlari; lingo handlerlari `exit` qiladi va Laravel sessiyasi saqlanmaydi. Formalarda faqat `lingo_csrf_field()` ishlating.
+- Laravel `SESSION_DRIVER=file` o‘z papkasidagi hamma fayllarni 120 daqiqada tozalaydi. Lingo sessiyalarini u yerga qaytarmang.
+- Ruscha kurs (`track = 'ru'`) lug‘ati flashcards va daraja testida boshqa kurslar bilan aralashtirilmaydi.
+
 ## 0. Tizim Arxitekturasi va Hozirgi Holati (100% Tayyor)
 
 | # | Modul / Tizim | Texnologiya / Xizmat | Hozirgi holati va Imkoniyatlari |

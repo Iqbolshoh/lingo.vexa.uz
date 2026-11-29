@@ -14,7 +14,8 @@
 | Test va baholash | 4 turdagi savol (tanlash, tinglash, gap tuzish, yozish), tartiblash, tushuntirish, o‘tish mezoni | Ishlaydi | — |
 | O‘quvchilar (`/admin/students`) | Ro‘yxat, qidiruv, profil, tahrirlash, parolni tiklash, progressni nollash, darsni qo‘lda ochish, o‘chirish | Ishlaydi | — |
 | Baholar jadvali (`/admin/gradebook`) | O‘quvchi × dars matritsasi, CSV eksport | Ishlaydi | — |
-| Statistika (`/admin/stats`) | DAU/WAU/MAU, ro‘yxatdan o‘tish dinamikasi, motivlar, yosh/daraja taqsimoti | Ishlaydi | Pilot ko‘rsatkichlari (1-/4-hafta qaytish, pre/post test) — **Kerak** |
+| Statistika (`/admin/stats`) | DAU/WAU/MAU, ro‘yxatdan o‘tish dinamikasi, motivlar, yosh/daraja taqsimoti | Ishlaydi | — |
+| Pilot hisoboti (`/admin/pilot`) | Pilot guruhi yoki yo‘nalish bo‘yicha: ishtirokchilar, rozilik, dars boshlagan/tugatganlar, 80%+ ulushi, 1-/4-hafta qaytish, pre/post test o‘sishi, dars bahosi, Premium qiziqish | Ishlaydi (2026-11-29) | — |
 | Arizalar (`/admin/enrollments`) | Ota-onalar arizalari, holatini o‘zgartirish | Ishlaydi | — |
 | Jonli darslar (`/admin/live`) | Jonli dars jadvali yaratish/tahrirlash/o‘chirish | Ishlaydi | — |
 | Sozlamalar (`/admin/settings`) | Admin parolini almashtirish, yangi admin qo‘shish, Telegram bot sozlamalari, webhook, test xabar | Ishlaydi | — |
@@ -44,7 +45,7 @@
 | HTTPS, HTTP/2 | Ishlaydi | Let’s Encrypt sertifikati |
 | Zaxira nusxa | Ishlaydi | Server bo‘yicha kunlik zaxira (Server Pult) + har bir katta o‘zgarishdan oldin qo‘lda dump |
 | Admin harakatlari jurnali (audit log) | **Kerak** | Kim qaysi darsni/o‘quvchini o‘zgartirgani yozilmaydi |
-| Bolalar ma’lumotlari | Qisman | 13 yoshgacha ota-ona roziligi maxfiylik siyosatida yozilgan; rozilik sanasini saqlash pilotda qo‘shiladi |
+| Bolalar ma’lumotlari | Ishlaydi | Pilot ishtirokchisi uchun rozilik turi (o‘zi / ota-ona) va sanasi saqlanadi; 18 yoshdan kichikda ota-ona roziligi yo‘q bo‘lsa ogohlantiriladi |
 
 ## 4. Mobil va tezlik
 
@@ -56,8 +57,7 @@
 
 ## 5. Keyingi ustuvor ishlar (backlog)
 
-1. Pilot ko‘rsatkichlari sahifasi: darsni boshlagan/tugatganlar, 1- va 4-hafta qaytish, 80%+ ulushi.
-2. Pre-test / post-test.
-3. Admin harakatlari jurnali.
-4. Yozib olingan audio fayllarni yuklash.
-5. Ota-ona / o‘qituvchi rollari.
+1. Admin harakatlari jurnali.
+2. Yozib olingan audio fayllarni yuklash.
+3. Ota-ona / o‘qituvchi rollari.
+4. Premium to‘lovi (Payme/Click) — pilotda narx tasdiqlangach.
