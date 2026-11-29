@@ -12,6 +12,7 @@ require_once base_path('src/stats.php');
 require_once base_path('src/telegram.php');
 require_once base_path('src/og.php');
 require_once base_path('src/stories.php');
+require_once base_path('src/auth.php');
 
 // Helper wrapper for request handling
 if (!function_exists('run_action')) {
@@ -32,6 +33,10 @@ Route::any('/logout', function () { run_action('action_logout'); });
 Route::get('/register', function () { run_action('page_register'); });
 Route::post('/register', function () { run_action('action_register'); });
 Route::get('/dashboard', function () { run_action('page_dashboard'); });
+
+// Google sign-in / sign-up (same account flow as algor.uz)
+Route::get('/auth/google', function () { run_action('page_auth_google'); });
+Route::get('/auth/google/callback', function () { run_action('page_auth_google_callback'); });
 
 // Onboarding & Placement Test
 Route::get('/onboarding', function () { run_action('page_onboarding'); });

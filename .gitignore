@@ -7,6 +7,7 @@ Thumbs.db
 !/storage/framework/cache/.gitkeep
 /storage/framework/sessions/*
 !/storage/framework/sessions/.gitkeep
+/storage/framework/lingo-sessions/
 /storage/framework/views/*
 !/storage/framework/views/.gitkeep
 /storage/framework/*.ok

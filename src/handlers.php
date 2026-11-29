@@ -275,6 +275,9 @@ function action_update_profile(): void
         ->execute([$displayName, $ageBand, $languageLevel, $timezone, $user['id']]);
     if ($newPassword !== '') {
         $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([password_hash($newPassword, PASSWORD_DEFAULT), $user['id']]);
+        // A new password signs out every other device; this one stays signed in.
+        remember_forget_all((int) $user['id']);
+        remember_issue((int) $user['id']);
     }
 
     flash('success', t('Profilingiz yangilandi!'));

@@ -591,6 +591,7 @@ function action_admin_student_reset_password(int $userId): void
         flash('error', 'Yangi parol kamida 6 ta belgi bo‘lsin.');
     } else {
         db()->prepare("UPDATE users SET password_hash = ? WHERE id = ? AND role = 'student'")->execute([password_hash($password, PASSWORD_DEFAULT), $userId]);
+        remember_forget_all($userId);
         flash('success', 'Parol yangilandi.');
     }
     app_redirect("/admin/students/{$userId}");

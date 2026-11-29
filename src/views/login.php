@@ -23,6 +23,8 @@
                 </div>
             <?php endif; ?>
 
+            <?php if (empty($currentUser)): ?><?= google_button(t('Google orqali kirish')) ?><?php endif; ?>
+
             <form action="/login" method="POST" class="auth-form" id="loginForm">
                 <?= csrf_field() ?>
 

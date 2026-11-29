@@ -8,6 +8,8 @@
                 <p><?= t('O‘zingiz yoki farzandingiz uchun bepul profil') ?></p>
             </div>
 
+            <?= google_button(t('Google orqali ro‘yxatdan o‘tish')) ?>
+
             <form action="/register" method="POST" class="auth-form">
                 <?= csrf_field() ?>
 

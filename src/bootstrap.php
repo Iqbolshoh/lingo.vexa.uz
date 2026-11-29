@@ -300,7 +300,9 @@ function db(): PDO
 function start_session(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
-        $sessionDir = __DIR__ . '/../storage/framework/sessions';
+        // Own directory: Laravel's file-session GC sweeps storage/framework/sessions and deleted
+        // these files after SESSION_LIFETIME (120 min), signing everyone out.
+        $sessionDir = __DIR__ . '/../storage/framework/lingo-sessions';
         if (!is_dir($sessionDir)) {
             @mkdir($sessionDir, 0775, true);
         }
@@ -317,6 +319,8 @@ function start_session(): void
         ]);
         session_name('lingouz_session');
         session_start();
+        require_once __DIR__ . '/auth.php';
+        remember_restore();
     }
 }
 
@@ -392,14 +396,19 @@ function is_admin(): bool
     return $u && ($u['role'] === 'admin');
 }
 
+/** Signs in and remembers this device for a year, so the user is not asked to sign in again. */
 function login_user(array $user): void
 {
     $_SESSION['user_id'] = $user['id'];
     session_regenerate_id(true);
+    require_once __DIR__ . '/auth.php';
+    remember_issue((int) $user['id']);
 }
 
 function logout_user(): void
 {
+    require_once __DIR__ . '/auth.php';
+    remember_forget_current();
     unset($_SESSION['user_id']);
     session_regenerate_id(true);
 }

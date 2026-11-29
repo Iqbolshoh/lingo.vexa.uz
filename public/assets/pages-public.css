@@ -300,3 +300,9 @@
     .pp-404-card h1 { font-size: 24px; }
     .pp-404-card .btn { width: 100%; justify-content: center; }
 }
+
+/* Google sign-in button and the "or" divider above the e-mail form */
+.btn-google { display: flex; align-items: center; justify-content: center; gap: 10px; background: #fff; color: #1f1f1f; border: 1.5px solid var(--line); font-weight: 600; }
+.btn-google:hover { background: var(--sunken); color: #1f1f1f; }
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--ink-soft); font-size: .9rem; }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
