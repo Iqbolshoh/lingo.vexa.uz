@@ -39,8 +39,8 @@
                         <td><?= $l['avg_best'] !== null ? '<span class="heat heat-' . mastery_label($avg)[1] . '">' . $avg . '%</span>' : '<span class="t-sub">—</span>' ?></td>
                         <td>
                             <div class="t-actions">
-                                <form method="POST" action="/admin/lessons/<?= (int) $l['id'] ?>/move" class="inline-form"><?= csrf_field() ?><input type="hidden" name="dir" value="up"><button class="icon-btn" title="Yuqoriga" <?= $i === 0 ? 'disabled' : '' ?>>&uarr;</button></form>
-                                <form method="POST" action="/admin/lessons/<?= (int) $l['id'] ?>/move" class="inline-form"><?= csrf_field() ?><input type="hidden" name="dir" value="down"><button class="icon-btn" title="Pastga" <?= $i === count($lessons) - 1 ? 'disabled' : '' ?>>&darr;</button></form>
+                                <form method="POST" action="/admin/lessons/<?= (int) $l['id'] ?>/move" class="inline-form"><?= lingo_csrf_field() ?><input type="hidden" name="dir" value="up"><button class="icon-btn" title="Yuqoriga" <?= $i === 0 ? 'disabled' : '' ?>>&uarr;</button></form>
+                                <form method="POST" action="/admin/lessons/<?= (int) $l['id'] ?>/move" class="inline-form"><?= lingo_csrf_field() ?><input type="hidden" name="dir" value="down"><button class="icon-btn" title="Pastga" <?= $i === count($lessons) - 1 ? 'disabled' : '' ?>>&darr;</button></form>
                                 <a class="icon-btn" href="/admin/lessons/<?= (int) $l['id'] ?>" title="Tahrirlash"><?= icon('settings', '', 16) ?></a>
                             </div>
                         </td>

@@ -74,4 +74,5 @@ return [
     'Google orqali kirish hozircha sozlanmagan. Email va parol bilan kiring.' => 'Google sign-in is not set up yet. Please sign in with e-mail and password.',
     'Google orqali kirish bekor qilindi.' => 'Google sign-in was cancelled.',
     'Google orqali kirib bo‘lmadi. Qaytadan urinib ko‘ring.' => 'Google sign-in failed. Please try again.',
+    'Sahifa eskirib qolgan edi. Iltimos, qaytadan urinib ko‘ring.' => 'This page had expired. Please try again.',
 ];

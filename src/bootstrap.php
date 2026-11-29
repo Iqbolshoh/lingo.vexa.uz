@@ -324,31 +324,51 @@ function start_session(): void
     }
 }
 
-if (!function_exists('csrf_token')) {
-    function csrf_token(): string
-    {
-        if (empty($_SESSION['_csrf_token'])) {
-            $_SESSION['_csrf_token'] = bin2hex(random_bytes(32));
-        }
-        return $_SESSION['_csrf_token'];
+/**
+ * CSRF token kept in Lingo's own PHP session. Laravel's csrf_token()/csrf_field() cannot be used:
+ * handlers exit before Laravel's StartSession saves its session, so its token changes every request.
+ */
+function lingo_csrf_token(): string
+{
+    if (empty($_SESSION['_csrf_token'])) {
+        $_SESSION['_csrf_token'] = bin2hex(random_bytes(32));
     }
+    return $_SESSION['_csrf_token'];
 }
 
-if (!function_exists('csrf_field')) {
-    function csrf_field(): string
-    {
-        return '<input type="hidden" name="_csrf" value="' . htmlspecialchars(csrf_token()) . '">';
+function lingo_csrf_field(): string
+{
+    return '<input type="hidden" name="_csrf" value="' . htmlspecialchars(lingo_csrf_token()) . '">';
+}
+
+/** Forms send "_csrf", fetch() sends X-CSRF-Token from the csrf-token meta tag. */
+function csrf_valid(): bool
+{
+    $token = (string) ($_POST['_csrf'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
+    $expected = (string) ($_SESSION['_csrf_token'] ?? '');
+    return $token !== '' && $expected !== '' && hash_equals($expected, $token);
+}
+
+/** Central CSRF check for POST routes: JSON callers get 419, a stale form goes back with a message. */
+function require_csrf_or_bounce(): void
+{
+    if (csrf_valid()) {
+        return;
     }
+    $wantsJson = str_contains((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'json')
+        || !empty($_SERVER['HTTP_X_CSRF_TOKEN'])
+        || str_contains((string) ($_SERVER['CONTENT_TYPE'] ?? ''), 'json');
+    if ($wantsJson) {
+        json_response(['ok' => false, 'error' => 'csrf'], 419);
+    }
+    flash('error', t('Sahifa eskirib qolgan edi. Iltimos, qaytadan urinib ko‘ring.'));
+    $back = (string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH);
+    app_redirect($back !== '' && str_starts_with($back, '/') && !str_starts_with($back, '//') ? $back : '/');
 }
 
 function verify_csrf(): void
 {
-    $token = $_POST['_csrf'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
-    if (empty($_SESSION['_csrf_token']) || !hash_equals($_SESSION['_csrf_token'], (string) $token)) {
-        http_response_code(403);
-        echo 'Invalid CSRF token. Please refresh and try again.';
-        exit;
-    }
+    require_csrf_or_bounce();
 }
 
 function flash(string $key, string $message): void

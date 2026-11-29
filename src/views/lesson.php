@@ -226,7 +226,7 @@ $n = 0;
                 <div class="card empty"><div class="e-ico"><?= icon('check-circle', '', 26) ?></div><?= t('Bu darsga test savollari hali qo‘shilmagan.') ?></div>
             <?php else: ?>
                 <form action="/lessons/<?= (int) $lesson['id'] ?>/quiz" method="POST" class="ex-shell" id="quizStepper">
-                    <?= csrf_field() ?>
+                    <?= lingo_csrf_field() ?>
                     <div class="ex-top"><?= mascot('learning', 40, 'owl--mini', ['data-owl' => 'quiz']) ?><div class="bar"><i style="width:0%"></i></div><span class="ex-count">1 / <?= count($questions) ?></span></div>
                     <div class="ex-body">
                         <?php foreach ($questions as $i => $q): $type = $q['type']; ?>

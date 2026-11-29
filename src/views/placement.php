@@ -2,7 +2,7 @@
 <div class="pg onb pl-placement">
     <div class="container pg-narrow">
         <form method="POST" action="/onboarding/placement" id="quizStepper" class="ex-shell">
-            <?= csrf_field() ?>
+            <?= lingo_csrf_field() ?>
             <div class="ex-top"><?= mascot('thinking', 40, 'owl--mini', ['data-owl' => 'quiz']) ?><div class="bar"><i style="width:0%"></i></div><span class="ex-count">1 / <?= count($questions) ?></span></div>
             <div class="ex-body">
                 <?php foreach ($questions as $i => $q): ?>

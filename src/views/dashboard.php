@@ -64,7 +64,7 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                         <?= t('Botni ochish') ?> <?= icon('external-link', 'ui-ico', 14) ?>
                     </a>
                     <form method="POST" action="/api/telegram/unlink" style="display:inline" onsubmit="return confirm('<?= t('Rostdan ham Telegram botni hisobingizdan uzmoqchimisiz?') ?>')">
-                        <?= csrf_field() ?>
+                        <?= lingo_csrf_field() ?>
                         <button type="submit" class="btn btn-ghost btn-sm tg-unlink-btn"><?= t('Uzish') ?></button>
                     </form>
                 </div>

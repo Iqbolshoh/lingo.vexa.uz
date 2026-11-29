@@ -19,7 +19,7 @@
             </div>
 
             <form action="/profile" method="POST" class="auth-form">
-                <?= csrf_field() ?>
+                <?= lingo_csrf_field() ?>
 
                 <div class="form-row">
                     <div class="form-group">

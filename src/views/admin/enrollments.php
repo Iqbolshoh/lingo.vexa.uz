@@ -28,7 +28,7 @@
                         <td class="t-sub t-nowrap"><?= e(substr((string) $en['created_at'], 0, 10)) ?></td>
                         <td>
                             <form method="POST" action="/admin/enrollments/status" class="inline-form">
-                                <?= csrf_field() ?>
+                                <?= lingo_csrf_field() ?>
                                 <input type="hidden" name="enrollment_id" value="<?= (int) $en['id'] ?>">
                                 <input type="hidden" name="_back" value="/admin/enrollments<?= $status ? '?status=' . e($status) : '' ?>">
                                 <select name="status" class="select-sm" onchange="this.form.submit()">

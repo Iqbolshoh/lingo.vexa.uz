@@ -22,7 +22,7 @@ $local = $f['starts_at'] ? (new DateTimeImmutable($f['starts_at'], new DateTimeZ
                         <td><span class="status-pill st-<?= e($s['status']) ?>"><?= $s['status'] === 'cancelled' ? 'Bekor qilingan' : 'Rejalashtirilgan' ?></span></td>
                         <td><div class="t-actions">
                             <a class="icon-btn" href="/admin/live?edit=<?= (int) $s['id'] ?>" title="Tahrirlash"><?= icon('settings', '', 15) ?></a>
-                            <form method="POST" action="/admin/live/<?= (int) $s['id'] ?>/delete" class="inline-form" onsubmit="return confirm('Jonli dars o‘chirilsinmi?')"><?= csrf_field() ?><button class="icon-btn danger" title="O‘chirish">&times;</button></form>
+                            <form method="POST" action="/admin/live/<?= (int) $s['id'] ?>/delete" class="inline-form" onsubmit="return confirm('Jonli dars o‘chirilsinmi?')"><?= lingo_csrf_field() ?><button class="icon-btn danger" title="O‘chirish">&times;</button></form>
                         </div></td>
                     </tr>
                 <?php endforeach; ?>
@@ -31,7 +31,7 @@ $local = $f['starts_at'] ? (new DateTimeImmutable($f['starts_at'], new DateTimeZ
         </div>
 
         <form method="POST" action="/admin/live<?= $f['id'] ? '/' . (int) $f['id'] : '' ?>" class="card" style="margin-top:18px">
-            <?= csrf_field() ?>
+            <?= lingo_csrf_field() ?>
             <h3 class="card-title"><?= icon('calendar', '', 20) ?> <?= $f['id'] ? 'Jonli darsni tahrirlash' : 'Yangi jonli dars' ?></h3>
             <div class="adm-form">
                 <div class="field full"><label>Mavzu *</label><input type="text" name="title" required maxlength="160" value="<?= e($f['title']) ?>" placeholder="Haftalik suhbat: Mening oilam"></div>

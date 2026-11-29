@@ -56,7 +56,7 @@
                             <td><span class="heat heat-<?= $tone ?>"><?= $l['best_score'] ? (int) $l['best_score'] . '%' : '—' ?></span> <span class="t-sub"><?= $label ?></span></td>
                             <td style="text-align:right">
                                 <?php if ($l['user_status'] === 'locked'): ?>
-                                    <form method="POST" action="/admin/unlock" class="inline-form"><?= csrf_field() ?>
+                                    <form method="POST" action="/admin/unlock" class="inline-form"><?= lingo_csrf_field() ?>
                                         <input type="hidden" name="user_id" value="<?= (int) $student['id'] ?>"><input type="hidden" name="lesson_id" value="<?= (int) $l['id'] ?>">
                                         <button class="btn btn-ghost btn-xs"><?= icon('unlock', '', 13) ?> Qo‘lda ochish</button>
                                     </form>
@@ -87,21 +87,21 @@
             <div class="stack-sm">
                 <h2 class="section-h mt-0"><?= icon('settings', '', 22) ?> Boshqaruv</h2>
                 <form method="POST" action="/admin/students/<?= (int) $student['id'] ?>/update" class="card">
-                    <?= csrf_field() ?>
+                    <?= lingo_csrf_field() ?>
                     <?php $s = $student; require __DIR__ . '/_student_fields.php'; ?>
                     <div class="form-foot"><button class="btn btn-primary btn-sm">Ma’lumotlarni saqlash</button></div>
                 </form>
                 <form method="POST" action="/admin/students/<?= (int) $student['id'] ?>/password" class="card field">
-                    <?= csrf_field() ?>
+                    <?= lingo_csrf_field() ?>
                     <label>Yangi parol o‘rnatish</label>
                     <div class="search-bar"><input type="text" name="password" minlength="6" required placeholder="Kamida 6 belgi" autocomplete="off"><button class="btn btn-primary btn-sm">Saqlash</button></div>
                 </form>
                 <form method="POST" action="/admin/students/<?= (int) $student['id'] ?>/reset-progress" class="card" onsubmit="return confirm('Barcha natijalar, XP va nishonlar o‘chiriladi. Davom etasizmi?')">
-                    <?= csrf_field() ?>
+                    <?= lingo_csrf_field() ?>
                     <div class="row-between"><div><strong>Natijalarni nolga tushirish</strong><div class="small muted">Akkaunt qoladi, darslar boshidan boshlanadi.</div></div><button class="btn btn-ghost btn-sm"><?= icon('rotate-cw', '', 14) ?> Nolga</button></div>
                 </form>
                 <form method="POST" action="/admin/students/<?= (int) $student['id'] ?>/delete" class="card" style="border-color:#fecdd3" onsubmit="return confirm('O‘quvchi va uning barcha natijalari o‘chiriladi. Davom etasizmi?')">
-                    <?= csrf_field() ?>
+                    <?= lingo_csrf_field() ?>
                     <div class="row-between"><div><strong style="color:#be123c">O‘quvchini o‘chirish</strong><div class="small muted">Natijalar ham o‘chadi.</div></div><button class="btn btn-danger btn-sm">O‘chirish</button></div>
                 </form>
             </div>

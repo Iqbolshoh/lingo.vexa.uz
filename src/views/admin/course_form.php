@@ -7,7 +7,7 @@
             <div><div class="crumbs"><a href="/admin">Admin</a> / <a href="/admin/courses">Kurslar</a> / <?= $isEdit ? e($course['title']) : 'Yangi' ?></div><h1><?= $isEdit ? 'Kursni tahrirlash' : 'Yangi kurs' ?></h1></div>
         </div>
         <form method="POST" action="<?= $isEdit ? '/admin/courses/' . (int) $course['id'] : '/admin/courses' ?>" class="card">
-            <?= csrf_field() ?>
+            <?= lingo_csrf_field() ?>
             <div class="adm-form">
                 <div class="field full"><label for="title">Kurs nomi *</label><input type="text" id="title" name="title" required maxlength="120" value="<?= e($course['title']) ?>" placeholder="Masalan: O‘zbek tili: Ilk qadamlar"></div>
                 <div class="field full"><label for="subtitle">Qisqa tavsif (kartada)</label><input type="text" id="subtitle" name="subtitle" maxlength="160" value="<?= e($course['subtitle']) ?>" placeholder="Salomlashish, oila, raqamlar…"></div>
@@ -50,7 +50,7 @@
         </form>
         <?php if ($isEdit): ?>
             <form method="POST" action="/admin/courses/<?= (int) $course['id'] ?>/delete" class="card" style="margin-top:18px;border-color:#fecdd3" onsubmit="return confirm('Kurs va undagi BARCHA darslar, so‘zlar, savollar va natijalar o‘chiriladi. Davom etasizmi?')">
-                <?= csrf_field() ?>
+                <?= lingo_csrf_field() ?>
                 <div class="row-between">
                     <div><strong style="color:#be123c">Kursni o‘chirish</strong><div class="small muted">Barcha darslar va o‘quvchi natijalari ham o‘chadi. Buni qaytarib bo‘lmaydi.</div></div>
                     <button type="submit" class="btn btn-danger btn-sm"><?= icon('log-out', '', 14) ?> O‘chirish</button>

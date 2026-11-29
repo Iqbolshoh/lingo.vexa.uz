@@ -13,7 +13,7 @@ $steps = [
 <div class="pg onb pl-onb">
     <div class="container pg-narrow">
         <form method="POST" action="/onboarding" id="onbForm" class="onb-card">
-            <?= csrf_field() ?>
+            <?= lingo_csrf_field() ?>
             <div class="onb-top">
                 <div class="bar bar-emerald"><i style="width:0%"></i></div>
                 <span class="ex-count">1 / <?= count($steps) ?></span>
@@ -74,7 +74,7 @@ $steps = [
                 <button type="submit" class="btn btn-check" data-act="submit" hidden><?= icon('check-circle', '', 18) ?> <?= t('Tayyor!') ?></button>
             </div>
         </form>
-        <form method="POST" action="/onboarding/skip" id="skipForm" hidden><?= csrf_field() ?></form>
+        <form method="POST" action="/onboarding/skip" id="skipForm" hidden><?= lingo_csrf_field() ?></form>
     </div>
 </div>
 <script>

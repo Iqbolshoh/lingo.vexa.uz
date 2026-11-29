@@ -42,7 +42,7 @@ $user = auth_user();
     <link rel="stylesheet" href="/assets/style.css?v=<?= LINGO_ASSET_VERSION ?>">
     <link rel="stylesheet" href="/assets/app-v3.css?v=<?= LINGO_ASSET_VERSION ?>">
     <link rel="stylesheet" href="/assets/mascot.css?v=<?= LINGO_ASSET_VERSION ?>">
-    <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
+    <meta name="csrf-token" content="<?= e(lingo_csrf_token()) ?>">
 </head>
 <body class="registon-theme">
     <!-- Site Header -->
@@ -107,7 +107,7 @@ $user = auth_user();
                                 <span class="user-name"><?= e($user['display_name']) ?></span>
                             </a>
                             <form action="/logout" method="POST" class="inline-form">
-                                <?= csrf_field() ?>
+                                <?= lingo_csrf_field() ?>
                                 <button type="submit" class="btn-header-logout" title="<?= t('Tizimdan chiqish') ?>">
                                     <?= icon('log-out', '', 13) ?> <span><?= t('Chiqish') ?></span>
                                 </button>
@@ -274,7 +274,7 @@ $user = auth_user();
         <div class="drawer-footer">
             <?php if ($user): ?>
                 <form action="/logout" method="POST">
-                    <?= csrf_field() ?>
+                    <?= lingo_csrf_field() ?>
                     <button type="submit" class="btn btn-danger btn-block"><?= icon('log-out', '', 16) ?> <?= t('Tizimdan chiqish') ?></button>
                 </form>
             <?php else: ?>

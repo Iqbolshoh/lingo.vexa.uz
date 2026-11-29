@@ -7,7 +7,7 @@
             <div><div class="crumbs"><a href="/admin">Admin</a> / <a href="/admin/courses">Kurslar</a> / <a href="/admin/courses/<?= (int) $course['id'] ?>"><?= e($course['title']) ?></a> / Yangi dars</div><h1>Yangi dars</h1></div>
         </div>
         <form method="POST" action="/admin/courses/<?= (int) $course['id'] ?>/lessons" class="card">
-            <?= csrf_field() ?>
+            <?= lingo_csrf_field() ?>
             <?php require __DIR__ . '/_lesson_fields.php'; ?>
             <div class="form-foot">
                 <span class="left small muted">Saqlagandan so‘ng lug‘at va test savollarini qo‘shasiz.</span>

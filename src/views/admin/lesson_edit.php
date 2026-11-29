@@ -30,14 +30,14 @@ $base = '/admin/lessons/' . (int) $lesson['id'];
 
         <?php if ($tab === 'content'): ?>
             <form method="POST" action="<?= $base ?>" class="card">
-                <?= csrf_field() ?>
+                <?= lingo_csrf_field() ?>
                 <?php require __DIR__ . '/_lesson_fields.php'; ?>
                 <div class="form-foot">
                     <button type="submit" class="btn btn-primary"><?= icon('check-circle', '', 16) ?> Saqlash</button>
                 </div>
             </form>
             <form method="POST" action="<?= $base ?>/delete" class="card" style="margin-top:18px;border-color:#fecdd3" onsubmit="return confirm('Dars, uning lug‘ati, savollari va o‘quvchi natijalari o‘chiriladi. Davom etasizmi?')">
-                <?= csrf_field() ?>
+                <?= lingo_csrf_field() ?>
                 <div class="row-between">
                     <div><strong style="color:#be123c">Darsni o‘chirish</strong><div class="small muted">Yashirish uchun holatni «Qoralama» qilish kifoya.</div></div>
                     <button type="submit" class="btn btn-danger btn-sm">O‘chirish</button>
@@ -62,7 +62,7 @@ $base = '/admin/lessons/' . (int) $lesson['id'];
                                     <button type="button" class="icon-btn js-edit-vocab" title="Tahrirlash"
                                         data-id="<?= (int) $v['id'] ?>" data-uz="<?= e($v['word_uz']) ?>" data-en="<?= e($v['word_en']) ?>"
                                         data-pr="<?= e($v['pronunciation']) ?>" data-ex="<?= e($v['example']) ?>"><?= icon('settings', '', 15) ?></button>
-                                    <form method="POST" action="<?= $base ?>/vocab/<?= (int) $v['id'] ?>/delete" class="inline-form" onsubmit="return confirm('So‘z o‘chirilsinmi?')"><?= csrf_field() ?><button class="icon-btn danger" title="O‘chirish">&times;</button></form>
+                                    <form method="POST" action="<?= $base ?>/vocab/<?= (int) $v['id'] ?>/delete" class="inline-form" onsubmit="return confirm('So‘z o‘chirilsinmi?')"><?= lingo_csrf_field() ?><button class="icon-btn danger" title="O‘chirish">&times;</button></form>
                                 </div>
                             </td>
                         </tr>
@@ -71,7 +71,7 @@ $base = '/admin/lessons/' . (int) $lesson['id'];
                 </table>
             </div>
             <form method="POST" action="<?= $base ?>/vocab" class="card" id="vocabForm" style="margin-top:18px" data-base="<?= $base ?>/vocab">
-                <?= csrf_field() ?>
+                <?= lingo_csrf_field() ?>
                 <h3 class="card-title" id="vocabFormTitle"><?= icon('sparkles', '', 20) ?> Yangi so‘z qo‘shish</h3>
                 <div class="adm-form">
                     <div class="field"><label>O‘zbekcha so‘z *</label><input type="text" name="word_uz" required maxlength="120" placeholder="Osh"></div>
@@ -97,7 +97,7 @@ $base = '/admin/lessons/' . (int) $lesson['id'];
                     </summary>
                     <div class="q-body">
                         <form method="POST" action="<?= $base ?>/questions/<?= (int) $q['id'] ?>">
-                            <?= csrf_field() ?>
+                            <?= lingo_csrf_field() ?>
                             <?php require __DIR__ . '/_question_fields.php'; ?>
                             <div class="form-foot">
                                 <button form="qdel-<?= (int) $q['id'] ?>" class="btn btn-danger btn-sm left">O‘chirish</button>
@@ -106,14 +106,14 @@ $base = '/admin/lessons/' . (int) $lesson['id'];
                         </form>
                     </div>
                 </details>
-                <form id="qmove-<?= (int) $q['id'] ?>" method="POST" action="<?= $base ?>/questions/<?= (int) $q['id'] ?>/move" hidden><?= csrf_field() ?></form>
-                <form id="qdel-<?= (int) $q['id'] ?>" method="POST" action="<?= $base ?>/questions/<?= (int) $q['id'] ?>/delete" onsubmit="return confirm('Savol o‘chirilsinmi?')" hidden><?= csrf_field() ?></form>
+                <form id="qmove-<?= (int) $q['id'] ?>" method="POST" action="<?= $base ?>/questions/<?= (int) $q['id'] ?>/move" hidden><?= lingo_csrf_field() ?></form>
+                <form id="qdel-<?= (int) $q['id'] ?>" method="POST" action="<?= $base ?>/questions/<?= (int) $q['id'] ?>/delete" onsubmit="return confirm('Savol o‘chirilsinmi?')" hidden><?= lingo_csrf_field() ?></form>
             <?php endforeach; ?>
             <details class="q-admin q-add" <?= $questions ? '' : 'open' ?>>
                 <summary><span class="q-no"><?= icon('plus-square', '', 16) ?></span><span class="q-text"><strong>Yangi savol qo‘shish</strong><span class="t-sub">Variant, tinglash, gap tuzish yoki yozish</span></span></summary>
                 <div class="q-body">
                     <form method="POST" action="<?= $base ?>/questions">
-                        <?= csrf_field() ?>
+                        <?= lingo_csrf_field() ?>
                         <?php $q = ['type' => 'choice', 'correct_index' => 0, 'options' => []]; require __DIR__ . '/_question_fields.php'; ?>
                         <div class="form-foot"><button type="submit" class="btn btn-primary"><?= icon('check-circle', '', 16) ?> Savolni qo‘shish</button></div>
                     </form>

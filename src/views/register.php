@@ -11,7 +11,7 @@
             <?= google_button(t('Google orqali ro‘yxatdan o‘tish')) ?>
 
             <form action="/register" method="POST" class="auth-form">
-                <?= csrf_field() ?>
+                <?= lingo_csrf_field() ?>
 
                 <div class="form-group">
                     <label for="display_name"><?= t('Ism yoki taxallus *') ?></label>

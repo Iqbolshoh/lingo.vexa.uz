@@ -5,7 +5,7 @@
         <div class="adm-head"><div><div class="crumbs"><a href="/admin">Admin</a> / Sozlamalar</div><h1>Sozlamalar</h1></div></div>
         <div class="grid-2" style="align-items:start">
             <form method="POST" action="/admin/settings/password" class="card">
-                <?= csrf_field() ?>
+                <?= lingo_csrf_field() ?>
                 <h3 class="card-title"><?= icon('lock', '', 20) ?> Parolni almashtirish</h3>
                 <div class="adm-form" style="grid-template-columns:1fr">
                     <div class="field"><label>Joriy parol</label><input type="password" name="current_password" required autocomplete="current-password"></div>
@@ -25,7 +25,7 @@
                     </table>
                 </div>
                 <form method="POST" action="/admin/settings/admins" class="card">
-                    <?= csrf_field() ?>
+                    <?= lingo_csrf_field() ?>
                     <h3 class="card-title"><?= icon('shield-check', '', 20) ?> Yangi administrator / ustoz</h3>
                     <div class="adm-form" style="grid-template-columns:1fr">
                         <div class="field"><label>Ism</label><input type="text" name="display_name" required maxlength="80"></div>
@@ -54,7 +54,7 @@
                 </div>
 
                 <form method="POST" action="/admin/settings/telegram" class="adm-form">
-                    <?= csrf_field() ?>
+                    <?= lingo_csrf_field() ?>
                     <div class="field">
                         <label>Bot Token (BotFather bergan token)</label>
                         <input type="text" name="telegram_bot_token" value="<?= e($tgToken ?? '') ?>" placeholder="123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ" autocomplete="off">
@@ -81,19 +81,19 @@
 
                 <div class="tg-tools">
                     <form method="POST" action="/admin/settings/telegram/webhook" class="inline-form">
-                        <?= csrf_field() ?>
+                        <?= lingo_csrf_field() ?>
                         <button type="submit" class="btn btn-ghost btn-sm" title="Telegram API ga ushbu sayt webhook manzilini ro‘yxatdan o‘tkazadi">
                             <?= icon('zap', 'ui-ico', 16) ?> Webhookni o‘rnatish (Set Webhook)
                         </button>
                     </form>
                     <form method="POST" action="/admin/settings/telegram/broadcast" class="inline-form" onsubmit="return confirm('Barcha ulangan obunachilarga hozir kunlik so‘z va test yuborilsinmi?')">
-                        <?= csrf_field() ?>
+                        <?= lingo_csrf_field() ?>
                         <button type="submit" class="btn btn-ghost btn-sm" title="Barcha ulangan foydalanuvchilarga sinov xabarini yuboradi">
                             <?= icon('send', 'ui-ico', 16) ?> Kunlik xabarni sinab ko‘rish (Test Broadcast)
                         </button>
                     </form>
                     <form method="POST" action="/admin/settings/telegram/dev-notify" class="inline-form">
-                        <?= csrf_field() ?>
+                        <?= lingo_csrf_field() ?>
                         <input type="hidden" name="message" value="🔔 LingoUz test sinovi: Dasturchilar guruhi bilan aloqa to‘liq o‘rnatildi va faol!">
                         <button type="submit" class="btn btn-ghost btn-sm tg-accent" title="Dasturchilar guruhiga test xabarini yuboradi">
                             <?= icon('message-square', 'ui-ico', 16) ?> Guruhga test yuborish
@@ -107,7 +107,7 @@
                         <?= icon('megaphone', 'ui-ico', 16) ?> Dasturchilar guruhiga yangilanish / e’lon yuborish
                     </h4>
                     <form method="POST" action="/admin/settings/telegram/dev-post" class="tg-post-form">
-                        <?= csrf_field() ?>
+                        <?= lingo_csrf_field() ?>
                         <input type="text" name="title" placeholder="Yangilanish mavzusi (masalan: Yangi viktorina va ovoz effektlari)" required>
                         <textarea name="notes" rows="3" placeholder="O‘zgarishlar va yangiliklar (har bir qator 1 ta punkt bo‘ladi)"></textarea>
                         <div>

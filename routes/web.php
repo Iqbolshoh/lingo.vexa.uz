@@ -18,6 +18,10 @@ require_once base_path('src/auth.php');
 if (!function_exists('run_action')) {
     function run_action(callable $fn, ...$args) {
         start_session();
+        // Every state-changing request carries the session's CSRF token (forms: _csrf, fetch: X-CSRF-Token).
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+            require_csrf_or_bounce();
+        }
         resolve_locale();
         track_activity();
         $fn(...$args);

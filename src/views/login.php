@@ -16,7 +16,7 @@
                             <?= icon('layers', '', 14) ?> <?= t('Panelga o‘tish') ?>
                         </a>
                         <form action="/logout" method="POST" class="inline-form">
-                            <?= csrf_field() ?>
+                            <?= lingo_csrf_field() ?>
                             <button type="submit" class="btn btn-danger btn-sm"><?= icon('log-out', '', 14) ?> <?= t('Tizimdan chiqish') ?></button>
                         </form>
                     </div>
@@ -26,7 +26,7 @@
             <?php if (empty($currentUser)): ?><?= google_button(t('Google orqali kirish')) ?><?php endif; ?>
 
             <form action="/login" method="POST" class="auth-form" id="loginForm">
-                <?= csrf_field() ?>
+                <?= lingo_csrf_field() ?>
 
                 <div class="form-group">
                     <label for="email"><?= t('Elektron pochta yoki Login') ?></label>
