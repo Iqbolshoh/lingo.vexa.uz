@@ -11,7 +11,7 @@ LingoUZ hammaga bitta umumiy kursni bermaydi: o‘rganuvchi avval o‘z yo‘nal
 |---|---|---|
 | Sayohatchilar | O‘zbekistonga kelgan turistlar va xalqaro talabalar | Sayohatchilar uchun o‘zbek tili |
 | Diaspora | AQSH va Yevropadagi o‘zbek oilalari farzandlari | O‘zbek tili: ilk qadamlar |
-| Rus tilida so‘zlashuvchilar | Ruscha izoh bilan boshlovchi o‘rganuvchilar | Ishlab chiqilmoqda |
+| Rus tilida so‘zlashuvchilar | Ruscha izoh bilan boshlang‘ich o‘rganuvchilar | O‘zbek tili: rus tilida so‘zlashuvchilar uchun |
 | Madaniyat | O‘zbek madaniyatiga qiziquvchilar | Ikki madaniyat ko‘prigi |
 
 ## Imkoniyatlar
@@ -25,7 +25,7 @@ LingoUZ hammaga bitta umumiy kursni bermaydi: o‘rganuvchi avval o‘z yo‘nal
 - **Kirish:** email va parol yoki Google; qurilma 1 yil eslab qolinadi.
 - **Admin panel:** kurslar, darslar, lug‘at, savollar, o‘quvchilar, baholar jadvali, statistika (DAU/WAU/MAU), arizalar, jonli darslar, CSV eksport; himoya uchun faqat ko‘rish huquqli demo hisob. Batafsil: [docs/admin-panel-audit.md](docs/admin-panel-audit.md).
 - **PWA:** telefonga ilova sifatida o‘rnatiladi.
-- **Interfeys:** o‘zbekcha va inglizcha; amaldagi o‘zbek lotin alifbosi (o‘, g‘, sh, ch).
+- **Interfeys:** o‘zbekcha, inglizcha va ruscha; amaldagi o‘zbek lotin alifbosi (o‘, g‘, sh, ch).
 
 ## Texnologiyalar
 
