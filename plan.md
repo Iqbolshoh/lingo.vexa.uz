@@ -5,14 +5,15 @@
 
 ---
 
-## 📌 QAT’IY QOIDA: Oddiy (amaldagi) o‘zbek lotin alifbosi
+## 📌 QAT’IY QOIDA: o‘zbekcha matn YANGI lotin yozuvida ko‘rsatiladi (ö, ğ, ş, ç)
 
 > [!IMPORTANT]
-> 2026-11-28 egasining qarori: "yangi alifbo" (ö, ğ, ş, ç) BEKOR qilindi. Saytda, botda va bazada faqat amaldagi alifbo: **o‘, g‘, sh, ch** (tutuq belgisi `‘`). ö/ğ/ş/ç ni qayta kiritmang.
+> 2026-11-29 egasining qarori (11-28 dagi bekor qilish qaytarildi): o‘zbekcha matnlar algor.uz dagi kabi **ö, ğ, ş, ç** bilan ko‘rsatiladi. Bazada matn oddiy lotin yozuvida (o‘, g‘, sh, ch) saqlanadi, yangi yozuvga faqat chiqishda o‘tkaziladi.
 
-- `to_std_latin()` / `to_std_latin_html()` (src/i18n.php) — xavfsizlik to‘ri: sahifa, bot va OG matnida tasodifan qolgan ö/ğ/ş/ç ni o‘/g‘/sh/ch ga qaytaradi.
-- Javob tekshirish, talaffuz va ovoz tanish (learning.php, app.js, lesson.js `norm`) ichida ö/ş — faqat solishtirish uchun ichki shakl, foydalanuvchiga ko‘rinmaydi.
-- Baza 11-28 qaytarildi (447 qator), zaxira: /root/backups/lingo_vexa_db-before-latin-revert-2026-11-28-1150.sql.gz
+- `to_new_latin()` / `to_new_latin_html()` (src/i18n.php): sahifa (render()), bot matni va tugmalari, OG kartalar; JS da `uzShow()` (app.js). Inglizcha so‘zlar `src/lang/english_guard.php` bilan himoyalangan.
+- `to_std_latin()`: teskari yo‘nalish, faqat solishtirish uchun (lug‘at kalitlari, botga kelgan tugma matni, ovoz).
+- Javoblar ikkala yozuvda ham qabul qilinadi (`normalize_answer`, lesson.js `norm`). Ovoz doim oddiy yozuvni o‘qiydi.
+- Commit 98a800e; batafsil: pastdagi "2026-11-29: new Latin alphabet is back".
 
 ## 2026-11-29: loyiha hujjatlari bo‘yicha ishlar
 
