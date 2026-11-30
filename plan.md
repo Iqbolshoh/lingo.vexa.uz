@@ -152,4 +152,4 @@ php artisan status
 - Storage stays standard Latin. Output conversion: render() → to_new_latin_html() on uz/ru pages; bot texts and keyboard labels; OG cards; JS uzShow() in app.js (lesson practice, toasts).
 - English words with sh/ch are protected by src/lang/english_guard.php (tools/i18n/build_english_guard.php). Also protected: URLs, :placeholders, value/data-* attributes, script/textarea. Uzbek words that also exist in English (mash, bosh, tosh…) are in NEW_LATIN_UZBEK_WORDS.
 - Speech always reads standard Latin (toStdLatin). Answers accept both spellings (normalize_answer, norm). Letter keys: ö ğ ş ç.
-- Open: logged-in pages (admin, lessons) not checked over HTTP, because admin@lingo.uz/admin123 no longer logs in ("Login yoki parol noto‘g‘ri").
+- 2026-11-30: admin and demo passwords rotated (owner) and sent to the dev group; logged-in admin and learner pages checked over HTTP: all 200, new letters shown. Passwords are not kept in the repo.
