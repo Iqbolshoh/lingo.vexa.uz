@@ -88,6 +88,7 @@ function action_enroll(): void
         INSERT INTO enrollments (parent_name, parent_email, parent_phone, child_name, child_age, language_level, timezone, notes, status)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, \'pending\')
     ')->execute([mb_substr($parentName, 0, 120), $parentEmail, mb_substr($parentPhone, 0, 40), mb_substr($childName, 0, 80), $childAge, $languageLevel, $timezone, $notes]);
+    cache_forget('admin:pending');   // the admin menu badge
 
     // Notify developer group about new enrollment
     try {
@@ -321,7 +322,7 @@ function page_dashboard(): void
     ");
     $words->execute([$user['id']]);
 
-    $liveSession = $pdo->query("SELECT * FROM live_sessions WHERE status = 'scheduled' AND starts_at >= datetime('now', '-1 hour') ORDER BY starts_at LIMIT 1")->fetch();
+    $liveSession = cache_remember('live:next', 60, fn () => $pdo->query("SELECT * FROM live_sessions WHERE status = 'scheduled' AND starts_at >= datetime('now', '-1 hour') ORDER BY starts_at LIMIT 1")->fetch() ?: []) ?: false;
 
     $topLeaders = cache_remember('leaders:top5', 60, function() use ($pdo) {
         $leadersStmt = $pdo->query('
@@ -607,10 +608,10 @@ function page_quiz_result(int $lessonId): void
 function page_live(): void
 {
     $user = require_login(t('Jonli muloqot xonasiga kirish uchun avval tizimga kiring.'));
-    $sessions = db()->query("
+    $sessions = cache_remember('live:list', 60, fn () => db()->query("
         SELECT * FROM live_sessions WHERE status = 'scheduled' AND starts_at >= datetime('now', '-1 hour')
         ORDER BY starts_at LIMIT 8
-    ")->fetchAll();
+    ")->fetchAll());
     award_badge((int) $user['id'], 'speaker');
 
     render('live', [

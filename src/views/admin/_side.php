@@ -1,5 +1,5 @@
 <?php
-$pendingCount = (int) db()->query("SELECT count(*) FROM enrollments WHERE status = 'pending'")->fetchColumn();
+$pendingCount = admin_pending_count();
 $items = [
     ['overview', '/admin', 'layers', 'Umumiy ko‘rinish'],
     ['courses', '/admin/courses', 'book-open', 'Kurslar va darslar'],

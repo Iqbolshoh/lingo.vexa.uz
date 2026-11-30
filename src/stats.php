@@ -48,6 +48,12 @@ function stat_daily(string $sql, int $days): array
 function page_admin_stats(): void
 {
     require_admin();
+    // Heavy admin numbers come from Redis for 120 s (owner 11-30: DB + cache); edits that change them clear it.
+    render_admin('stats', 'stats', cache_remember('admin:stats', 120, fn () => page_admin_stats_data()));
+}
+
+function page_admin_stats_data(): array
+{
     $pdo = db();
     $students = stat_count("SELECT count(*) FROM users WHERE role = 'student'");
     $kpi = [
@@ -100,7 +106,7 @@ function page_admin_stats(): void
         $hours[(int) $r['h']] = (int) $r['n'];
     }
 
-    render_admin('stats', 'stats', [
+        return [
         'title' => 'Admin — Statistika',
         'kpi' => $kpi,
         'signups' => $signups,
@@ -118,7 +124,7 @@ function page_admin_stats(): void
         'goals' => stat_column_distribution('daily_goal_xp', array_map(fn ($g) => $g[0], ONB_GOALS)),
         'leaders' => $pdo->query("SELECT id, display_name, xp, streak_days, last_active_date, coins FROM users WHERE role = 'student' ORDER BY xp DESC, id LIMIT 10")->fetchAll(),
         'badgeStats' => $pdo->query('SELECT b.title, b.icon, (SELECT count(*) FROM user_badges ub WHERE ub.badge_code = b.code) AS n FROM badges b ORDER BY n DESC, b.id')->fetchAll(),
-    ]);
+    ];
 }
 
 // ---------------------------------------------------------------- students: create / edit / reset
@@ -331,6 +337,7 @@ function action_admin_telegram_save(): void
         $pdo->prepare("REPLACE INTO startup_meta (`key`, `value`) VALUES ('telegram_dev_chat_id', ?)")->execute([$devChatId]);
     }
 
+    cache_delete_pattern('meta:*');
     admin_log('settings.telegram', 'settings', null, 'Telegram bot sozlamalari saqlandi' . ($username !== '' ? ' (@' . mb_substr($username, 0, 40) . ')' : ''));
     flash('success', 'Telegram bot va dasturchilar guruhi sozlamalari saqlandi.');
     app_redirect('/admin/settings');

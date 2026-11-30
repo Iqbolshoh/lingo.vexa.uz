@@ -83,6 +83,7 @@ function invalidate_course_cache(?int $courseId = null): void
 {
     cache_forget('courses:published');
     cache_forget('home:data');
+    cache_delete_pattern('admin:*');   // admin overview/stats count lessons, words and questions
     cache_forget('flashcards:all');
     if ($courseId) {
         cache_forget("course:{$courseId}");

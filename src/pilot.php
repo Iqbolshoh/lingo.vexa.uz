@@ -76,6 +76,7 @@ function action_premium_interest(): void
 function action_admin_student_pilot(int $userId): void
 {
     require_admin();
+    cache_delete_pattern('admin:*');   // the pilot report and its counts
     $group = (string) ($_POST['pilot_group'] ?? '');
     $group = isset(PILOT_GROUPS[$group]) ? $group : null;
     $consentBy = in_array($_POST['consent_by'] ?? '', ['self', 'parent'], true) ? $_POST['consent_by'] : null;
@@ -157,9 +158,17 @@ function pilot_metrics(array $users, array $agg): array
 function page_admin_pilot(): void
 {
     require_admin();
+    $requested = $_GET['scope'] ?? '';
+    $scope = in_array($requested, ['pilot', 'all'], true) ? $requested
+        : (cache_remember('admin:pilot:count', 60, fn () => (int) db()->query("SELECT count(*) FROM users WHERE role = 'student' AND pilot_group IS NOT NULL")->fetchColumn()) > 0 ? 'pilot' : 'all');
+    // Heavy admin numbers come from Redis for 60 s (owner 11-30: DB + cache); edits that change them clear it.
+    render_admin('pilot', 'pilot', cache_remember('admin:pilot:' . $scope, 60, fn () => page_admin_pilot_data($scope)));
+}
+
+function page_admin_pilot_data(string $scope): array
+{
     $pdo = db();
     $pilotCount = (int) $pdo->query("SELECT count(*) FROM users WHERE role = 'student' AND pilot_group IS NOT NULL")->fetchColumn();
-    $scope = in_array($_GET['scope'] ?? '', ['pilot', 'all'], true) ? $_GET['scope'] : ($pilotCount > 0 ? 'pilot' : 'all');
     $key = $scope === 'pilot' ? 'pilot_group' : 'track';
     $users = $pdo->query("SELECT id, display_name, created_at, consent_at, consent_by, pilot_group, track FROM users WHERE role = 'student'" . ($scope === 'pilot' ? ' AND pilot_group IS NOT NULL' : ''))->fetchAll();
 
@@ -202,7 +211,7 @@ function page_admin_pilot(): void
     ")->fetchAll();
     $premium = $pdo->query('SELECT plan, count(DISTINCT user_id) AS n FROM premium_interest GROUP BY plan')->fetchAll(PDO::FETCH_KEY_PAIR);
 
-    render_admin('pilot', 'pilot', [
+        return [
         'title' => 'Admin — Pilot hisoboti',
         'scope' => $scope,
         'pilotCount' => $pilotCount,
@@ -210,5 +219,5 @@ function page_admin_pilot(): void
         'total' => $total,
         'comments' => $comments,
         'premium' => $premium,
-    ]);
+    ];
 }

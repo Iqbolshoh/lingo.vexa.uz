@@ -153,3 +153,9 @@ php artisan status
 - English words with sh/ch are protected by src/lang/english_guard.php (tools/i18n/build_english_guard.php). Also protected: URLs, :placeholders, value/data-* attributes, script/textarea. Uzbek words that also exist in English (mash, bosh, tosh…) are in NEW_LATIN_UZBEK_WORDS.
 - Speech always reads standard Latin (toStdLatin). Answers accept both spellings (normalize_answer, norm). Letter keys: ö ğ ş ç.
 - 2026-11-30: admin and demo passwords rotated (owner) and sent to the dev group; logged-in admin and learner pages checked over HTTP: all 200, new letters shown. Passwords are not kept in the repo.
+
+## 2026-11-30 — DB + cache optimisation (owner: "so'rovlarni optimizatsiya, kerakli hammasi cache bilan")
+- Measured first (every page as its user, median): real server time was already 18–38 ms; heavy part was SQL count on admin pages.
+- Redis cache with clearing on change: admin overview (60 s), admin stats (120 s), pilot report per scope (60 s), new-requests badge (cleared on a new/changed request), next/listed live sessions (cleared on edit), startup_meta settings `meta_cached()` (cleared on save; the bot token is never cached). Content edits clear `admin:*`.
+- Index `idx_enrollments_status`. track_activity already writes once a day per session (not touched).
+- SQL per page: /admin 18→3, /admin/stats 36→3, /admin/pilot 14→3, /admin/settings 10→7, dashboard 12→10; all measured pages 208→133. HTML of every changed page compared with the old code: identical except CSRF tokens.

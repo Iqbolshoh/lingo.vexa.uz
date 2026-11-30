@@ -9,6 +9,17 @@ require_once __DIR__ . '/og.php';
 /**
  * Returns the Telegram bot token from environment or database.
  */
+/** A startup_meta value through Redis (5 min); saving the settings clears meta:*. Never used for secrets. */
+function meta_cached(string $key): string
+{
+    return (string) cache_remember('meta:' . $key, 300, function () use ($key) {
+        $stmt = db()->prepare('SELECT `value` FROM startup_meta WHERE `key` = ?');
+        $stmt->execute([$key]);
+
+        return (string) ($stmt->fetchColumn() ?: '');
+    });
+}
+
 function telegram_bot_token(): string
 {
     $token = trim((string) (getenv('TELEGRAM_BOT_TOKEN') ?: ''));
@@ -33,7 +44,7 @@ function telegram_bot_username(): string
         return ltrim($username, '@');
     }
     try {
-        $val = db()->query("SELECT `value` FROM startup_meta WHERE `key` = 'telegram_bot_username'")->fetchColumn();
+        $val = meta_cached('telegram_bot_username');
         if ($val) {
             return ltrim(trim((string) $val), '@');
         }
@@ -75,7 +86,7 @@ function telegram_dev_chat_id(): string
         return $chatId;
     }
     try {
-        $val = db()->query("SELECT `value` FROM startup_meta WHERE `key` = 'telegram_dev_chat_id'")->fetchColumn();
+        $val = meta_cached('telegram_dev_chat_id');
         if ($val) {
             return trim((string) $val);
         }
@@ -1181,7 +1192,7 @@ function telegram_dev_topic_id(string $category): ?int
         'alerts' => 29,
     ];
     try {
-        $val = db()->query("SELECT `value` FROM startup_meta WHERE `key` = 'tg_topic_" . addslashes($category) . "'")->fetchColumn();
+        $val = meta_cached('tg_topic_' . $category);
         if ($val) {
             $cache[$category] = (int) $val;
             return $cache[$category];

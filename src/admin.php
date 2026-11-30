@@ -53,9 +53,21 @@ function render_admin(string $view, string $section, array $data): void
 
 // ---------------------------------------------------------------- overview
 
+/** New enrollment requests (the menu badge and the overview), cached; a new or changed request clears it. */
+function admin_pending_count(): int
+{
+    return (int) cache_remember('admin:pending', 300, fn () => (int) db()->query("SELECT count(*) FROM enrollments WHERE status = 'pending'")->fetchColumn());
+}
+
 function page_admin(): void
 {
     require_admin();
+    // Heavy admin numbers come from Redis for 60 s (owner 11-30: DB + cache); edits that change them clear it.
+    render_admin('overview', 'overview', cache_remember('admin:overview', 60, fn () => page_admin_data()));
+}
+
+function page_admin_data(): array
+{
     $pdo = db();
     $counts = [
         'students' => (int) $pdo->query("SELECT count(*) FROM users WHERE role = 'student'")->fetchColumn(),
@@ -67,7 +79,7 @@ function page_admin(): void
         'attempts' => (int) $pdo->query('SELECT count(*) FROM quiz_attempts')->fetchColumn(),
         'pass_rate' => (int) round((float) $pdo->query('SELECT avg(passed) * 100 FROM quiz_attempts')->fetchColumn()),
         'avg_score' => (int) round((float) $pdo->query('SELECT avg(percent) FROM quiz_attempts')->fetchColumn()),
-        'pending' => (int) $pdo->query("SELECT count(*) FROM enrollments WHERE status = 'pending'")->fetchColumn(),
+        'pending' => admin_pending_count(),
     ];
 
     // Mastery per lesson: average best score of students who tried it, and how many passed.
@@ -94,14 +106,14 @@ function page_admin(): void
         $daily[$d] = (int) ($rows[$d] ?? 0);
     }
 
-    render_admin('overview', 'overview', [
+        return [
         'title' => 'Admin — Umumiy ko‘rinish',
         'counts' => $counts,
         'lessonStats' => $lessonStats,
         'attempts' => $attempts,
         'daily' => $daily,
         'hardest' => hardest_questions(6),
-    ]);
+    ];
 }
 
 /** Questions with the highest error rate across all stored attempt details. */
@@ -695,6 +707,7 @@ function action_admin_enrollment_status(): void
     $status = (string) ($_POST['status'] ?? '');
     if ($id > 0 && in_array($status, ['pending', 'contacted', 'approved', 'rejected'], true)) {
         db()->prepare('UPDATE enrollments SET status = ? WHERE id = ?')->execute([$status, $id]);
+        cache_forget('admin:pending');
         $statusLabels = ['pending' => 'Yangi', 'contacted' => 'Bog‘lanildi', 'approved' => 'Qabul qilindi', 'rejected' => 'Rad etildi'];
         admin_log('enrollment.status', 'enrollment', $id, "Ariza #{$id} holati: {$statusLabels[$status]}");
         flash('success', "Ariza #{$id} holati yangilandi.");
@@ -749,9 +762,11 @@ function action_admin_live_save(?int $id = null): void
     }
     $row = [$title, input_str('description', 1000), $startsUtc, $zone, $zoom, input_str('mentor_name', 80) ?: 'Gulomov Ustoz', ($_POST['status'] ?? '') === 'cancelled' ? 'cancelled' : 'scheduled'];
     if ($id) {
+        cache_delete_pattern('live:*');
         db()->prepare('UPDATE live_sessions SET title=?, description=?, starts_at=?, timezone=?, zoom_url=?, mentor_name=?, status=? WHERE id=?')->execute([...$row, $id]);
         admin_log('live.update', 'live', $id, 'Jonli dars tahrirlandi: ' . admin_log_name($title));
     } else {
+        cache_delete_pattern('live:*');
         db()->prepare('INSERT INTO live_sessions (title, description, starts_at, timezone, zoom_url, mentor_name, status) VALUES (?,?,?,?,?,?,?)')->execute($row);
         admin_log('live.create', 'live', (int) db()->lastInsertId(), 'Jonli dars qo‘shildi: ' . admin_log_name($title));
     }
@@ -763,6 +778,7 @@ function action_admin_live_delete(int $id): void
 {
     require_admin();
     $title = admin_log_lookup('SELECT title FROM live_sessions WHERE id = ?', $id);
+    cache_delete_pattern('live:*');
     $deleted = db()->prepare('DELETE FROM live_sessions WHERE id = ?');
     $deleted->execute([$id]);
     if ($deleted->rowCount() > 0) {
