@@ -15,6 +15,11 @@
 - Javoblar ikkala yozuvda ham qabul qilinadi (`normalize_answer`, lesson.js `norm`). Ovoz doim oddiy yozuvni o‘qiydi.
 - Commit 98a800e; batafsil: pastdagi "2026-11-29: new Latin alphabet is back".
 
+## 2026-12-01: qishki qor (hamma sahifada)
+
+- Egasi: "algor.uz dagi qor ... itfast, lingo da ham shunaqa bo‘lsin". `public/assets/snow.js` — algor.uz `resources/js/snow.js` bilan bir xil kod, oddiy `defer` script (bundler yo‘q), `src/views/layout.php` da `app.js` dan keyin. Faqat mavsumda (30-noyabr – fevral oxiri).
+- Yengil: oldindan chizilgan sprite'lar, 1x canvas, telefonda 30 fps, yashirin tabda to‘xtaydi, `prefers-reduced-motion` da yo‘q. Uchala saytda bir xil saqlansin.
+
 ## 2026-11-29: loyiha hujjatlari bo‘yicha ishlar
 
 Manba: `temp/lingo/` dagi 3 ta PDF (loyiha hujjati, pitch, dars rejasi). Har bir band alohida commit qilingan.

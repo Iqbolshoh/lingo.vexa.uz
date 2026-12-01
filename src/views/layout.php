@@ -373,6 +373,7 @@ $user = auth_user();
 
     <?php if (locale() !== 'uz'): ?><script>window.I18N = <?= json_encode(js_translations(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script><?php endif; ?>
     <script src="/assets/app.js?v=<?= LINGO_ASSET_VERSION ?>"></script>
+    <script src="/assets/snow.js?v=<?= LINGO_ASSET_VERSION ?>" defer></script>
     <script>
     // PWA Service Worker & Install Prompt Flow
     if ('serviceWorker' in navigator) {
