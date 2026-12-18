@@ -6,21 +6,21 @@
         <div class="hero-content">
             <div class="hero-badge">
                 <span class="badge-icon-wrap"><?= icon('registon', 'icon-registon-svg', 18) ?></span>
-                <span><?= t('Bolalar, kattalar va sayyohlar — o‘zbek tilini o‘rganmoqchi bo‘lgan hamma uchun') ?></span>
+                <span><?= t('Bolalar, kattalar va sayyohlar — özbek tilini örganmoqçi bölgan hamma uçun') ?></span>
             </div>
             <h1 class="hero-title">
-                <?= t('O‘zbek tili — <span class="text-gradient-registon">sehrli sarguzashtga</span> aylanadi!') ?>
+                <?= t('Özbek tili — <span class="text-gradient-registon">sehrli sarguzaştga</span> aylanadi!') ?>
             </h1>
             <p class="hero-subtitle">
-                <?= t('Samarqand va Buxoro ruhida yaratilgan zamonaviy onlayn maktab. Xorijda ulg‘ayayotgan farzandingiz, O‘zbekistonga sayohatga otlangan mehmon yoki tilni noldan boshlagan katta yoshli — har kim 3–5 daqiqalik darslar, ovozli mashqlar va jonli muloqot bilan o‘zbekcha gapira boshlaydi.') ?>
+                <?= t('Samarqand va Buxoro ruhida yaratilgan zamonaviy onlayn maktab. Xorijda ulğayayotgan farzandingiz, Özbekistonga sayohatga otlangan mehmon yoki tilni noldan boşlagan katta yoşli — har kim 3–5 daqiqalik darslar, ovozli maşqlar va jonli muloqot bilan özbekça gapira boşlaydi.') ?>
             </p>
 
             <div class="hero-cta-group">
                 <a href="/register" class="btn btn-primary btn-lg pulse-hover">
-                    <?= icon('sparkles', '', 20) ?> <?= t('Darslarni boshlash') ?>
+                    <?= icon('sparkles', '', 20) ?> <?= t('Darslarni boşlaş') ?>
                 </a>
                 <a href="/login" class="btn btn-secondary btn-lg">
-                    <?= icon('play', '', 18) ?> <?= t('Tizimga kirish') ?>
+                    <?= icon('play', '', 18) ?> <?= t('Tizimga kiriş') ?>
                 </a>
             </div>
 
@@ -42,10 +42,10 @@
 
         <div class="hero-visual">
             <div class="hero-card-stack">
-                <div class="mascot-hero-wrap" id="heroMascotWrap" style="cursor:pointer;" title="<?= t('Lingo bilan gaplashish uchun bosing!') ?>">
+                <div class="mascot-hero-wrap" id="heroMascotWrap" style="cursor:pointer;" title="<?= t('Lingo bilan gaplaşiş uçun bosing!') ?>">
                     <?= mascot('welcome', 120, 'hero-owl', ['id' => 'heroOwlMascot']) ?>
                     <div class="mascot-speech-bubble" id="heroSpeechBubble">
-                        <?= t('«Assalomu alaykum! Men <strong>Lingo</strong> — sizning o‘zbek tili do‘stingizman. Birga o‘rganamiz!»') ?>
+                        <?= t('«Assalomu alaykum! Men <strong>Lingo</strong> — sizning özbek tili döstingizman. Birga örganamiz!»') ?>
                     </div>
                 </div>
 
@@ -54,30 +54,30 @@
                         <?= icon('registon', 'arch-icon', 28) ?>
                     </div>
                     <div class="card-top-bar">
-                        <span class="card-chip"><?= t('NAMUNAVIY SO‘Z') ?></span>
-                        <span class="card-level"><?= t('A0 / Boshlang‘ich') ?></span>
+                        <span class="card-chip"><?= t('NAMUNAVIY SÖZ') ?></span>
+                        <span class="card-level"><?= t('A0 / Boşlanğiç') ?></span>
                     </div>
                     <h3 class="card-uz-word" id="heroWord">Salom!</h3>
                     <p class="card-pronounce"><?= t('Talaffuz:') ?> <em>[Sah-lom]</em></p>
                     <p class="card-en-meaning">English: <strong>Hello / Hi</strong></p>
                     <div class="card-audio-action">
-                        <button class="btn-voice" onclick="speakUzbek('Salom, xush kelibsiz!')" title="<?= t('Ovozni eshitish') ?>">
-                            <?= icon('volume-2', '', 16) ?> <?= t('Ovozli eshitish') ?>
+                        <button class="btn-voice" onclick="speakUzbek('Salom, xush kelibsiz!')" title="<?= t('Ovozni eşitiş') ?>">
+                            <?= icon('volume-2', '', 16) ?> <?= t('Ovozli eşitiş') ?>
                         </button>
-                        <button class="btn-voice btn-voice-mic" type="button" data-check-speech="Salom" title="<?= t('Talaffuzni sinash') ?>">
-                            <?= icon('mic', '', 16) ?> <?= t('O‘zingiz ayting') ?>
+                        <button class="btn-voice btn-voice-mic" type="button" data-check-speech="Salom" title="<?= t('Talaffuzni sinaş') ?>">
+                            <?= icon('mic', '', 16) ?> <?= t('Özingiz ayting') ?>
                         </button>
                     </div>
                     <div class="card-example">
-                        «Salom, mening do‘stim!»
+                        «Salom, mening döstim!»
                     </div>
                 </div>
 
                 <div class="floating-badge badge-trophy">
-                    <?= icon('trophy', '', 18) ?> <span><?= t('80%+ ball — keyingi dars ochildi!') ?></span>
+                    <?= icon('trophy', '', 18) ?> <span><?= t('80%+ ball — keyingi dars oçildi!') ?></span>
                 </div>
                 <div class="floating-badge badge-zoom">
-                    <?= icon('video', '', 18) ?> <span><?= t('Jonli Zoom • Toshkent, Yevropa, AQSh vaqtida') ?></span>
+                    <?= icon('video', '', 18) ?> <span><?= t('Jonli Zoom • Toşkent, Yevropa, AQŞ vaqtida') ?></span>
                 </div>
             </div>
         </div>
@@ -89,16 +89,16 @@
 <section class="section" id="kimlar-uchun">
     <div class="container">
         <div class="section-header text-center">
-            <span class="section-tag"><?= t('KIMLAR UCHUN?') ?></span>
-            <h2 class="section-title"><?= t('O‘zbek tilini o‘rganmoqchi bo‘lgan hamma uchun') ?></h2>
-            <p class="section-desc"><?= t('Uzbek for everyone — kids, adults and travellers. Har bir so‘z ovoz va inglizcha tarjima bilan.') ?></p>
+            <span class="section-tag"><?= t('KIMLAR UÇUN?') ?></span>
+            <h2 class="section-title"><?= t('Özbek tilini örganmoqçi bölgan hamma uçun') ?></h2>
+            <p class="section-desc"><?= t('Uzbek for everyone — kids, adults and travellers. Har bir söz ovoz va inglizça tarjima bilan.') ?></p>
         </div>
         <div class="feature-trio">
             <?php foreach ([
-                ['users', 'tone-lapis', t('Xorijdagi oilalar'), t('AQSh, Yevropa, Koreya yoki Rossiyada ulg‘ayayotgan farzandlar ona tilini o‘yin orqali o‘rganadi va buvisi bilan o‘zbekcha gaplashadi.')],
-                ['map-pin', 'tone-emerald', t('Sayyohlar'), t('Samarqand, Buxoro, Xivaga sayohatdan oldin: bozorda savdolashish, taksi, choyxona va mehmonxona iboralari.')],
-                ['book-open', 'tone-gold', t('Kattalar'), t('Ishi, oilasi yoki qiziqishi uchun o‘zbek tilini noldan boshlayotganlar — kuniga 5 daqiqa yetarli.')],
-                ['heart', 'tone-ruby', t('Madaniyat ixlosmandlari'), t('Osh, non, Navro‘z, mehmondo‘stlik va qadimiy shaharlar — til bilan birga madaniyatni ham his qilasiz.')],
+                ['users', 'tone-lapis', t('Xorijdagi oilalar'), t('AQŞ, Yevropa, Koreya yoki Rossiyada ulğayayotgan farzandlar ona tilini öyin orqali örganadi va buvisi bilan özbekça gaplaşadi.')],
+                ['map-pin', 'tone-emerald', t('Sayyohlar'), t('Samarqand, Buxoro, Xivaga sayohatdan oldin: bozorda savdolaşiş, taksi, çoyxona va mehmonxona iboralari.')],
+                ['book-open', 'tone-gold', t('Kattalar'), t('Işi, oilasi yoki qiziqişi uçun özbek tilini noldan boşlayotganlar — kuniga 5 daqiqa yetarli.')],
+                ['heart', 'tone-ruby', t('Madaniyat ixlosmandlari'), t('Oş, non, Navröz, mehmondöstlik va qadimiy şaharlar — til bilan birga madaniyatni ham his qilasiz.')],
             ] as [$ico, $tone, $h, $p]): ?>
                 <div class="feature-box <?= $tone ?>">
                     <span class="stat-ico"><?= icon($ico, '', 22) ?></span>
@@ -113,9 +113,9 @@
 <section class="section section-problem-solution" id="muammo">
     <div class="container">
         <div class="section-header text-center">
-            <span class="section-tag"><?= t('MUAMMO VA YECHIM') ?></span>
-            <h2 class="section-title"><?= t('Nega o‘zbek tilini o‘rganish qiyin tuyuladi?') ?></h2>
-            <p class="section-desc"><?= t('Bolalar, kattalar va sayyohlar uchun bir xil qulay, qisqa va qiziqarli ta’lim modeli') ?></p>
+            <span class="section-tag"><?= t('MUAMMO VA YEÇIM') ?></span>
+            <h2 class="section-title"><?= t('Nega özbek tilini örganiş qiyin tuyuladi?') ?></h2>
+            <p class="section-desc"><?= t('Bolalar, kattalar va sayyohlar uçun bir xil qulay, qisqa va qiziqarli ta’lim modeli') ?></p>
         </div>
 
         <div class="problem-solution-grid">
@@ -126,9 +126,9 @@
                 <h3><?= t('Eski an’anaviy usul') ?></h3>
                 <ul class="comparison-list">
                     <li><?= t('40–60 daqiqalik zerikarli grammatika qoidalari') ?></li>
-                    <li><?= t('O‘zbek tili uchun sifatli onlayn materiallar juda kam') ?></li>
-                    <li><?= t('Darslikdagi so‘zlar bozorda, taksida, mehmonda ishlatilmaydi') ?></li>
-                    <li><?= t('O‘rganuvchi o‘z rivojlanishini ko‘ra olmaydi') ?></li>
+                    <li><?= t('Özbek tili uçun sifatli onlayn materiallar juda kam') ?></li>
+                    <li><?= t('Darslikdagi sözlar bozorda, taksida, mehmonda işlatilmaydi') ?></li>
+                    <li><?= t('Örganuvçi öz rivojlanişini köra olmaydi') ?></li>
                 </ul>
             </div>
 
@@ -136,12 +136,12 @@
                 <div class="card-icon green-icon">
                     <?= icon('check-circle', '', 28) ?>
                 </div>
-                <h3><?= t('LingoUz zamonaviy yechimi') ?></h3>
+                <h3><?= t('LingoUz zamonaviy yeçimi') ?></h3>
                 <ul class="comparison-list">
                     <li><?= t('<strong>3–5 daqiqalik mikro-darslar:</strong> animatsiya va rangli tasvirlar') ?></li>
-                    <li><?= t('<strong>O‘yinlashtirilgan mashqlar:</strong> so‘zlarni moslashtirish va flesh-kartalar') ?></li>
-                    <li><?= t('<strong>80% Content Locking:</strong> mavzuni o‘zlashtirmay keyingi darsga o‘tmaydi') ?></li>
-                    <li><?= t('<strong>Hayotiy mavzular:</strong> oila, bozor, choyxona, sayohat, bayramlar va madaniyat') ?></li>
+                    <li><?= t('<strong>Öyinlaştirilgan maşqlar:</strong> sözlarni moslaştiriş va flesh-kartalar') ?></li>
+                    <li><?= t('<strong>80% Content Locking:</strong> mavzuni özlaştirmay keyingi darsga ötmaydi') ?></li>
+                    <li><?= t('<strong>Hayotiy mavzular:</strong> oila, bozor, çoyxona, sayohat, bayramlar va madaniyat') ?></li>
                 </ul>
             </div>
         </div>
@@ -153,20 +153,20 @@
     <div class="container">
         <div class="section-header text-center">
             <span class="section-tag"><?= t('TA’LIM METODIKASI') ?></span>
-            <h2 class="section-title"><?= t('Darslar qanday tizimda o‘tiladi?') ?></h2>
-            <p class="section-desc"><?= t('Har bir dars — qisqa, qiziqarli va o‘lchanadigan bosqichlar zanjiri. O‘ynab o‘rganasiz, natijangizni har kuni ko‘rasiz.') ?></p>
+            <h2 class="section-title"><?= t('Darslar qanday tizimda ötiladi?') ?></h2>
+            <p class="section-desc"><?= t('Har bir dars — qisqa, qiziqarli va ölçanadigan bosqiçlar zanjiri. Öynab örganasiz, natijangizni har kuni körasiz.') ?></p>
         </div>
 
         <div class="feature-trio">
             <?php foreach ([
                 ['video', 'tone-lapis', t('Mikro-sahna'), t('3–5 daqiqalik qisqa sahna: Lingo iboralarni aytadi, siz takrorlaysiz.')],
-                ['volume-2', 'tone-gold', t('Ovozli lug‘at'), t('Ag‘dariluvchi kartalar, talaffuz va misol gaplar — har biri ovoz bilan.')],
-                ['message-square', 'tone-emerald', t('O‘qish + «Bilasizmi?»'), t('Qisqa hikoya gapma-gap o‘qiladi, yonida o‘zbek madaniyati haqida qiziq fakt.')],
-                ['coins', 'tone-ruby', t('O‘yin va tangalar'), t('Juftlik o‘yini, tangalar, XP, ketma-ket kunlar olovi va nishonlar.')],
-                ['layers', 'tone-lapis', t('Englify uslubidagi mashq'), t('Tinglab top, so‘z bloklaridan gap tuz, o‘zbekcha yoz — darhol javob bilan.')],
-                ['trophy', 'tone-gold', t('80% test va diplom'), t('Testdan 80%+ — keyingi dars ochiladi. Kurs oxirida diplom chop etiladi.')],
-                ['video', 'tone-emerald', t('Haftalik Zoom'), t('Ustoz bilan jonli suhbat; vaqt Toshkent, Yevropa va AQSh bo‘yicha avtomatik ko‘rsatiladi.')],
-                ['shield-check', 'tone-ruby', t('Shaxsiy kuzatuv'), t('Har bir dars natijasi va o‘zlashtirish foizi sizga ham, ustozga ham, ota-onaga ham ko‘rinadi.')],
+                ['volume-2', 'tone-gold', t('Ovozli luğat'), t('Ağdariluvçi kartalar, talaffuz va misol gaplar — har biri ovoz bilan.')],
+                ['message-square', 'tone-emerald', t('Öqiş + «Bilasizmi?»'), t('Qisqa hikoya gapma-gap öqiladi, yonida özbek madaniyati haqida qiziq fakt.')],
+                ['coins', 'tone-ruby', t('Öyin va tangalar'), t('Juftlik öyini, tangalar, XP, ketma-ket kunlar olovi va nişonlar.')],
+                ['layers', 'tone-lapis', t('Englify uslubidagi maşq'), t('Tinglab top, söz bloklaridan gap tuz, özbekça yoz — darhol javob bilan.')],
+                ['trophy', 'tone-gold', t('80% test va diplom'), t('Testdan 80%+ — keyingi dars oçiladi. Kurs oxirida diplom çop etiladi.')],
+                ['video', 'tone-emerald', t('Haftalik Zoom'), t('Ustoz bilan jonli suhbat; vaqt Toşkent, Yevropa va AQŞ böyiça avtomatik körsatiladi.')],
+                ['shield-check', 'tone-ruby', t('Şaxsiy kuzatuv'), t('Har bir dars natijasi va özlaştiriş foizi sizga ham, ustozga ham, ota-onaga ham körinadi.')],
             ] as [$ico, $tone, $h, $p]): ?>
                 <div class="feature-box <?= $tone ?>">
                     <span class="stat-ico"><?= icon($ico, '', 22) ?></span>
@@ -183,8 +183,8 @@
     <div class="container">
         <div class="section-header text-center">
             <span class="section-tag"><?= t('KURSLAR') ?></span>
-            <h2 class="section-title"><?= t('Nimalarni o‘rganasiz?') ?></h2>
-            <p class="section-desc"><?= t('Hozircha :lessons ta dars, :words ta so‘z va :exercises ta mashq.', ['lessons' => $stats['lessons'], 'words' => $stats['words'], 'exercises' => $stats['exercises']]) ?> <?= t('Ustozlar har hafta yangi darslar qo‘shib boradi.') ?></p>
+            <h2 class="section-title"><?= t('Nimalarni örganasiz?') ?></h2>
+            <p class="section-desc"><?= t('Hozirça :lessons ta dars, :words ta söz va :exercises ta maşq.', ['lessons' => $stats['lessons'], 'words' => $stats['words'], 'exercises' => $stats['exercises']]) ?> <?= t('Ustozlar har hafta yangi darslar qöşib boradi.') ?></p>
         </div>
 
         <div class="course-grid">
@@ -202,7 +202,7 @@
                                 <li><?= icon($l['icon'], '', 16) ?> <span style="flex:1"><?= e(loc($l, 'title')) ?></span> <span class="small muted"><?= (int) $l['duration_min'] ?> <?= t('daq') ?></span></li>
                             <?php endforeach; ?>
                         </ul>
-                        <a href="/register" class="btn btn-primary btn-block"><?= icon('play', '', 16) ?> <?= t('Bepul boshlash') ?></a>
+                        <a href="/register" class="btn btn-primary btn-block"><?= icon('play', '', 16) ?> <?= t('Bepul boşlaş') ?></a>
                     </div>
                 </div>
             <?php endforeach; ?>
@@ -215,9 +215,9 @@
 <section class="section" id="madaniyat">
     <div class="container">
         <div class="section-header text-center">
-            <span class="section-tag"><?= t('MADANIYAT BURCHAGI') ?></span>
-            <h2 class="section-title"><?= t('Ildizlarini faxr bilan o‘rganadi') ?></h2>
-            <p class="section-desc"><?= t('Osh nega YUNESKO merosi? Nonni nega teskari qo‘ymaymiz? Navro‘z va Thanksgiving qanchalik o‘xshash? Ikki madaniyat — bitta ko‘prik.') ?></p>
+            <span class="section-tag"><?= t('MADANIYAT BURÇAGI') ?></span>
+            <h2 class="section-title"><?= t('Ildizlarini faxr bilan örganadi') ?></h2>
+            <p class="section-desc"><?= t('Oş nega YUNESKO merosi? Nonni nega teskari qöymaymiz? Navröz va Thanksgiving qançalik öxşaş? Ikki madaniyat — bitta köprik.') ?></p>
         </div>
         <div class="culture-strip">
             <?php foreach ($culture as $l): ?>
@@ -239,8 +239,8 @@
         <div class="demo-box registon-mosaic-box">
             <div class="demo-header">
                 <span class="badge-pill"><?= icon('volume-2', '', 14) ?> <?= t('TALAFUZ SINOVI') ?></span>
-                <h2><?= t('So‘zlarni ovozli eshitib ko‘ring!') ?></h2>
-                <p><?= t('Quyidagi kartochkalarni bosing va o‘zbekcha talaffuzni tinglang:') ?></p>
+                <h2><?= t('Sözlarni ovozli eşitib köring!') ?></h2>
+                <p><?= t('Quyidagi kartoçkalarni bosing va özbekça talaffuzni tinglang:') ?></p>
             </div>
 
             <div class="vocab-interactive-grid">
@@ -249,7 +249,7 @@
                         <div class="vocab-word"><?= e($v['word_uz']) ?></div>
                         <div class="vocab-phonetic">[<?= e($v['pronunciation']) ?>]</div>
                         <div class="vocab-en"><?= e($v['word_en']) ?></div>
-                        <button class="btn-play-voice" type="button"><?= icon('volume-2', '', 14) ?> <?= t('Tinglash') ?></button>
+                        <button class="btn-play-voice" type="button"><?= icon('volume-2', '', 14) ?> <?= t('Tinglaş') ?></button>
                     </div>
                 <?php endforeach; ?>
             </div>
@@ -264,17 +264,17 @@
     <div class="container">
         <div class="section-header text-center">
             <span class="section-tag"><?= t('SAVOL-JAVOBLAR') ?></span>
-            <h2 class="section-title"><?= t('Ko‘p beriladigan savollar') ?></h2>
+            <h2 class="section-title"><?= t('Köp beriladigan savollar') ?></h2>
         </div>
 
         <div class="faq-list">
             <details class="faq-item">
                 <summary class="faq-question">
-                    <span><?= t('Men o‘zbek tilini umuman bilmayman. Kurs mos keladimi?') ?></span>
+                    <span><?= t('Men özbek tilini umuman bilmayman. Kurs mos keladimi?') ?></span>
                     <span class="faq-toggle">+</span>
                 </summary>
                 <div class="faq-answer">
-                    <?= t('<p>Ha, albatta! Kurslar A0 darajasidan — noldan boshlanadi. Har bir so‘z ovoz, talaffuz va inglizcha tarjima bilan beriladi. Bolalar ham, kattalar ham, O‘zbekistonga sayohatga kelayotgan xorijliklar ham bemalol o‘rganadi.</p>') ?>
+                    <?= t('<p>Ha, albatta! Kurslar A0 darajasidan — noldan boşlanadi. Har bir söz ovoz, talaffuz va inglizça tarjima bilan beriladi. Bolalar ham, kattalar ham, Özbekistonga sayohatga kelayotgan xorijliklar ham bemalol örganadi.</p>') ?>
                 </div>
             </details>
 
@@ -284,37 +284,37 @@
                     <span class="faq-toggle">+</span>
                 </summary>
                 <div class="faq-answer">
-                    <?= t('<p>Har bir dars oxirida 5–7 ta qiziqarli savol bo‘ladi: tinglab topish, gap tuzish, so‘z yozish va variant tanlash. Kamida 80% to‘planmaguncha keyingi dars ochilmaydi. Agar 80% dan kam to‘plasa, tizim: «Yana bir bor urinib ko‘r!» deb darsni qayta o‘rganishni taklif qiladi.</p>') ?>
+                    <?= t('<p>Har bir dars oxirida 5–7 ta qiziqarli savol böladi: tinglab topiş, gap tuziş, söz yoziş va variant tanlaş. Kamida 80% töplanmagunça keyingi dars oçilmaydi. Agar 80% dan kam töplasa, tizim: «Yana bir bor urinib kör!» deb darsni qayta örganişni taklif qiladi.</p>') ?>
                 </div>
             </details>
 
             <details class="faq-item">
                 <summary class="faq-question">
-                    <span><?= t('Darslar uchun qanday qurilma kerak?') ?></span>
+                    <span><?= t('Darslar uçun qanday qurilma kerak?') ?></span>
                     <span class="faq-toggle">+</span>
                 </summary>
                 <div class="faq-answer">
-                    <?= t('<p>Istalgan planshet (iPad), noutbuk yoki smartfon yetarli. Hech qanday murakkab dastur o‘rnatish shart emas, barchasi brauzer orqali ishlaydi.</p>') ?>
+                    <?= t('<p>Istalgan planşet (iPad), noutbuk yoki smartfon yetarli. Heç qanday murakkab dastur örnatiş şart emas, barçasi brauzer orqali işlaydi.</p>') ?>
                 </div>
             </details>
 
             <details class="faq-item">
                 <summary class="faq-question">
-                    <span><?= t('Jonli Zoom darslari qachon bo‘ladi?') ?></span>
+                    <span><?= t('Jonli Zoom darslari qaçon böladi?') ?></span>
                     <span class="faq-toggle">+</span>
                 </summary>
                 <div class="faq-answer">
-                    <?= t('<p>Ustoz jadvalni oldindan e’lon qiladi va vaqt Toshkent, Yevropa va AQSh bo‘yicha ko‘rsatiladi. Darsda o‘tilgan mavzular bo‘yicha qisqa o‘yinlar va suhbatlar bo‘ladi.</p>') ?>
+                    <?= t('<p>Ustoz jadvalni oldindan e’lon qiladi va vaqt Toşkent, Yevropa va AQŞ böyiça körsatiladi. Darsda ötilgan mavzular böyiça qisqa öyinlar va suhbatlar böladi.</p>') ?>
                 </div>
             </details>
 
             <details class="faq-item">
                 <summary class="faq-question">
-                    <span><?= t('Bolaning shaxsiy ma’lumotlari qanchalik xavfsiz?') ?></span>
+                    <span><?= t('Bolaning şaxsiy ma’lumotlari qançalik xavfsiz?') ?></span>
                     <span class="faq-toggle">+</span>
                 </summary>
                 <div class="faq-answer">
-                    <?= t('<p>Biz AQShning COPPA (Children\'s Online Privacy Protection Act) qoidalariga rioya qilamiz. Bolaning familiyasi, uy manzili yoki telefon raqami talab qilinmaydi. Profil uchun taxallus (nickname) yetarli.</p>') ?>
+                    <?= t('<p>Biz AQŞning COPPA (Children\'s Online Privacy Protection Act) qoidalariga rioya qilamiz. Bolaning familiyasi, uy manzili yoki telefon raqami talab qilinmaydi. Profil uçun taxallus (nickname) yetarli.</p>') ?>
                 </div>
             </details>
         </div>
@@ -325,11 +325,11 @@
 <section class="section section-cta">
     <div class="container text-center">
         <div class="registon-portal-card pp-cta-card">
-            <span class="section-tag tag-white"><?= t('BOSHLASH') ?></span>
-            <h2 class="title-white"><?= t('O‘zbek tilini bugunoq o‘rganishni boshlang!') ?></h2>
-            <p class="desc-white"><?= t('Bepul hisob yarating va birinchi interaktiv darsingizga hoziroq kiring.') ?></p>
+            <span class="section-tag tag-white"><?= t('BOŞLAŞ') ?></span>
+            <h2 class="title-white"><?= t('Özbek tilini bugunoq örganişni boşlang!') ?></h2>
+            <p class="desc-white"><?= t('Bepul hisob yarating va birinçi interaktiv darsingizga hoziroq kiring.') ?></p>
             <a href="/register" class="btn btn-accent btn-xl">
-                <?= icon('arrow-right', '', 20) ?> <?= t('Ro‘yxatdan o‘tish') ?>
+                <?= icon('arrow-right', '', 20) ?> <?= t('Röyxatdan ötiş') ?>
             </a>
         </div>
     </div>

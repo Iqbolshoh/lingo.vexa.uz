@@ -18,24 +18,24 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
             <div class="hero-split">
                 <div>
                     <div class="crumbs">
-                        <a href="/"><?= t('Bosh sahifa') ?></a> <span>/</span>
+                        <a href="/"><?= t('Boş sahifa') ?></a> <span>/</span>
                         <?php if ($currentUser): ?><a href="/dashboard"><?= t('Mening sahifam') ?></a> <span>/</span><?php endif; ?>
                         <span><?= t('Aqlli Flashcards') ?></span>
                     </div>
                     <h1><?= icon('layers', '', 32) ?> <?= t('Aqlli Flashcards Trenajyori') ?></h1>
-                    <p><?= t('Bo‘sh vaqtingizda so‘zlarni 3D kartochkalar yordamida tezkor takrorlang, talaffuzingizni tekshiring va har bir o‘zlashtirilgan so‘z uchun +2 XP oling!') ?></p>
+                    <p><?= t('Böş vaqtingizda sözlarni 3D kartoçkalar yordamida tezkor takrorlang, talaffuzingizni tekşiring va har bir özlaştirilgan söz uçun +2 XP oling!') ?></p>
                     <div class="xp-strip" style="margin-top:14px">
                         <span class="xp-chip" style="background:#ccfbf1;color:#115e59;border-color:#5eead4">
                             <?= icon('book-open', '', 18) ?>
-                            <strong id="cardTotalChip"><?= count($words) ?></strong> <?= t('ta so‘z') ?>
+                            <strong id="cardTotalChip"><?= count($words) ?></strong> <?= t('ta söz') ?>
                         </span>
                         <span class="xp-chip" style="background:#dcfce7;color:#166534;border-color:#86efac">
                             <?= icon('check-circle', '', 18) ?>
-                            <span id="cardMasteredCount">0</span> <?= t('o‘zlashtirildi') ?>
+                            <span id="cardMasteredCount">0</span> <?= t('özlaştirildi') ?>
                         </span>
                         <span class="xp-chip" style="background:#fef3c7;color:#92400e;border-color:#fcd34d">
                             <?= icon('star', '', 18) ?>
-                            <span id="cardXpEarned">0</span> XP <?= t('yig‘ildi') ?>
+                            <span id="cardXpEarned">0</span> XP <?= t('yiğildi') ?>
                         </span>
                     </div>
                 </div>
@@ -50,7 +50,7 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
             <span class="filter-label"><?= icon('filter', '', 16) ?> <?= t('Mavzuni tanlang:') ?></span>
             <div class="filter-pills">
                 <a href="/flashcards" class="pill-btn <?= $selectedCourse === 0 ? 'is-active' : '' ?>">
-                    <?= t('Barcha so‘zlar') ?> <small>(<?= count($words) ?>)</small>
+                    <?= t('Barça sözlar') ?> <small>(<?= count($words) ?>)</small>
                 </a>
                 <?php foreach ($courses as $c): ?>
                     <a href="/flashcards?course=<?= (int) $c['id'] ?>" class="pill-btn <?= $selectedCourse === (int) $c['id'] ? 'is-active' : '' ?>">
@@ -63,9 +63,9 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
         <?php if (empty($words)): ?>
             <div class="card empty-flashcards">
                 <?= mascot('sleeping', 100) ?>
-                <h3><?= t('Bu kursda hozircha so‘zlar mavjud emas') ?></h3>
-                <p><?= t('Boshqa mavzuni tanlang yoki yangi darslarni boshlang!') ?></p>
-                <a href="/flashcards" class="btn btn-primary"><?= t('Barcha so‘zlarni ko‘rish') ?></a>
+                <h3><?= t('Bu kursda hozirça sözlar mavjud emas') ?></h3>
+                <p><?= t('Boşqa mavzuni tanlang yoki yangi darslarni boşlang!') ?></p>
+                <a href="/flashcards" class="btn btn-primary"><?= t('Barça sözlarni köriş') ?></a>
             </div>
         <?php else: ?>
             <!-- Interactive Workout Section -->
@@ -83,12 +83,12 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
 
                 <!-- 3D Flip Card Container -->
                 <div class="fc-card-stage">
-                    <div class="fc-flip-card" id="flipCard" tabindex="0" role="button" aria-label="<?= t('Kartani aylantirish') ?>">
+                    <div class="fc-flip-card" id="flipCard" tabindex="0" role="button" aria-label="<?= t('Kartani aylantiriş') ?>">
                         <!-- FRONT SIDE -->
                         <div class="fc-card-face fc-card-front">
                             <div class="fc-face-header">
                                 <span class="fc-theme-badge" id="cardCourseTag">1-kurs</span>
-                                <span class="fc-side-label"><?= icon('rotate-cw', '', 14) ?> <?= t('O‘zbekcha') ?></span>
+                                <span class="fc-side-label"><?= icon('rotate-cw', '', 14) ?> <?= t('Özbekça') ?></span>
                             </div>
                             <div class="fc-face-body">
                                 <div class="fc-word-uz" id="frontWordUz">Assalomu alaykum</div>
@@ -96,20 +96,20 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
 
                                 <!-- Audio & Mic Action Buttons -->
                                 <div class="fc-audio-actions">
-                                    <button type="button" class="fc-audio-btn" id="fcListenBtn" title="<?= t('Talaffuzni tinglash') ?>">
+                                    <button type="button" class="fc-audio-btn" id="fcListenBtn" title="<?= t('Talaffuzni tinglaş') ?>">
                                         <?= icon('volume-2', '', 20) ?>
-                                        <span><?= t('Tinglash') ?></span>
+                                        <span><?= t('Tinglaş') ?></span>
                                     </button>
-                                    <button type="button" class="fc-mic-btn" id="fcMicBtn" title="<?= t('Mikrofon orqali talaffuzingizni tekshiring') ?>">
+                                    <button type="button" class="fc-mic-btn" id="fcMicBtn" title="<?= t('Mikrofon orqali talaffuzingizni tekşiring') ?>">
                                         <?= icon('mic', '', 20) ?>
-                                        <span><?= t('Talaffuzni tekshirish') ?></span>
+                                        <span><?= t('Talaffuzni tekşiriş') ?></span>
                                     </button>
                                 </div>
                                 <div class="fc-mic-feedback" id="fcMicFeedback" style="display:none"></div>
                             </div>
                             <div class="fc-face-footer">
                                 <span class="fc-hint-text">
-                                    <kbd>Space</kbd> <?= t('yoki kartani bosing — tarjimani ko‘rish') ?>
+                                    <kbd>Space</kbd> <?= t('yoki kartani bosing — tarjimani köriş') ?>
                                 </span>
                             </div>
                         </div>
@@ -118,21 +118,21 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
                         <div class="fc-card-face fc-card-back">
                             <div class="fc-face-header">
                                 <span class="fc-theme-badge back-tag"><?= icon('check', '', 14) ?> <?= t('Tarjimasi va Namunasi') ?></span>
-                                <span class="fc-side-label"><?= icon('rotate-cw', '', 14) ?> <?= t('Inglizcha') ?></span>
+                                <span class="fc-side-label"><?= icon('rotate-cw', '', 14) ?> <?= t('Inglizça') ?></span>
                             </div>
                             <div class="fc-face-body">
                                 <div class="fc-word-en" id="backWordEn">Hello / Peace be upon you</div>
                                 <div class="fc-example-box" id="backExampleBox">
                                     <span class="example-label"><?= t('Misol:') ?></span>
-                                    <p class="example-text" id="backExampleText">«Assalomu alaykum, ustoz! Bugungi dars boshlandimi?»</p>
+                                    <p class="example-text" id="backExampleText">«Assalomu alaykum, ustoz! Bugungi dars boşlandimi?»</p>
                                 </div>
                                 <div class="fc-lesson-source" id="backLessonSource">
-                                    <?= icon('book-open', '', 14) ?> <span id="backLessonTitle">1-dars: Salomlashish</span>
+                                    <?= icon('book-open', '', 14) ?> <span id="backLessonTitle">1-dars: Salomlaşiş</span>
                                 </div>
                             </div>
                             <div class="fc-face-footer">
                                 <span class="fc-hint-text">
-                                    <kbd>Space</kbd> <?= t('kartani orqaga qaytarish') ?>
+                                    <kbd>Space</kbd> <?= t('kartani orqaga qaytariş') ?>
                                 </span>
                             </div>
                         </div>
@@ -141,23 +141,23 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
 
                 <!-- Answer Action Controls -->
                 <div class="fc-controls-bar">
-                    <button type="button" class="fc-btn fc-btn-review" id="btnReview" title="<?= t('Chap strelka') ?> [←]">
+                    <button type="button" class="fc-btn fc-btn-review" id="btnReview" title="<?= t('Çap strelka') ?> [←]">
                         <span class="fc-btn-icon"><?= icon('rotate-cw', '', 20) ?></span>
                         <span class="fc-btn-label">
-                            <strong><?= t('Yana takrorlash') ?></strong>
+                            <strong><?= t('Yana takrorlaş') ?></strong>
                             <small><?= t('Tez orada qaytariladi') ?> [←]</small>
                         </span>
                     </button>
 
-                    <button type="button" class="fc-btn fc-btn-flip" id="btnFlipCenter" title="<?= t('Kartani aylantirish') ?> [Space]">
+                    <button type="button" class="fc-btn fc-btn-flip" id="btnFlipCenter" title="<?= t('Kartani aylantiriş') ?> [Space]">
                         <span class="fc-btn-icon"><?= icon('rotate-cw', '', 20) ?></span>
                         <span class="fc-btn-label">
-                            <strong><?= t('Aylantirish') ?></strong>
+                            <strong><?= t('Aylantiriş') ?></strong>
                             <small>[Space]</small>
                         </span>
                     </button>
 
-                    <button type="button" class="fc-btn fc-btn-mastered" id="btnMastered" title="<?= t('O‘ng strelka') ?> [→]">
+                    <button type="button" class="fc-btn fc-btn-mastered" id="btnMastered" title="<?= t('Öng strelka') ?> [→]">
                         <span class="fc-btn-icon"><?= icon('check-circle', '', 20) ?></span>
                         <span class="fc-btn-label">
                             <strong><?= t('Bilib oldim!') ?></strong>
@@ -168,8 +168,8 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
 
                 <!-- Keyboard Navigation Legend -->
                 <div class="fc-hotkeys-legend">
-                    <span><kbd>←</kbd> <?= t('Yana takrorlash') ?></span>
-                    <span><kbd>Space</kbd> <?= t('Aylantirish') ?></span>
+                    <span><kbd>←</kbd> <?= t('Yana takrorlaş') ?></span>
+                    <span><kbd>Space</kbd> <?= t('Aylantiriş') ?></span>
                     <span><kbd>→</kbd> <?= t('Bilib oldim (+2 XP)') ?></span>
                 </div>
             </div>
@@ -177,17 +177,17 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
             <!-- Completion Screen (hidden initially) -->
             <div class="flashcards-finished-card" id="flashcardsFinished" style="display: none;">
                 <?= mascot('celebrate', 130) ?>
-                <h2><?= t('Barakalla! Mashg‘ulot yakunlandi!') ?></h2>
-                <p><?= t('Siz ushbu bosqichdagi barcha so‘zlarni muvaffaqiyatli takrorlab chiqdingiz.') ?></p>
+                <h2><?= t('Barakalla! Maşğulot yakunlandi!') ?></h2>
+                <p><?= t('Siz uşbu bosqiçdagi barça sözlarni muvaffaqiyatli takrorlab çiqdingiz.') ?></p>
 
                 <div class="finished-stats-row">
                     <div class="fin-stat-box">
                         <span class="fin-stat-num" id="finMasteredNum">0</span>
-                        <span class="fin-stat-lbl"><?= t('O‘zlashtirilgan so‘zlar') ?></span>
+                        <span class="fin-stat-lbl"><?= t('Özlaştirilgan sözlar') ?></span>
                     </div>
                     <div class="fin-stat-box fin-highlight">
                         <span class="fin-stat-num" id="finXpNum">+0</span>
-                        <span class="fin-stat-lbl"><?= t('Qo‘shilgan XP ball') ?></span>
+                        <span class="fin-stat-lbl"><?= t('Qöşilgan XP ball') ?></span>
                     </div>
                     <div class="fin-stat-box">
                         <span class="fin-stat-num" id="finReviewNum">0</span>
@@ -197,15 +197,15 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
 
                 <div class="finished-actions">
                     <button type="button" class="btn btn-primary btn-lg" id="btnRestartWorkout">
-                        <?= icon('rotate-cw', '', 18) ?> <?= t('Qayta mashq qilish') ?>
+                        <?= icon('rotate-cw', '', 18) ?> <?= t('Qayta maşq qiliş') ?>
                     </button>
                     <?php if (!$currentUser): ?>
                         <a href="/register" class="btn btn-gold btn-lg">
-                            <?= icon('sparkles', '', 18) ?> <?= t('Ballarni saqlash — Ro‘yxatdan o‘tish') ?>
+                            <?= icon('sparkles', '', 18) ?> <?= t('Ballarni saqlaş — Röyxatdan ötiş') ?>
                         </a>
                     <?php else: ?>
                         <a href="/leaderboard" class="btn btn-gold btn-lg">
-                            <?= icon('trophy', '', 18) ?> <?= t('Reytingdagi o‘rningiz') ?>
+                            <?= icon('trophy', '', 18) ?> <?= t('Reytingdagi örningiz') ?>
                         </a>
                         <a href="/dashboard" class="btn btn-ghost btn-lg">
                             <?= icon('layers', '', 18) ?> <?= t('Mening sahifam') ?>
@@ -313,7 +313,7 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
         if (!SpeechRec) {
             fcMicFeedback.style.display = 'block';
             fcMicFeedback.className = 'fc-mic-feedback is-error';
-            fcMicFeedback.textContent = 'Brauzeringiz ovoz yozishni qo‘llab-quvvatlamaydi (Chrome tavsiya etiladi).';
+            fcMicFeedback.textContent = 'Brauzeringiz ovoz yozişni qöllab-quvvatlamaydi (Chrome tavsiya etiladi).';
             return;
         }
 
@@ -328,7 +328,7 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
 
         fcMicFeedback.style.display = 'block';
         fcMicFeedback.className = 'fc-mic-feedback is-listening';
-        fcMicFeedback.textContent = 'Tinglayapman... So‘zni aniq talaffuz qiling!';
+        fcMicFeedback.textContent = 'Tinglayapman... Sözni aniq talaffuz qiling!';
         fcMicBtn.classList.add('is-active');
 
         recognition.onresult = (evt) => {
@@ -349,14 +349,14 @@ $wordListJson = json_encode(array_values(array_map(function ($w) {
 
             if (matched) {
                 fcMicFeedback.className = 'fc-mic-feedback is-success';
-                fcMicFeedback.textContent = 'Ajoyib! Talaffuz to‘g‘ri: «' + heard + '»';
+                fcMicFeedback.textContent = 'Ajoyib! Talaffuz töğri: «' + heard + '»';
                 // Automatically count as mastered after short pause
                 setTimeout(() => {
                     handleMastered();
                 }, 1200);
             } else {
                 fcMicFeedback.className = 'fc-mic-feedback is-warning';
-                fcMicFeedback.textContent = 'Tinglandi: «' + heard + '». Qayta urinib ko‘ring!';
+                fcMicFeedback.textContent = 'Tinglandi: «' + heard + '». Qayta urinib köring!';
             }
         };
 

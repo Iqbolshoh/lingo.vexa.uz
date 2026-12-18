@@ -7,20 +7,20 @@ $user = auth_user();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($title ?? 'LingoUz') ?></title>
-    <meta name="description" content="<?= t('O‘zbek tilini o‘rganmoqchi bo‘lgan hamma uchun — bolalar, kattalar va sayyohlar. Ovozli lug‘at, mashqlar, madaniyat va jonli darslar. Learn Uzbek online.') ?>">
+    <meta name="description" content="<?= t('Özbek tilini örganmoqçi bölgan hamma uçun — bolalar, kattalar va sayyohlar. Ovozli luğat, maşqlar, madaniyat va jonli darslar. Learn Uzbek online.') ?>">
 
     <!-- Open Graph (OG) & Social Card Metadata -->
     <meta property="og:site_name" content="LingoUz">
-    <meta property="og:title" content="<?= e($ogTitle ?? ($title ?? 'LingoUz — O‘zbek Tilini O‘rganing')) ?>">
-    <meta property="og:description" content="<?= e($ogDescription ?? t('O‘zbek tilini interaktiv, qiziqarli va professional tarzda o‘rganish platformasi.')) ?>">
+    <meta property="og:title" content="<?= e($ogTitle ?? ($title ?? 'LingoUz — Özbek Tilini Örganing')) ?>">
+    <meta property="og:description" content="<?= e($ogDescription ?? t('Özbek tilini interaktiv, qiziqarli va professional tarzda örganiş platformasi.')) ?>">
     <meta property="og:image" content="<?= e($ogImage ?? 'https://lingo.vexa.uz/og/default.png') ?>">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:url" content="<?= e($ogUrl ?? 'https://lingo.vexa.uz') ?>">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= e($ogTitle ?? ($title ?? 'LingoUz — O‘zbek Tilini O‘rganing')) ?>">
-    <meta name="twitter:description" content="<?= e($ogDescription ?? t('O‘zbek tilini interaktiv, qiziqarli va professional tarzda o‘rganish platformasi.')) ?>">
+    <meta name="twitter:title" content="<?= e($ogTitle ?? ($title ?? 'LingoUz — Özbek Tilini Örganing')) ?>">
+    <meta name="twitter:description" content="<?= e($ogDescription ?? t('Özbek tilini interaktiv, qiziqarli va professional tarzda örganiş platformasi.')) ?>">
     <meta name="twitter:image" content="<?= e($ogImage ?? 'https://lingo.vexa.uz/og/default.png') ?>">
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=<?= LINGO_ASSET_VERSION ?>">
@@ -71,7 +71,7 @@ $user = auth_user();
                     <a href="/flashcards" class="<?= is_nav_active('/flashcards') ? 'is-active' : '' ?>"><?= icon('layers', '', 15) ?> <span><?= t('Flashcards') ?></span></a>
                     <a href="/stories" class="<?= is_nav_active('/stories') ? 'is-active' : '' ?>"><?= icon('book-open', '', 15) ?> <span><?= t('Ertaklar') ?></span></a>
                     <a href="/leaderboard" class="<?= is_nav_active('/leaderboard') ? 'is-active' : '' ?>"><?= icon('trophy', '', 15) ?> <span><?= t('Reyting') ?></span></a>
-                    <a href="/parent-tips" class="<?= is_nav_active('/parent-tips') ? 'is-active' : '' ?>"><?= icon('users', '', 15) ?> <span><?= t('Qo‘llanma') ?></span></a>
+                    <a href="/parent-tips" class="<?= is_nav_active('/parent-tips') ? 'is-active' : '' ?>"><?= icon('users', '', 15) ?> <span><?= t('Qöllanma') ?></span></a>
                 <?php endif; ?>
             </nav>
 
@@ -79,15 +79,15 @@ $user = auth_user();
             <div class="header-actions">
                 <!-- Utility tools: Sound, Language & PWA -->
                 <div class="header-tools">
-                    <button class="sound-toggle-btn" id="soundToggleBtn" type="button" title="<?= t('Ovoz effektlarini yoqish/o‘chirish') ?>" aria-label="<?= t('Ovoz effektlari') ?>">
+                    <button class="sound-toggle-btn" id="soundToggleBtn" type="button" title="<?= t('Ovoz effektlarini yoqiş/öçiriş') ?>" aria-label="<?= t('Ovoz effektlari') ?>">
                         <span class="sound-icon-on"><?= icon('volume-2', 'ui-ico', 18) ?></span>
                         <span class="sound-icon-off" style="display:none"><?= icon('volume-x', 'ui-ico', 18) ?></span>
                     </button>
                     <div class="lang-switch" role="group" aria-label="Language">
                         <?php foreach (LOCALES as $code => $name): ?><a href="<?= e(lang_url($code)) ?>" class="<?= locale() === $code ? 'is-active' : '' ?>" hreflang="<?= $code ?>" title="<?= $name ?>"><?= strtoupper($code) ?></a><?php endforeach; ?>
                     </div>
-                    <button class="pwa-install-pill" id="pwaHeaderInstallBtn" type="button" title="<?= t('LingoUz mobil ilovasini yuklash') ?>">
-                        <span class="pwa-pill-icon"><?= icon('download', 'ui-ico', 15) ?></span> <span class="pwa-pill-text"><?= t('Yuklash') ?></span>
+                    <button class="pwa-install-pill" id="pwaHeaderInstallBtn" type="button" title="<?= t('LingoUz mobil ilovasini yuklaş') ?>">
+                        <span class="pwa-pill-icon"><?= icon('download', 'ui-ico', 15) ?></span> <span class="pwa-pill-text"><?= t('Yuklaş') ?></span>
                     </button>
                 </div>
 
@@ -98,7 +98,7 @@ $user = auth_user();
                     <?php if ($user): ?>
                         <div class="user-chip desktop-only">
                             <?php if (is_staff()): ?>
-                                <a href="/admin" class="btn-chip-admin <?= is_nav_active('/admin') ? 'is-active' : '' ?>" title="<?= t('Admin Boshqaruv Markazi') ?>">
+                                <a href="/admin" class="btn-chip-admin <?= is_nav_active('/admin') ? 'is-active' : '' ?>" title="<?= t('Admin Boşqaruv Markazi') ?>">
                                     <?= icon('shield-check', '', 14) ?> <span>Admin</span>
                                 </a>
                             <?php endif; ?>
@@ -108,21 +108,21 @@ $user = auth_user();
                             </a>
                             <form action="/logout" method="POST" class="inline-form">
                                 <?= lingo_csrf_field() ?>
-                                <button type="submit" class="btn-header-logout" title="<?= t('Tizimdan chiqish') ?>">
-                                    <?= icon('log-out', '', 13) ?> <span><?= t('Chiqish') ?></span>
+                                <button type="submit" class="btn-header-logout" title="<?= t('Tizimdan çiqiş') ?>">
+                                    <?= icon('log-out', '', 13) ?> <span><?= t('Çiqiş') ?></span>
                                 </button>
                             </form>
                         </div>
                     <?php else: ?>
                         <div class="auth-buttons desktop-only">
-                            <a href="/login" class="btn-login-link"><?= t('Kirish') ?></a>
-                            <a href="/register" class="btn-register-cta"><?= t('Ro‘yxatdan o‘tish') ?></a>
+                            <a href="/login" class="btn-login-link"><?= t('Kiriş') ?></a>
+                            <a href="/register" class="btn-register-cta"><?= t('Röyxatdan ötiş') ?></a>
                         </div>
                     <?php endif; ?>
                 </div>
 
                 <!-- Responsive Menu Toggle Button -->
-                <button class="menu-toggle" id="menuToggle" aria-label="<?= t('Menyuni ochish') ?>" type="button">
+                <button class="menu-toggle" id="menuToggle" aria-label="<?= t('Menyuni oçiş') ?>" type="button">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="3" y1="12" x2="21" y2="12"></line>
                         <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -144,9 +144,9 @@ $user = auth_user();
         </div>
         <div class="app-banner-right">
             <button type="button" class="btn-app-banner-install" id="pwaBannerInstallBtn">
-                <?= icon('download', '', 13) ?> <span><?= t('Yuklash') ?></span>
+                <?= icon('download', '', 13) ?> <span><?= t('Yuklaş') ?></span>
             </button>
-            <button type="button" class="btn-app-banner-close" id="pwaBannerClose" aria-label="<?= t('Yopish') ?>" title="<?= t('Yopish') ?>">&times;</button>
+            <button type="button" class="btn-app-banner-close" id="pwaBannerClose" aria-label="<?= t('Yopiş') ?>" title="<?= t('Yopiş') ?>">&times;</button>
         </div>
     </div>
 
@@ -162,7 +162,7 @@ $user = auth_user();
                     <div class="brand-name" style="font-size:20px;">Lingo<span class="highlight">Uz</span></div>
                 </div>
             </div>
-            <button class="drawer-close-btn" id="drawerClose" type="button" aria-label="<?= t('Yopish') ?>">
+            <button class="drawer-close-btn" id="drawerClose" type="button" aria-label="<?= t('Yopiş') ?>">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
         </div>
@@ -175,14 +175,14 @@ $user = auth_user();
                 </div>
                 <div class="drawer-user-details">
                     <div class="drawer-user-name"><?= e($user['display_name']) ?></div>
-                    <div class="drawer-user-role"><?= $user['role'] === 'viewer' ? t('Demo (faqat ko‘rish)') : ($user['role'] === 'admin' ? t('Administrator') : t('O‘quvchi')) ?> • <a href="/profile"><?= t('Sozlamalar') ?></a></div>
+                    <div class="drawer-user-role"><?= $user['role'] === 'viewer' ? t('Demo (faqat köriş)') : ($user['role'] === 'admin' ? t('Administrator') : t('Öquvçi')) ?> • <a href="/profile"><?= t('Sozlamalar') ?></a></div>
                 </div>
             </div>
         <?php endif; ?>
 
         <div class="drawer-nav-list">
             <?php if ($user): ?>
-                <div class="drawer-section-label"><?= t('O‘quv Xonasi') ?></div>
+                <div class="drawer-section-label"><?= t('Öquv Xonasi') ?></div>
                 <a href="/dashboard" class="drawer-link <?= is_nav_active('/dashboard') ? 'active' : '' ?>">
                     <span class="drawer-icon"><?= icon('layers', '', 18) ?></span>
                     <span><?= t('Mening sahifam') ?></span>
@@ -210,7 +210,7 @@ $user = auth_user();
                 <?php if (is_staff()): ?>
                     <a href="/admin" class="drawer-link admin-link <?= is_nav_active('/admin') ? 'active' : '' ?>">
                         <span class="drawer-icon"><?= icon('shield-check', '', 18) ?></span>
-                        <span><?= t('Admin Boshqaruv Markazi') ?></span>
+                        <span><?= t('Admin Boşqaruv Markazi') ?></span>
                     </a>
                 <?php endif; ?>
                 <a href="/profile" class="drawer-link <?= is_nav_active('/profile') ? 'active' : '' ?>">
@@ -221,17 +221,17 @@ $user = auth_user();
                 <div class="drawer-section-label" style="margin-top:16px;"><?= t('Akademiya') ?></div>
                 <a href="/" class="drawer-link <?= is_nav_active('/') ? 'active' : '' ?>">
                     <span class="drawer-icon"><?= icon('registon', '', 18) ?></span>
-                    <span><?= t('Bosh sahifa') ?></span>
+                    <span><?= t('Boş sahifa') ?></span>
                 </a>
                 <a href="/parent-tips" class="drawer-link <?= is_nav_active('/parent-tips') ? 'active' : '' ?>">
                     <span class="drawer-icon"><?= icon('book-open', '', 18) ?></span>
-                    <span><?= t('Ota-onalar Qo‘llanmasi') ?></span>
+                    <span><?= t('Ota-onalar Qöllanmasi') ?></span>
                 </a>
             <?php else: ?>
                 <div class="drawer-section-label"><?= t('Menyu') ?></div>
                 <a href="/" class="drawer-link <?= is_nav_active('/') ? 'active' : '' ?>">
                     <span class="drawer-icon"><?= icon('registon', '', 18) ?></span>
-                    <span><?= t('Bosh sahifa') ?></span>
+                    <span><?= t('Boş sahifa') ?></span>
                 </a>
                 <a href="/leaderboard" class="drawer-link <?= is_nav_active('/leaderboard') ? 'active' : '' ?>">
                     <span class="drawer-icon"><?= icon('trophy', '', 18) ?></span>
@@ -255,18 +255,18 @@ $user = auth_user();
                 </a>
                 <a href="/parent-tips" class="drawer-link <?= is_nav_active('/parent-tips') ? 'active' : '' ?>">
                     <span class="drawer-icon"><?= icon('users', '', 18) ?></span>
-                    <span><?= t('Ota-onalar Qo‘llanmasi') ?></span>
+                    <span><?= t('Ota-onalar Qöllanmasi') ?></span>
                 </a>
                 <a href="/register" class="drawer-link highlight-link <?= is_nav_active('/register') ? 'active' : '' ?>">
                     <span class="drawer-icon"><?= icon('arrow-right', '', 18) ?></span>
-                    <span><?= t('Ro‘yxatdan o‘tish') ?></span>
+                    <span><?= t('Röyxatdan ötiş') ?></span>
                 </a>
             <?php endif; ?>
 
             <!-- PWA Install Button inside Drawer -->
             <div class="drawer-pwa-wrap" id="drawerPwaWrap" style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08);">
                 <button type="button" class="btn btn-primary btn-block pwa-drawer-install-btn" id="pwaDrawerBtn">
-                    <?= icon('download', 'ui-ico', 16) ?> <?= t('LingoUz ilovasini yuklash (PWA)') ?>
+                    <?= icon('download', 'ui-ico', 16) ?> <?= t('LingoUz ilovasini yuklaş (PWA)') ?>
                 </button>
             </div>
         </div>
@@ -275,12 +275,12 @@ $user = auth_user();
             <?php if ($user): ?>
                 <form action="/logout" method="POST">
                     <?= lingo_csrf_field() ?>
-                    <button type="submit" class="btn btn-danger btn-block"><?= icon('log-out', '', 16) ?> <?= t('Tizimdan chiqish') ?></button>
+                    <button type="submit" class="btn btn-danger btn-block"><?= icon('log-out', '', 16) ?> <?= t('Tizimdan çiqiş') ?></button>
                 </form>
             <?php else: ?>
                 <div class="drawer-auth-buttons">
-                    <a href="/login" class="btn btn-outline btn-block"><?= t('Kirish') ?></a>
-                    <a href="/register" class="btn btn-primary btn-block"><?= t('Ro‘yxatdan o‘tish') ?></a>
+                    <a href="/login" class="btn btn-outline btn-block"><?= t('Kiriş') ?></a>
+                    <a href="/register" class="btn btn-primary btn-block"><?= t('Röyxatdan ötiş') ?></a>
                 </div>
             <?php endif; ?>
         </div>
@@ -292,13 +292,13 @@ $user = auth_user();
         <div class="pwa-guide-header">
             <div class="pwa-guide-title-box">
                 <span class="pwa-guide-icon"><?= icon('smartphone', 'ui-ico', 28) ?></span>
-                <h3 class="pwa-guide-title" id="pwaModalTitle"><?= t('LingoUz ilovasini o‘rnatish') ?></h3>
+                <h3 class="pwa-guide-title" id="pwaModalTitle"><?= t('LingoUz ilovasini örnatiş') ?></h3>
             </div>
-            <button class="pwa-guide-close" id="pwaGuideClose" type="button" aria-label="<?= t('Yopish') ?>">&times;</button>
+            <button class="pwa-guide-close" id="pwaGuideClose" type="button" aria-label="<?= t('Yopiş') ?>">&times;</button>
         </div>
         <div class="pwa-guide-body" id="pwaGuideBody"></div>
         <div class="pwa-guide-footer">
-            <button type="button" class="btn btn-primary btn-block" id="pwaGuideOkBtn"><?= t('Tushunarli') ?></button>
+            <button type="button" class="btn btn-primary btn-block" id="pwaGuideOkBtn"><?= t('Tuşunarli') ?></button>
         </div>
     </div>
 
@@ -337,36 +337,36 @@ $user = auth_user();
                     <span class="brand-name">Lingo<span class="highlight">Uz</span></span>
                 </a>
                 <p class="footer-desc">
-                    <?= t('O‘zbek tilini o‘rganmoqchi bo‘lgan hamma uchun zamonaviy, interaktiv onlayn ta’lim platformasi.') ?>
+                    <?= t('Özbek tilini örganmoqçi bölgan hamma uçun zamonaviy, interaktiv onlayn ta’lim platformasi.') ?>
                 </p>
             </div>
 
             <div class="footer-col">
                 <h4><?= t('Tezkor sahifalar') ?></h4>
                 <ul>
-                    <li><a href="/"><?= t('Bosh sahifa') ?></a></li>
+                    <li><a href="/"><?= t('Boş sahifa') ?></a></li>
                     <li><a href="/#metodika"><?= t('Ta’lim metodikasi') ?></a></li>
                     <li><a href="/#darslar"><?= t('Kurslar va darslar') ?></a></li>
-                    <li><a href="/#madaniyat"><?= t('Madaniyat burchagi') ?></a></li>
-                    <li><a href="/register"><?= t('Ro‘yxatdan o‘tish') ?></a></li>
+                    <li><a href="/#madaniyat"><?= t('Madaniyat burçagi') ?></a></li>
+                    <li><a href="/register"><?= t('Röyxatdan ötiş') ?></a></li>
                     <li><a href="/live">Zoom Speaking Room</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
-                <h4><?= t('Qo‘llanma va Qoidalar') ?></h4>
+                <h4><?= t('Qöllanma va Qoidalar') ?></h4>
                 <ul>
-                    <li><a href="/parent-tips"><?= t('Samarali o‘rganish qo‘llanmasi') ?></a></li>
+                    <li><a href="/parent-tips"><?= t('Samarali örganiş qöllanmasi') ?></a></li>
                     <li><a href="/privacy"><?= t('Maxfiylik siyosati') ?></a></li>
-                    <li><a href="/#faq"><?= t('Ko‘p beriladigan savollar') ?></a></li>
-                    <li><a href="/login"><?= t('Tizimga kirish') ?></a></li>
+                    <li><a href="/#faq"><?= t('Köp beriladigan savollar') ?></a></li>
+                    <li><a href="/login"><?= t('Tizimga kiriş') ?></a></li>
                 </ul>
             </div>
         </div>
 
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
-                <p><?= t('© 2026 LingoUz. Barcha huquqlar himoyalangan.') ?></p>
+                <p><?= t('© 2026 LingoUz. Barça huquqlar himoyalangan.') ?></p>
             </div>
         </div>
     </footer>
@@ -442,7 +442,7 @@ $user = auth_user();
         const isEn = document.documentElement.lang === 'en';
 
         if (isIOS) {
-            if (title) title.textContent = isEn ? 'Install LingoUz App (iPhone / iPad)' : 'LingoUz ilovasini o‘rnatish (iPhone / iPad)';
+            if (title) title.textContent = isEn ? 'Install LingoUz App (iPhone / iPad)' : 'LingoUz ilovasini örnatiş (iPhone / iPad)';
             body.innerHTML = isEn ? `
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">1</span>
@@ -462,41 +462,41 @@ $user = auth_user();
             ` : `
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">1</span>
-                    <span class="pwa-step-text">Safari brauzerining pastki panelidagi <strong>Ulashish ("Share")</strong> tugmasini bosing: <span class="pwa-step-badge"><?= icon('share', 'ui-ico', 14) ?></span></span>
+                    <span class="pwa-step-text">Safari brauzerining pastki panelidagi <strong>Ulaşiş ("Share")</strong> tugmasini bosing: <span class="pwa-step-badge"><?= icon('share', 'ui-ico', 14) ?></span></span>
                 </div>
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">2</span>
-                    <span class="pwa-step-text">Menyuni pastga surib, <strong>"Bosh ekranga qo‘shish" (Add to Home Screen)</strong> tugmasini bosing: <span class="pwa-step-badge"><?= icon('plus-square', 'ui-ico', 14) ?></span></span>
+                    <span class="pwa-step-text">Menyuni pastga surib, <strong>"Boş ekranga qöşiş" (Add to Home Screen)</strong> tugmasini bosing: <span class="pwa-step-badge"><?= icon('plus-square', 'ui-ico', 14) ?></span></span>
                 </div>
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">3</span>
-                    <span class="pwa-step-text">Yuqori o‘ng burchakdagi <strong>"Qo‘shish" (Add)</strong> tugmasini bosing.</span>
+                    <span class="pwa-step-text">Yuqori öng burçakdagi <strong>"Qöşiş" (Add)</strong> tugmasini bosing.</span>
                 </div>
                 <div class="pwa-guide-note">
-                    <?= icon('sparkles', 'ui-ico', 16) ?> LingoUz belgisi telefoningiz bosh ekranida paydo bo‘ladi va internet sekin bo‘lganda ham tez ishlaydi!
+                    <?= icon('sparkles', 'ui-ico', 16) ?> LingoUz belgisi telefoningiz boş ekranida paydo böladi va internet sekin bölganda ham tez işlaydi!
                 </div>
             `;
         } else {
-            if (title) title.textContent = isEn ? 'Install LingoUz App' : 'LingoUz mobil ilovasini o‘rnatish';
+            if (title) title.textContent = isEn ? 'Install LingoUz App' : 'LingoUz mobil ilovasini örnatiş';
             let inAppWarning = '';
             if (isInApp) {
                 inAppWarning = isEn
                     ? '<div class="pwa-guide-note" style="margin-top:0;margin-bottom:12px;">' + <?= json_encode(icon('alert-triangle', 'ui-ico', 16)) ?> + ' Opened inside an in-app browser. Tap the <strong>3 dots (⋮)</strong> at the top right and select <strong>"Open in Chrome / Browser"</strong> first.</div>'
-                    : '<div class="pwa-guide-note" style="margin-top:0;margin-bottom:12px;">' + <?= json_encode(icon('alert-triangle', 'ui-ico', 16)) ?> + ' Ilova ichida ochilgan. Avval yuqori o‘ngdagi <strong>3 nuqta (⋮)</strong> ni bosib, <strong>"Brauzerda ochish" (Open in Chrome)</strong> ni tanlang.</div>';
+                    : '<div class="pwa-guide-note" style="margin-top:0;margin-bottom:12px;">' + <?= json_encode(icon('alert-triangle', 'ui-ico', 16)) ?> + ' Ilova içida oçilgan. Avval yuqori öngdagi <strong>3 nuqta (⋮)</strong> ni bosib, <strong>"Brauzerda oçiş" (Open in Chrome)</strong> ni tanlang.</div>';
             }
             body.innerHTML = `
                 ${inAppWarning}
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">1</span>
-                    <span class="pwa-step-text">${isEn ? 'Tap the <strong>3 dots (⋮)</strong> menu in your browser at the top right.' : 'Brauzeringizning (Chrome) yuqori o‘ng burchagidagi <strong>3 nuqta (⋮)</strong> menyusini bosing.'}</span>
+                    <span class="pwa-step-text">${isEn ? 'Tap the <strong>3 dots (⋮)</strong> menu in your browser at the top right.' : 'Brauzeringizning (Chrome) yuqori öng burçagidagi <strong>3 nuqta (⋮)</strong> menyusini bosing.'}</span>
                 </div>
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">2</span>
-                    <span class="pwa-step-text">${isEn ? 'Choose <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.' : 'Menyudan <strong>"Ilovani o‘rnatish" (Установить приложение)</strong> yoki <strong>"Bosh ekranga qo‘shish"</strong> ni tanlang.'}</span>
+                    <span class="pwa-step-text">${isEn ? 'Choose <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.' : 'Menyudan <strong>"Ilovani örnatiş" (Установить приложение)</strong> yoki <strong>"Boş ekranga qöşiş"</strong> ni tanlang.'}</span>
                 </div>
                 <div class="pwa-step-item">
                     <span class="pwa-step-num">3</span>
-                    <span class="pwa-step-text">${isEn ? 'Confirm the prompt by tapping <strong>Install</strong>.' : 'Tasdiqlash oynasida <strong>O‘rnatish</strong> tugmasini bosing.'}</span>
+                    <span class="pwa-step-text">${isEn ? 'Confirm the prompt by tapping <strong>Install</strong>.' : 'Tasdiqlaş oynasida <strong>Örnatiş</strong> tugmasini bosing.'}</span>
                 </div>
             `;
         }

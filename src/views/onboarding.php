@@ -3,12 +3,12 @@ $selfLevel = $user['self_level'] ?: 'none';
 $goal = (int) ($user['daily_goal_xp'] ?: 50);
 $track = user_track($user);
 $steps = [
-    [t('Siz kimsiz?'), t('Shunga qarab sizga mos o‘quv yo‘lini tanlayman.'), 'welcome'],
-    [t('Nima uchun o‘zbek tilini o‘rganmoqchisiz?'), t('Bir nechtasini tanlashingiz mumkin. Shunga qarab darslarni moslayman!'), 'welcome'],
-    [t('Qayerlarga borishni orzu qilasiz?'), t('O‘zbekistonda har bir shahar — alohida ertak.'), 'thinking'],
-    [t('Nimalarga qiziqasiz?'), t('Qiziqishlaringizga mos so‘z va hikoyalar tanlayman.'), 'learning'],
-    [t('O‘zbek tilini qay darajada bilasiz?'), t('Rostini ayting — kerak bo‘lsa, qisqa test bilan tekshiramiz.'), 'thinking'],
-    [t('Kuniga qancha vaqt ajratasiz?'), t('Har kuni oz-ozdan — eng to‘g‘ri yo‘l. Keyin o‘zgartirsa bo‘ladi.'), 'encourage'],
+    [t('Siz kimsiz?'), t('Şunga qarab sizga mos öquv yölini tanlayman.'), 'welcome'],
+    [t('Nima uçun özbek tilini örganmoqçisiz?'), t('Bir neçtasini tanlaşingiz mumkin. Şunga qarab darslarni moslayman!'), 'welcome'],
+    [t('Qayerlarga borişni orzu qilasiz?'), t('Özbekistonda har bir şahar — alohida ertak.'), 'thinking'],
+    [t('Nimalarga qiziqasiz?'), t('Qiziqişlaringizga mos söz va hikoyalar tanlayman.'), 'learning'],
+    [t('Özbek tilini qay darajada bilasiz?'), t('Rostini ayting — kerak bölsa, qisqa test bilan tekşiramiz.'), 'thinking'],
+    [t('Kuniga qança vaqt ajratasiz?'), t('Har kuni oz-ozdan — eng töğri yöl. Keyin özgartirsa böladi.'), 'encourage'],
 ];
 ?>
 <link rel="stylesheet" href="/assets/pages-learn.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-learn.css') ?>">
@@ -79,7 +79,7 @@ $steps = [
             <div class="ex-foot">
                 <button type="button" class="btn btn-ghost" data-act="prev"><?= icon('arrow-left', '', 16) ?> <?= t('Orqaga') ?></button>
                 <button type="submit" form="skipForm" class="btn-link-muted"><?= t('Keyinroq') ?></button>
-                <button type="button" class="btn btn-check" data-act="next"><?= t('Davom etish') ?> <?= icon('arrow-right', '', 16) ?></button>
+                <button type="button" class="btn btn-check" data-act="next"><?= t('Davom etiş') ?> <?= icon('arrow-right', '', 16) ?></button>
                 <button type="submit" class="btn btn-check" data-act="submit" hidden><?= icon('check-circle', '', 18) ?> <?= t('Tayyor!') ?></button>
             </div>
         </form>

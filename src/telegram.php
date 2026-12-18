@@ -150,25 +150,10 @@ function telegram_answer_callback(string $callbackQueryId, string $text = '', bo
 {
     $params = [
         'callback_query_id' => $callbackQueryId,
-        'text' => to_new_latin($text),
+        'text' => $text,
         'show_alert' => $showAlert,
     ];
     return telegram_api('answerCallbackQuery', $params);
-}
-
-/** Button labels of a reply/inline keyboard in the new Latin alphabet (callback data stays). */
-function telegram_new_latin_markup(array $markup): array
-{
-    foreach (['keyboard', 'inline_keyboard'] as $kind) {
-        foreach ($markup[$kind] ?? [] as $r => $row) {
-            foreach ($row as $c => $button) {
-                if (is_array($button) && isset($button['text'])) {
-                    $markup[$kind][$r][$c]['text'] = to_new_latin((string) $button['text']);
-                }
-            }
-        }
-    }
-    return $markup;
 }
 
 /**
@@ -183,7 +168,7 @@ function telegram_send_message(
     ?int $messageThreadId = null,
     ?int $replyToMessageId = null
 ): ?array {
-    $formattedText = $lang === 'uz' ? to_new_latin($text) : $text;
+    $formattedText = $text;   // written in the new alphabet at the source (owner 12-18)
     $params = [
         'chat_id' => $chatId,
         'text' => $formattedText,
@@ -200,7 +185,7 @@ function telegram_send_message(
         ];
     }
     if ($replyMarkup !== null) {
-        $params['reply_markup'] = $lang === 'uz' ? telegram_new_latin_markup($replyMarkup) : $replyMarkup;
+        $params['reply_markup'] = $replyMarkup;
     }
     return telegram_api('sendMessage', $params);
 }
@@ -214,7 +199,7 @@ function telegram_send_photo(
     string $lang = 'uz',
     ?int $messageThreadId = null
 ): ?array {
-    $formattedCaption = $lang === 'uz' ? to_new_latin($caption) : $caption;
+    $formattedCaption = $caption;
     $params = [
         'chat_id' => $chatId,
         'caption' => $formattedCaption,
@@ -227,13 +212,13 @@ function telegram_send_photo(
     if (file_exists($photoPathOrUrl)) {
         $params['photo'] = new CURLFile($photoPathOrUrl);
         if ($replyMarkup !== null) {
-            $params['reply_markup'] = is_string($replyMarkup) ? $replyMarkup : json_encode($lang === 'uz' ? telegram_new_latin_markup($replyMarkup) : $replyMarkup, JSON_UNESCAPED_UNICODE);
+            $params['reply_markup'] = is_string($replyMarkup) ? $replyMarkup : json_encode($replyMarkup, JSON_UNESCAPED_UNICODE);
         }
         return telegram_api('sendPhoto', $params, true);
     } else {
         $params['photo'] = $photoPathOrUrl;
         if ($replyMarkup !== null) {
-            $params['reply_markup'] = is_array($replyMarkup) ? ($lang === 'uz' ? telegram_new_latin_markup($replyMarkup) : $replyMarkup) : json_decode($replyMarkup, true);
+            $params['reply_markup'] = is_array($replyMarkup) ? ($replyMarkup) : json_decode($replyMarkup, true);
         }
         return telegram_api('sendPhoto', $params, false);
     }
@@ -244,8 +229,8 @@ function telegram_send_photo(
  */
 function telegram_send_poll(string|int $chatId, string $question, array $options, int $correctOptionId, string $explanation = '', string $lang = 'uz'): ?array
 {
-    $formattedQuestion = $lang === 'uz' ? to_new_latin($question) : $question;
-    $formattedOptions = array_map(fn ($opt) => $lang === 'uz' ? to_new_latin((string) $opt) : (string) $opt, array_values($options));
+    $formattedQuestion = $question;
+    $formattedOptions = array_map(fn ($opt) => (string) $opt, array_values($options));
 
     $params = [
         'chat_id' => $chatId,
@@ -256,7 +241,7 @@ function telegram_send_poll(string|int $chatId, string $question, array $options
         'is_anonymous' => false,
     ];
     if ($explanation !== '') {
-        $formattedExplanation = $lang === 'uz' ? to_new_latin($explanation) : $explanation;
+        $formattedExplanation = $explanation;
         $params['explanation'] = mb_substr($formattedExplanation, 0, 200);
         $params['explanation_parse_mode'] = 'HTML';
     }
@@ -298,10 +283,10 @@ function telegram_main_keyboard(string $lang = 'uz'): array
 
     return [
         'keyboard' => [
-            [['text' => '📖 Bugungi so‘z'], ['text' => '🎯 Mini-test']],
+            [['text' => '📖 Bugungi söz'], ['text' => '🎯 Mini-test']],
             [['text' => '🔥 Streak holati'], ['text' => '📊 Mening hisobim']],
             [['text' => '📚 Ovozli ertaklar'], ['text' => '🎓 Diplom & Sertifikat']],
-            [['text' => '🌐 Tilni almashtirish'], ['text' => '🚀 LingoUz platformasi']]
+            [['text' => '🌐 Tilni almaştiriş'], ['text' => '🚀 LingoUz platformasi']]
         ],
         'resize_keyboard' => true,
         'is_persistent' => true,
@@ -424,8 +409,8 @@ function handle_telegram_webhook(array $update): void
                 $msg = "✅ <b>Language successfully updated to English!</b>\n\nNow all daily words, quizzes, and streak reminders will be sent with English guides.";
                 telegram_send_message($chatId, $msg, telegram_main_keyboard('en'), 'HTML', 'en');
             } else {
-                telegram_answer_callback($cbId, "Til o‘zbekchaga o‘rnatildi! 🇺🇿");
-                $msg = "✅ <b>Til muvaffaqiyatli O‘zbekchaga o‘rnatildi! 🇺🇿</b>\n\nEndi barcha xabarlar, kunlik so‘zlar va viktorinalar o‘zbek tilida keladi.";
+                telegram_answer_callback($cbId, "Til özbekçaga örnatildi! 🇺🇿");
+                $msg = "✅ <b>Til muvaffaqiyatli Özbekçaga örnatildi! 🇺🇿</b>\n\nEndi barça xabarlar, kunlik sözlar va viktorinalar özbek tilida keladi.";
                 telegram_send_message($chatId, $msg, telegram_main_keyboard('uz'), 'HTML', 'uz');
             }
             return;
@@ -455,8 +440,8 @@ function handle_telegram_webhook(array $update): void
     }
 
     $chatId = $chat['id'] ?? null;
-    // Buttons show the new Latin letters; match what comes back in the stored spelling.
-    $text = to_std_latin(trim((string) ($message['text'] ?? '')));
+    // Buttons are written in the new alphabet; a typed old spelling ("so'z") is read the same way.
+    $text = to_new_latin(trim((string) ($message['text'] ?? '')));
 
     if (!$chatId) {
         return;
@@ -531,13 +516,13 @@ function handle_telegram_webhook(array $update): void
                 $caption = "Assalomu alaykum, <b>" . e($targetUser['display_name']) . "</b>! 🎉\n\n" .
                     "Tabriklaymiz, sizning LingoUz hisobingiz botga muvaffaqiyatli ulandi!\n\n";
                 if ($isFirstLink) {
-                    $caption .= "🎁 <b>Sovg‘a:</b> Hisobingizga <b>+20 XP</b> va <b>5 ta tanga</b> taqdim etildi!\n\n";
+                    $caption .= "🎁 <b>Sovğa:</b> Hisobingizga <b>+20 XP</b> va <b>5 ta tanga</b> taqdim etildi!\n\n";
                 }
                 $caption .= "Endi siz:\n" .
-                    "• Har kuni 1 ta yangi o‘zbekcha so‘z kartochkasi\n" .
+                    "• Har kuni 1 ta yangi özbekça söz kartoçkasi\n" .
                     "• Qiziqarli mini-viktorinalar\n" .
-                    "• Streakingiz (ketma-ketlik) uzilib qolmasligi uchun eslatmalarni olasiz.\n\n" .
-                    "Bilim olishni davom ettirish uchun pastdagi menyudan foydalaning! 👇";
+                    "• Streakingiz (ketma-ketlik) uzilib qolmasligi uçun eslatmalarni olasiz.\n\n" .
+                    "Bilim olişni davom ettiriş uçun pastdagi menyudan foydalaning! 👇";
 
                 $keyboard = telegram_main_keyboard('uz');
             }
@@ -547,7 +532,7 @@ function handle_telegram_webhook(array $update): void
         } else {
             $failMsg = $lang === 'en'
                 ? "Sorry, this invitation link is invalid or expired. Please visit your <a href=\"https://lingo.vexa.uz/dashboard\">LingoUz Dashboard</a> to get a new link."
-                : "Kechirasiz, havola yaroqsiz yoki muddati o‘tgan. Iltimos, <a href=\"https://lingo.vexa.uz/dashboard\">LingoUz Boshqaruv paneliga</a> kirib, yangi havola orqali urinib ko‘ring.";
+                : "Keçirasiz, havola yaroqsiz yoki muddati ötgan. Iltimos, <a href=\"https://lingo.vexa.uz/dashboard\">LingoUz Boşqaruv paneliga</a> kirib, yangi havola orqali urinib köring.";
             telegram_send_message($chatId, $failMsg, null, 'HTML', $lang);
             return;
         }
@@ -568,9 +553,9 @@ function handle_telegram_webhook(array $update): void
                 $caption = "Qaytganingiz bilan, <b>" . e($user['display_name']) . "</b>! 👋\n\n" .
                     "🔥 <b>Ketma-ketlik (Streak):</b> " . (int) $user['streak_days'] . " kun\n" .
                     "⭐ <b>Jami XP:</b> " . (int) $user['xp'] . " | 🪙 <b>Tangalar:</b> " . (int) $user['coins'] . "\n\n" .
-                    "Bugun nima o‘rganamiz? Quyidagi menyudan tanlang:";
+                    "Bugun nima örganamiz? Quyidagi menyudan tanlang:";
             }
-            telegram_send_message($chatId, $lang === 'en' ? "✨ Navigation buttons are active below 👇" : "✨ Asosiy menyu tugmalari quyida faollashtirildi 👇", telegram_main_keyboard($lang), 'HTML', $lang);
+            telegram_send_message($chatId, $lang === 'en' ? "✨ Navigation buttons are active below 👇" : "✨ Asosiy menyu tugmalari quyida faollaştirildi 👇", telegram_main_keyboard($lang), 'HTML', $lang);
             telegram_send_photo($chatId, $ogPath, $caption, null, 'HTML', $lang);
         } else {
             if ($lang === 'en') {
@@ -585,28 +570,28 @@ function handle_telegram_webhook(array $update): void
                     "Tap any button below to get started 👇";
                 $btnText = "🌐 Connect Account (+20 XP Bonus) ↗";
             } else {
-                $caption = "Assalomu alaykum! 👋 <b>LingoUz | O‘zbek Tili Akademiyasi</b> rasmiy botiga xush kelibsiz!\n\n" .
-                    "Men Lingo — sizning o‘zbek tilini qiziqarli va professional o‘rganishdagi aqlli do‘stingizman.\n\n" .
+                $caption = "Assalomu alaykum! 👋 <b>LingoUz | Özbek Tili Akademiyasi</b> rasmiy botiga xuş kelibsiz!\n\n" .
+                    "Men Lingo — sizning özbek tilini qiziqarli va professional örganişdagi aqlli döstingizman.\n\n" .
                     "🎯 <b>Bot imkoniyatlari:</b>\n" .
-                    "• 📖 Har kuni 1 ta yangi o‘zbekcha so‘z kartochkasi\n" .
+                    "• 📖 Har kuni 1 ta yangi özbekça söz kartoçkasi\n" .
                     "• 🎯 Interaktiv mini-viktorinalar\n" .
                     "• 🔥 Streak (ketma-ketlik) va kunlik eslatmalar\n" .
                     "• 📚 Ovozli xalq ertaklari va hikoyalar\n\n" .
-                    "👉 Hisobingizni ulab, <b>+20 XP</b> va <b>5 ta tanga</b> sovg‘aga ega bo‘lish uchun quyidagi tugmani bosing!\n\n" .
+                    "👉 Hisobingizni ulab, <b>+20 XP</b> va <b>5 ta tanga</b> sovğaga ega böliş uçun quyidagi tugmani bosing!\n\n" .
                     "Quyidagi qulay tugmalardan foydalaning 👇";
-                $btnText = "🌐 Saytdagi hisobni ulash (+20 XP) ↗";
+                $btnText = "🌐 Saytdagi hisobni ulaş (+20 XP) ↗";
             }
 
             $ogDefault = '/var/www/startups/lingo/public/og/default.png';
             $inlineKeyboard = [
                 'inline_keyboard' => [
                     [['text' => $btnText, 'url' => 'https://lingo.vexa.uz/dashboard']],
-                    [['text' => $lang === 'en' ? '🚀 Open LingoUz Platform' : '🚀 LingoUz Saytiga Kirish', 'url' => 'https://lingo.vexa.uz/dashboard']]
+                    [['text' => $lang === 'en' ? '🚀 Open LingoUz Platform' : '🚀 LingoUz Saytiga Kiriş', 'url' => 'https://lingo.vexa.uz/dashboard']]
                 ]
             ];
 
             // Always activate persistent reply keyboard
-            telegram_send_message($chatId, $lang === 'en' ? "✨ Navigation buttons are active below 👇" : "✨ Asosiy menyu tugmalari quyida faollashtirildi 👇", telegram_main_keyboard($lang), 'HTML', $lang);
+            telegram_send_message($chatId, $lang === 'en' ? "✨ Navigation buttons are active below 👇" : "✨ Asosiy menyu tugmalari quyida faollaştirildi 👇", telegram_main_keyboard($lang), 'HTML', $lang);
 
             if (file_exists($ogDefault)) {
                 telegram_send_photo($chatId, $ogDefault, $caption, $inlineKeyboard, 'HTML', $lang);
@@ -633,27 +618,27 @@ function handle_telegram_webhook(array $update): void
                 $btnTrain = "🎴 Smart Flashcards Trainer";
                 $btnCourses = "📚 All Uzbek Courses";
             } else {
-                $caption = "📖 <b>Bugungi yangi so‘z:</b>\n\n" .
+                $caption = "📖 <b>Bugungi yangi söz:</b>\n\n" .
                     "🇺🇿 <b>" . e($word['word_uz']) . "</b>" . ($word['pronunciation'] ? " [<i>" . e($word['pronunciation']) . "</i>]" : "") . "\n" .
                     "🇬🇧 Tarjimasi: <b>" . e($word['word_en']) . "</b>\n\n";
                 if (!empty($word['example'])) {
                     $caption .= "💡 <b>Misol:</b>\n<i>«" . e($word['example']) . "»</i>\n\n";
                 }
-                $caption .= "🎧 Ovozli talaffuz va barcha so‘zlarni ko‘rish uchun Flashcards trenajyoriga o‘ting:";
+                $caption .= "🎧 Ovozli talaffuz va barça sözlarni köriş uçun Flashcards trenajyoriga öting:";
                 $btnTrain = "🎴 Aqlli Flashcards trenajyori";
-                $btnCourses = "📚 Barcha darslar";
+                $btnCourses = "📚 Barça darslar";
             }
 
             $keyboard = [
                 'inline_keyboard' => [
                     [['text' => $btnTrain, 'url' => 'https://lingo.vexa.uz/flashcards']],
                     [['text' => $btnCourses, 'url' => 'https://lingo.vexa.uz/courses']],
-                    [['text' => '📤 Share / Ulashish', 'url' => 'https://t.me/share/url?url=https://lingo.vexa.uz/flashcards&text=' . urlencode("Bugungi o‘zbekcha so‘z: " . $word['word_uz'] . " (" . $word['word_en'] . ")! LingoUz orqali o‘rganing!")]]
+                    [['text' => '📤 Share / Ulaşiş', 'url' => 'https://t.me/share/url?url=https://lingo.vexa.uz/flashcards&text=' . urlencode("Bugungi özbekça söz: " . $word['word_uz'] . " (" . $word['word_en'] . ")! LingoUz orqali örganing!")]]
                 ]
             ];
             telegram_send_photo($chatId, $ogPath, $caption, $keyboard, 'HTML', $lang);
         } else {
-            telegram_send_message($chatId, $lang === 'en' ? "Vocabulary database is loading..." : "Lug‘at bazasi yangilanmoqda.", null, 'HTML', $lang);
+            telegram_send_message($chatId, $lang === 'en' ? "Vocabulary database is loading..." : "Luğat bazasi yangilanmoqda.", null, 'HTML', $lang);
         }
         return;
     }
@@ -671,7 +656,7 @@ function handle_telegram_webhook(array $update): void
                 $prompt,
                 $quiz['parsed_options'],
                 (int) $quiz['correct_index'],
-                (string) ($quiz['explanation'] ?? ($lang === 'en' ? 'Great job!' : 'To‘g‘ri javob!')),
+                (string) ($quiz['explanation'] ?? ($lang === 'en' ? 'Great job!' : 'Töğri javob!')),
                 $lang
             );
         } else {
@@ -695,10 +680,10 @@ function handle_telegram_webhook(array $update): void
             } else {
                 $msg = "{$flames} <b>Sizning ketma-ketligingiz: " . $streak . " kun!</b>\n\n" .
                     ($streak > 0 
-                        ? "Ajoyib natija! Har kuni 5 daqiqa dars qilish orqali o‘zbek tilini mukammal o‘rgana olasiz. Ketma-ketlikni to‘xtatib qo‘ymang!" 
-                        : "Siz hali streakni boshlamadingiz. Bugunoq bitta darsni yakunlab, 1 kunlik olovli yutuqqa ega bo‘ling!") . "\n\n" .
-                    "👉 <a href=\"https://lingo.vexa.uz/dashboard\">Darsga o‘tish va streakni oshirish</a>";
-                $btnText = "🚀 Darsni boshlash";
+                        ? "Ajoyib natija! Har kuni 5 daqiqa dars qiliş orqali özbek tilini mukammal örgana olasiz. Ketma-ketlikni töxtatib qöymang!" 
+                        : "Siz hali streakni boşlamadingiz. Bugunoq bitta darsni yakunlab, 1 kunlik olovli yutuqqa ega böling!") . "\n\n" .
+                    "👉 <a href=\"https://lingo.vexa.uz/dashboard\">Darsga ötiş va streakni oşiriş</a>";
+                $btnText = "🚀 Darsni boşlaş";
             }
 
             telegram_send_message($chatId, $msg, [
@@ -710,10 +695,10 @@ function handle_telegram_webhook(array $update): void
         } else {
             $msg = $lang === 'en'
                 ? "⚠️ <b>Account not connected yet!</b>\n\nLink your Telegram account to start tracking your daily streak and earn rewards:\n\n👉 https://lingo.vexa.uz/dashboard"
-                : "⚠️ <b>Hisobingiz hali ulanmagan!</b>\n\nStreak va yutuqlaringizni saqlab borish uchun saytdagi hisobingizni ulang:\n\n👉 https://lingo.vexa.uz/dashboard";
+                : "⚠️ <b>Hisobingiz hali ulanmagan!</b>\n\nStreak va yutuqlaringizni saqlab boriş uçun saytdagi hisobingizni ulang:\n\n👉 https://lingo.vexa.uz/dashboard";
             telegram_send_message($chatId, $msg, [
                 'inline_keyboard' => [
-                    [['text' => $lang === 'en' ? '🌐 Connect Account (+20 XP)' : '🌐 Hisobni ulash (+20 XP)', 'url' => 'https://lingo.vexa.uz/dashboard']]
+                    [['text' => $lang === 'en' ? '🌐 Connect Account (+20 XP)' : '🌐 Hisobni ulaş (+20 XP)', 'url' => 'https://lingo.vexa.uz/dashboard']]
                 ]
             ], 'HTML', $lang);
         }
@@ -734,18 +719,18 @@ function handle_telegram_webhook(array $update): void
                     "View your detailed gradebook, certificates, and badges on LingoUz:";
                 $btnDash = "🌐 Open My Dashboard";
                 $btnLeader = "🏆 Global Leaderboard";
-                $shareText = "Men LingoUz platformasida " . (int)$user['xp'] . " XP va " . (int)$user['streak_days'] . " kunlik streak to‘pladim! Siz ham o‘zbek tilini o‘rganing:";
+                $shareText = "Men LingoUz platformasida " . (int)$user['xp'] . " XP va " . (int)$user['streak_days'] . " kunlik streak töpladim! Siz ham özbek tilini örganing:";
             } else {
-                $caption = "👤 <b>O‘quvchi profili:</b>\n\n" .
+                $caption = "👤 <b>Öquvçi profili:</b>\n\n" .
                     "Ism: <b>" . e($user['display_name']) . "</b>\n" .
-                    "⭐ To‘plangan XP: <b>" . (int) $user['xp'] . "</b>\n" .
+                    "⭐ Töplangan XP: <b>" . (int) $user['xp'] . "</b>\n" .
                     "🪙 Tangalar: <b>" . (int) $user['coins'] . "</b>\n" .
                     "🔥 Ketma-ketlik: <b>" . (int) $user['streak_days'] . " kun</b>\n" .
-                    "🎯 Daraja: <b>" . e($user['language_level'] ?: 'A0 Boshlang‘ich') . "</b>\n\n" .
-                    "Batafsil natijalar va yangi yutuqlar uchun shaxsiy kabinetingizga kiring:";
-                $btnDash = "🌐 Shaxsiy kabinetga kirish";
+                    "🎯 Daraja: <b>" . e($user['language_level'] ?: 'A0 Boşlanğiç') . "</b>\n\n" .
+                    "Batafsil natijalar va yangi yutuqlar uçun şaxsiy kabinetingizga kiring:";
+                $btnDash = "🌐 Şaxsiy kabinetga kiriş";
                 $btnLeader = "🏆 Reyting va Liga";
-                $shareText = "Men LingoUz platformasida " . (int)$user['xp'] . " XP to‘pladim! Siz ham o‘zbek tilini o‘rganing:";
+                $shareText = "Men LingoUz platformasida " . (int)$user['xp'] . " XP töpladim! Siz ham özbek tilini örganing:";
             }
 
             $keyboard = [
@@ -753,17 +738,17 @@ function handle_telegram_webhook(array $update): void
                     [['text' => $btnDash, 'url' => 'https://lingo.vexa.uz/dashboard']],
                     [['text' => $btnLeader, 'url' => 'https://lingo.vexa.uz/leaderboard']],
                     [['text' => $lang === 'en' ? '🎓 My Certificate' : '🎓 Mening sertifikatim', 'url' => 'https://lingo.vexa.uz/verify/LU-1-' . str_pad((string)$user['id'], 4, '0', STR_PAD_LEFT)]],
-                    [['text' => '📤 Natijani ulashish (Share)', 'url' => 'https://t.me/share/url?url=https://lingo.vexa.uz/profile&text=' . urlencode($shareText)]]
+                    [['text' => '📤 Natijani ulaşiş (Share)', 'url' => 'https://t.me/share/url?url=https://lingo.vexa.uz/profile&text=' . urlencode($shareText)]]
                 ]
             ];
             telegram_send_photo($chatId, $ogPath, $caption, $keyboard, 'HTML', $lang);
         } else {
             $msg = $lang === 'en'
                 ? "⚠️ <b>Account not connected yet!</b>\n\nTo view your personalized profile card with XP and coins, please link your Telegram account:\n\n👉 https://lingo.vexa.uz/dashboard"
-                : "⚠️ <b>Hisobingiz hali ulanmagan!</b>\n\nShaxsiy profil kartochkangiz va yutuqlaringizni ko‘rish uchun saytimizdagi hisobingizni ulang:\n\n👉 https://lingo.vexa.uz/dashboard";
+                : "⚠️ <b>Hisobingiz hali ulanmagan!</b>\n\nShaxsiy profil kartoçkangiz va yutuqlaringizni köriş uçun saytimizdagi hisobingizni ulang:\n\n👉 https://lingo.vexa.uz/dashboard";
             telegram_send_message($chatId, $msg, [
                 'inline_keyboard' => [
-                    [['text' => $lang === 'en' ? '🌐 Connect Account & Get +20 XP' : '🌐 Hisobni ulash (+20 XP)', 'url' => 'https://lingo.vexa.uz/dashboard']]
+                    [['text' => $lang === 'en' ? '🌐 Connect Account & Get +20 XP' : '🌐 Hisobni ulaş (+20 XP)', 'url' => 'https://lingo.vexa.uz/dashboard']]
                 ]
             ], 'HTML', $lang);
         }
@@ -786,11 +771,11 @@ function handle_telegram_webhook(array $update): void
                 $btnVerify = "🔍 Official Verification Link";
             } else {
                 $certMsg = "🎓 <b>LingoUz Akademiyasi Sertifikati:</b>\n\n" .
-                    "O‘quvchi: <b>" . e($user['display_name']) . "</b>\n" .
+                    "Öquvçi: <b>" . e($user['display_name']) . "</b>\n" .
                     "Sertifikat ID: <code>" . $certCode . "</code>\n\n" .
-                    "Diplomingizni ko‘rish va haqiqiyligini tekshirish uchun quyidagi tugmalardan foydalaning:";
-                $btnView = "🖨 Diplomni ko‘rish va chop etish";
-                $btnVerify = "🔍 Rasmiy tekshirish havolasi";
+                    "Diplomingizni köriş va haqiqiyligini tekşiriş uçun quyidagi tugmalardan foydalaning:";
+                $btnView = "🖨 Diplomni köriş va çop etiş";
+                $btnVerify = "🔍 Rasmiy tekşiriş havolasi";
             }
 
             telegram_send_message($chatId, $certMsg, [
@@ -802,10 +787,10 @@ function handle_telegram_webhook(array $update): void
         } else {
             $msg = $lang === 'en'
                 ? "🎓 <b>LingoUz Official Certificate:</b>\n\nTo view or verify your diplomas, please link your learning account:\n\n👉 https://lingo.vexa.uz/dashboard"
-                : "🎓 <b>LingoUz Rasmiy Sertifikatlari:</b>\n\nDiplomlaringizni ko‘rish uchun hisobingizni ulang:\n\n👉 https://lingo.vexa.uz/dashboard";
+                : "🎓 <b>LingoUz Rasmiy Sertifikatlari:</b>\n\nDiplomlaringizni köriş uçun hisobingizni ulang:\n\n👉 https://lingo.vexa.uz/dashboard";
             telegram_send_message($chatId, $msg, [
                 'inline_keyboard' => [
-                    [['text' => $lang === 'en' ? '🌐 Connect Account' : '🌐 Hisobni ulash', 'url' => 'https://lingo.vexa.uz/dashboard']]
+                    [['text' => $lang === 'en' ? '🌐 Connect Account' : '🌐 Hisobni ulaş', 'url' => 'https://lingo.vexa.uz/dashboard']]
                 ]
             ], 'HTML', $lang);
         }
@@ -828,24 +813,24 @@ function handle_telegram_webhook(array $update): void
                     [['text' => '🦁 Susambil', 'url' => 'https://lingo.vexa.uz/stories/susambil']],
                     [['text' => '🍉 The Golden Watermelon', 'url' => 'https://lingo.vexa.uz/stories/oltin-tarvuz']],
                     [['text' => '🧙 Afandi & Scholar', 'url' => 'https://lingo.vexa.uz/stories/afandi-donishmand']],
-                    [['text' => '📚 All Stories / Barcha Ertaklar', 'url' => 'https://lingo.vexa.uz/stories']]
+                    [['text' => '📚 All Stories / Barça Ertaklar', 'url' => 'https://lingo.vexa.uz/stories']]
                 ]
             ];
         } else {
-            $storyMsg = "📚 <b>Ovozli O‘zbek Xalq Ertaklari va Hikoyalar:</b>\n\n" .
-                "O‘zbek xalqining boy madaniyati, donoligi va ibratli ertaklarini gapma-gap ovozli eshitib o‘rganing:\n\n" .
+            $storyMsg = "📚 <b>Ovozli Özbek Xalq Ertaklari va Hikoyalar:</b>\n\n" .
+                "Özbek xalqining boy madaniyati, donoligi va ibratli ertaklarini gapma-gap ovozli eşitib örganing:\n\n" .
                 "1. <b>Zumrad va Qimmat</b> — Mehnatsevarlik va ezgulik ertagi\n" .
-                "2. <b>Susambil</b> — Do‘stlik va birdamlik ertagi\n" .
+                "2. <b>Susambil</b> — Döstlik va birdamlik ertagi\n" .
                 "3. <b>Oltin Tarvuz</b> — Saxovat va halollik ertagi\n" .
-                "4. <b>Afandi va Donishmand</b> — O‘tkir aql va latifa\n\n" .
-                "O‘qish va tinglash uchun ertakni tanlang:";
+                "4. <b>Afandi va Donişmand</b> — Ötkir aql va latifa\n\n" .
+                "Öqiş va tinglaş uçun ertakni tanlang:";
             $keyboard = [
                 'inline_keyboard' => [
                     [['text' => '✨ Zumrad va Qimmat', 'url' => 'https://lingo.vexa.uz/stories/zumrad-qimmat']],
                     [['text' => '🦁 Susambil', 'url' => 'https://lingo.vexa.uz/stories/susambil']],
                     [['text' => '🍉 Oltin Tarvuz', 'url' => 'https://lingo.vexa.uz/stories/oltin-tarvuz']],
-                    [['text' => '🧙 Afandi va Donishmand', 'url' => 'https://lingo.vexa.uz/stories/afandi-donishmand']],
-                    [['text' => '📚 Barcha Ertaklar Katalogi', 'url' => 'https://lingo.vexa.uz/stories']]
+                    [['text' => '🧙 Afandi va Donişmand', 'url' => 'https://lingo.vexa.uz/stories/afandi-donishmand']],
+                    [['text' => '📚 Barça Ertaklar Katalogi', 'url' => 'https://lingo.vexa.uz/stories']]
                 ]
             ];
         }
@@ -860,7 +845,7 @@ function handle_telegram_webhook(array $update): void
         $keyboard = [
             'inline_keyboard' => [
                 [
-                    ['text' => '🇺🇿 O‘zbekcha', 'callback_data' => 'set_lang:uz'],
+                    ['text' => '🇺🇿 Özbekça', 'callback_data' => 'set_lang:uz'],
                     ['text' => '🇬🇧 English', 'callback_data' => 'set_lang:en']
                 ]
             ]
@@ -873,10 +858,10 @@ function handle_telegram_webhook(array $update): void
     if ($cmd === 'site') {
         $msg = $lang === 'en'
             ? "Tap the button below to launch the LingoUz learning platform directly:\n\n👉 https://lingo.vexa.uz/dashboard"
-            : "Platformaga tezkor o‘tish uchun quyidagi havolani bosing:\n\n👉 https://lingo.vexa.uz/dashboard";
+            : "Platformaga tezkor ötiş uçun quyidagi havolani bosing:\n\n👉 https://lingo.vexa.uz/dashboard";
         telegram_send_message($chatId, $msg, [
             'inline_keyboard' => [
-                [['text' => $lang === 'en' ? '🚀 Launch LingoUz Web App' : '🚀 LingoUz Platformasini Ochish', 'url' => 'https://lingo.vexa.uz/dashboard']]
+                [['text' => $lang === 'en' ? '🚀 Launch LingoUz Web App' : '🚀 LingoUz Platformasini Oçiş', 'url' => 'https://lingo.vexa.uz/dashboard']]
             ]
         ], 'HTML', $lang);
         return;
@@ -888,7 +873,7 @@ function handle_telegram_webhook(array $update): void
             ->execute([(string) $chatId]);
         $unlinkedMsg = $lang === 'en'
             ? "Your Telegram account has been unlinked from LingoUz. You can reconnect anytime from your Dashboard."
-            : "Telegram hisobingiz LingoUz platformasidan uzildi. Qayta ulash uchun Boshqaruv paneliga kiring.";
+            : "Telegram hisobingiz LingoUz platformasidan uzildi. Qayta ulaş uçun Boşqaruv paneliga kiring.";
         telegram_send_message($chatId, $unlinkedMsg, ['remove_keyboard' => true], 'HTML', $lang);
         return;
     }
@@ -904,14 +889,14 @@ function handle_telegram_webhook(array $update): void
             "• 🌐 <b>Change language</b> (/lang)\n" .
             "• 🚀 <b>Open website</b> (/site)";
     } else {
-        $help = "Assalomu alaykum! 👋 Men Lingo — sizning o‘zbek tili do‘stingiz va yordamchingizman.\n\n" .
+        $help = "Assalomu alaykum! 👋 Men Lingo — sizning özbek tili döstingiz va yordamçingizman.\n\n" .
             "Mavjud buyruqlar:\n" .
-            "• 📖 <b>Bugungi so‘z</b> (/word)\n" .
+            "• 📖 <b>Bugungi söz</b> (/word)\n" .
             "• 🎯 <b>Mini-test</b> (/quiz)\n" .
             "• 🔥 <b>Streak holati</b> (/streak)\n" .
             "• 📊 <b>Mening hisobim</b> (/profile)\n" .
-            "• 🌐 <b>Tilni almashtirish</b> (/lang)\n" .
-            "• 🚀 <b>Saytga kirish</b> (/site)";
+            "• 🌐 <b>Tilni almaştiriş</b> (/lang)\n" .
+            "• 🚀 <b>Saytga kiriş</b> (/site)";
     }
     telegram_send_message($chatId, $help, telegram_main_keyboard($lang), 'HTML', $lang);
 }
@@ -966,21 +951,21 @@ function telegram_send_daily_broadcast(): array
         } else {
             $streakText = $streak > 0 
                 ? "🔥 <b>Streakingiz: {$streak} kun!</b> Bugungi darsingizni yakunlab, ketma-ketlikni saqlab qoling."
-                : "🔥 Bugun 1 ta dars yakunlab, o‘z streakingizni boshlang!";
+                : "🔥 Bugun 1 ta dars yakunlab, öz streakingizni boşlang!";
 
             $msg = "🌅 <b>Xayrli kun, " . e($sub['display_name']) . "!</b>\n\n" .
                 $streakText . "\n\n";
 
             if ($word) {
-                $msg .= "📖 <b>Bugungi yangi so‘z:</b>\n" .
+                $msg .= "📖 <b>Bugungi yangi söz:</b>\n" .
                     "🇺🇿 <b>" . e($word['word_uz']) . "</b>" . ($word['pronunciation'] ? " [<i>" . e($word['pronunciation']) . "</i>]" : "") . " — " . e($word['word_en']) . "\n";
                 if (!empty($word['example'])) {
                     $msg .= "💡 <i>«" . e($word['example']) . "»</i>\n";
                 }
                 $msg .= "\n";
             }
-            $msg .= "Pastdagi mini-test orqali bilimingizni sinab ko‘ring va darsga o‘ting! 👇";
-            $btnLesson = "🚀 Darsni davom ettirish";
+            $msg .= "Pastdagi mini-test orqali bilimingizni sinab köring va darsga öting! 👇";
+            $btnLesson = "🚀 Darsni davom ettiriş";
             $btnTrain = "🎴 Flashcards trenajyori";
         }
 
@@ -1049,7 +1034,7 @@ function telegram_set_webhook(): array
         'drop_pending_updates' => true,
     ]);
 
-    return $res ?: ['ok' => false, 'description' => 'Telegram API ga ulanishda xatolik yuz berdi.'];
+    return $res ?: ['ok' => false, 'description' => 'Telegram API ga ulanişda xatolik yuz berdi.'];
 }
 
 /**
@@ -1058,15 +1043,15 @@ function telegram_set_webhook(): array
 function telegram_set_commands(): array
 {
     $uzCommands = [
-        ['command' => 'start', 'description' => 'Asosiy menyu va hisobni ulash'],
-        ['command' => 'word', 'description' => 'Bugungi yangi so‘z kartochkasi'],
+        ['command' => 'start', 'description' => 'Asosiy menyu va hisobni ulaş'],
+        ['command' => 'word', 'description' => 'Bugungi yangi söz kartoçkasi'],
         ['command' => 'quiz', 'description' => 'Interaktiv mini-viktorina'],
-        ['command' => 'stories', 'description' => 'Ovozli o‘zbek xalq ertaklari'],
+        ['command' => 'stories', 'description' => 'Ovozli özbek xalq ertaklari'],
         ['command' => 'streak', 'description' => 'Streak (ketma-ketlik) holati'],
-        ['command' => 'profile', 'description' => 'O‘quvchi profili va natijalar'],
+        ['command' => 'profile', 'description' => 'Öquvçi profili va natijalar'],
         ['command' => 'cert', 'description' => 'Diplom va rasmiy sertifikat'],
-        ['command' => 'lang', 'description' => 'Tilni tanlash (UZ/EN)'],
-        ['command' => 'site', 'description' => 'LingoUz platformasini ochish'],
+        ['command' => 'lang', 'description' => 'Tilni tanlaş (UZ/EN)'],
+        ['command' => 'site', 'description' => 'LingoUz platformasini oçiş'],
     ];
 
     $enCommands = [
@@ -1136,12 +1121,12 @@ function telegram_set_bot_profile_photo(string $photoPath = '/var/www/startups/l
 function telegram_sync_full_bot_profile(): array
 {
     // 1. Bot Name
-    telegram_api('setMyName', ['name' => 'LingoUz | O‘zbek Tili Akademiyasi']);
+    telegram_api('setMyName', ['name' => 'LingoUz | Özbek Tili Akademiyasi']);
     telegram_api('setMyName', ['name' => 'LingoUz | Learn Uzbek Online', 'language_code' => 'en']);
 
     // 2. Short Description
     telegram_api('setMyShortDescription', [
-        'short_description' => 'LingoUz rasmiy boti: Kunlik o‘zbekcha yangi so‘zlar, viktorinalar va streak eslatmalari.'
+        'short_description' => 'LingoUz rasmiy boti: Kunlik özbekça yangi sözlar, viktorinalar va streak eslatmalari.'
     ]);
     telegram_api('setMyShortDescription', [
         'short_description' => 'Official LingoUz bot: Daily Uzbek words, interactive quizzes, and streak alerts.',
@@ -1150,7 +1135,7 @@ function telegram_sync_full_bot_profile(): array
 
     // 3. Full Description
     telegram_api('setMyDescription', [
-        'description' => "LingoUz — O‘zbek tilini interaktiv, qiziqarli va professional tarzda o‘rganish platformasining rasmiy boti.\n\nBu yerda siz:\n• 📖 Har kuni 1 ta yangi o‘zbekcha so‘z kartochkasi\n• 🎯 Interaktiv mini-viktorinalar va savollar\n• 🔥 Streak (ketma-ketlik) va dars eslatmalari\n• 📚 Ovozli xalq ertaklari\n• 📊 O‘quvchi profili va sertifikatlar\n\nBoshlash uchun «Start» tugmasini bosing!"
+        'description' => "LingoUz — Özbek tilini interaktiv, qiziqarli va professional tarzda örganiş platformasining rasmiy boti.\n\nBu yerda siz:\n• 📖 Har kuni 1 ta yangi özbekça söz kartoçkasi\n• 🎯 Interaktiv mini-viktorinalar va savollar\n• 🔥 Streak (ketma-ketlik) va dars eslatmalari\n• 📚 Ovozli xalq ertaklari\n• 📊 Öquvçi profili va sertifikatlar\n\nBoshlash uçun «Start» tugmasini bosing!"
     ]);
     telegram_api('setMyDescription', [
         'description' => "LingoUz — The official Telegram assistant for learning the Uzbek language online.\n\nHere you can:\n• 📖 Get 1 Word of the Day card with audio & translation\n• 🎯 Solve interactive mini-quizzes\n• 🔥 Keep your learning streak alive with daily reminders\n• 📚 Listen to Uzbek folk stories with audio\n• 📊 Track your XP, coins, and certificates\n\nTap «Start» to begin learning!",
@@ -1242,7 +1227,7 @@ function telegram_notify_release(
     $author = $author ?: 'Antigravity / Vexa Team';
 
     $lines = [
-        "🚀 <b>LingoUz tizim yangilanishi</b> ({$version})",
+        "🚀 <b>LingoUz tizim yangilanişi</b> ({$version})",
         "",
         "📌 <b>Mavzu:</b> " . htmlspecialchars($title, ENT_QUOTES, 'UTF-8'),
         "🕒 <b>Vaqt:</b> {$now} (Toshkent)",
@@ -1255,7 +1240,7 @@ function telegram_notify_release(
 
     if (!empty($changes)) {
         $lines[] = "";
-        $lines[] = "✨ <b>Asosiy o‘zgarishlar va yangiliklar:</b>";
+        $lines[] = "✨ <b>Asosiy özgarişlar va yangiliklar:</b>";
         foreach ($changes as $item) {
             $lines[] = "• " . htmlspecialchars((string) $item, ENT_QUOTES, 'UTF-8');
         }
@@ -1268,8 +1253,8 @@ function telegram_notify_release(
     $keyboard = [
         'inline_keyboard' => [
             [
-                ['text' => '🚀 Platformaga o‘tish', 'url' => 'https://lingo.vexa.uz'],
-                ['text' => '🤖 Botni ochish', 'url' => 'https://t.me/' . telegram_bot_username()],
+                ['text' => '🚀 Platformaga ötiş', 'url' => 'https://lingo.vexa.uz'],
+                ['text' => '🤖 Botni oçiş', 'url' => 'https://t.me/' . telegram_bot_username()],
             ],
             [
                 ['text' => '⚙️ Admin Panel', 'url' => 'https://lingo.vexa.uz/admin'],
@@ -1293,19 +1278,19 @@ function telegram_notify_new_user(array $user): bool
     } catch (\Throwable $e) {}
 
     $now = (new \DateTime('now', new \DateTimeZone('Asia/Tashkent')))->format('Y-m-d H:i');
-    $name = htmlspecialchars($user['display_name'] ?? 'Yangi o‘quvchi', ENT_QUOTES, 'UTF-8');
+    $name = htmlspecialchars($user['display_name'] ?? 'Yangi öquvçi', ENT_QUOTES, 'UTF-8');
     $email = htmlspecialchars($user['email'] ?? '—', ENT_QUOTES, 'UTF-8');
     $level = htmlspecialchars($user['language_level'] ?? 'A0', ENT_QUOTES, 'UTF-8');
     $age = htmlspecialchars($user['age_band'] ?? '7-8', ENT_QUOTES, 'UTF-8');
     $userId = (int) ($user['id'] ?? 0);
 
     $lines = [
-        "🆕 <b>Yangi o‘quvchi ro‘yxatdan o‘tdi</b>",
+        "🆕 <b>Yangi öquvçi röyxatdan ötdi</b>",
         "",
         "👤 <b>Ism:</b> {$name}",
         "📧 <b>Email:</b> {$email}",
         "🎯 <b>Darajasi:</b> {$level} ({$age} yosh)",
-        "👥 <b>Jami o‘quvchilar:</b> {$totalCount} kishi",
+        "👥 <b>Jami öquvçilar:</b> {$totalCount} kishi",
         "🕒 <b>Vaqt:</b> {$now}",
     ];
 
@@ -1314,8 +1299,8 @@ function telegram_notify_new_user(array $user): bool
         $keyboard = [
             'inline_keyboard' => [
                 [
-                    ['text' => '👤 O‘quvchi profili', 'url' => "https://lingo.vexa.uz/admin/students/{$userId}"],
-                    ['text' => '👥 Barcha o‘quvchilar', 'url' => 'https://lingo.vexa.uz/admin/students'],
+                    ['text' => '👤 Öquvçi profili', 'url' => "https://lingo.vexa.uz/admin/students/{$userId}"],
+                    ['text' => '👥 Barça öquvçilar', 'url' => 'https://lingo.vexa.uz/admin/students'],
                 ],
             ],
         ];
@@ -1344,7 +1329,7 @@ function telegram_notify_new_enrollment(array $enrollment): bool
         "👨‍👩‍👧 <b>Ota-ona:</b> {$parent}",
         "📞 <b>Telefon:</b> {$phone}",
         "📧 <b>Email:</b> {$email}",
-        "👶 <b>O‘quvchi bola:</b> {$child} ({$age} yosh)",
+        "👶 <b>Öquvçi bola:</b> {$child} ({$age} yosh)",
         "📊 <b>Tanlangan daraja:</b> {$level}",
     ];
 
@@ -1357,7 +1342,7 @@ function telegram_notify_new_enrollment(array $enrollment): bool
     $keyboard = [
         'inline_keyboard' => [
             [
-                ['text' => '📋 Arizalarni ko‘rish', 'url' => 'https://lingo.vexa.uz/admin/enrollments'],
+                ['text' => '📋 Arizalarni köriş', 'url' => 'https://lingo.vexa.uz/admin/enrollments'],
             ],
         ],
     ];
@@ -1376,15 +1361,15 @@ function telegram_notify_quiz_milestone(array $user, array $lesson, int $score, 
     }
 
     $now = (new \DateTime('now', new \DateTimeZone('Asia/Tashkent')))->format('Y-m-d H:i');
-    $name = htmlspecialchars($user['display_name'] ?? 'O‘quvchi', ENT_QUOTES, 'UTF-8');
+    $name = htmlspecialchars($user['display_name'] ?? 'Öquvçi', ENT_QUOTES, 'UTF-8');
     $lessonTitle = htmlspecialchars($lesson['title'] ?? 'Dars', ENT_QUOTES, 'UTF-8');
 
     $lines = [
-        "🌟 <b>Mukammal natija (100% Test topshirildi)</b>",
+        "🌟 <b>Mukammal natija (100% Test topşirildi)</b>",
         "",
-        "👤 <b>O‘quvchi:</b> {$name}",
+        "👤 <b>Öquvçi:</b> {$name}",
         "📖 <b>Dars:</b> {$lessonTitle}",
-        "🎯 <b>Natija:</b> {$score}/{$total} to‘g‘ri (100% A'lo)",
+        "🎯 <b>Natija:</b> {$score}/{$total} töğri (100% A'lo)",
         "⚡ <b>Yutilgan ball:</b> +{$xp} XP 🎁",
         "🕒 <b>Vaqt:</b> {$now}",
     ];
@@ -1392,7 +1377,7 @@ function telegram_notify_quiz_milestone(array $user, array $lesson, int $score, 
     $keyboard = [
         'inline_keyboard' => [
             [
-                ['text' => '🏆 Reytingni ko‘rish', 'url' => 'https://lingo.vexa.uz/leaderboard'],
+                ['text' => '🏆 Reytingni köriş', 'url' => 'https://lingo.vexa.uz/leaderboard'],
             ],
         ],
     ];
@@ -1406,26 +1391,26 @@ function telegram_notify_quiz_milestone(array $user, array $lesson, int $score, 
 function telegram_notify_certificate(array $user, array $course, string $certCode, int $score): bool
 {
     $now = (new \DateTime('now', new \DateTimeZone('Asia/Tashkent')))->format('Y-m-d H:i');
-    $name = htmlspecialchars($user['display_name'] ?? 'O‘quvchi', ENT_QUOTES, 'UTF-8');
-    $courseTitle = htmlspecialchars($course['title'] ?? 'O‘zbek tili', ENT_QUOTES, 'UTF-8');
+    $name = htmlspecialchars($user['display_name'] ?? 'Öquvçi', ENT_QUOTES, 'UTF-8');
+    $courseTitle = htmlspecialchars($course['title'] ?? 'Özbek tili', ENT_QUOTES, 'UTF-8');
 
     $lines = [
         "🎓 <b>Yangi Sertifikat / Diplom berildi!</b>",
         "",
-        "👤 <b>O‘quvchi:</b> {$name}",
+        "👤 <b>Öquvçi:</b> {$name}",
         "📚 <b>Tugallangan kurs:</b> {$courseTitle}",
         "📜 <b>Sertifikat kodi:</b> <code>{$certCode}</code>",
-        "⭐ <b>Jami to‘plangan ball:</b> {$score} XP",
+        "⭐ <b>Jami töplangan ball:</b> {$score} XP",
         "🕒 <b>Vaqt:</b> {$now}",
         "",
-        "🎉 O‘quvchini katta muvaffaqiyat bilan tabriklaymiz!",
+        "🎉 Öquvçini katta muvaffaqiyat bilan tabriklaymiz!",
     ];
 
     $keyboard = [
         'inline_keyboard' => [
             [
-                ['text' => '📜 Sertifikatni tekshirish', 'url' => "https://lingo.vexa.uz/certificate/{$certCode}"],
-                ['text' => '🎓 Diplomlar ro‘yxati', 'url' => 'https://lingo.vexa.uz/admin/gradebook'],
+                ['text' => '📜 Sertifikatni tekşiriş', 'url' => "https://lingo.vexa.uz/certificate/{$certCode}"],
+                ['text' => '🎓 Diplomlar röyxati', 'url' => 'https://lingo.vexa.uz/admin/gradebook'],
             ],
         ],
     ];
@@ -1439,22 +1424,22 @@ function telegram_notify_certificate(array $user, array $course, string $certCod
 function telegram_notify_streak_milestone(array $user, int $streak): bool
 {
     $now = (new \DateTime('now', new \DateTimeZone('Asia/Tashkent')))->format('Y-m-d H:i');
-    $name = htmlspecialchars($user['display_name'] ?? 'O‘quvchi', ENT_QUOTES, 'UTF-8');
+    $name = htmlspecialchars($user['display_name'] ?? 'Öquvçi', ENT_QUOTES, 'UTF-8');
 
     $lines = [
-        "🔥 <b>Streak rekord o‘rnatildi!</b>",
+        "🔥 <b>Streak rekord örnatildi!</b>",
         "",
-        "👤 <b>O‘quvchi:</b> {$name}",
-        "⚡ <b>Ketma-ketlik:</b> {$streak} kun to‘xtovsiz dars!",
+        "👤 <b>Öquvçi:</b> {$name}",
+        "⚡ <b>Ketma-ketlik:</b> {$streak} kun töxtovsiz dars!",
         "🕒 <b>Vaqt:</b> {$now}",
         "",
-        "👏 Qoyilmaqom qat'iyat! Lingo bilan o‘rganish to‘xtamaydi.",
+        "👏 Qoyilmaqom qat'iyat! Lingo bilan örganiş töxtamaydi.",
     ];
 
     $keyboard = [
         'inline_keyboard' => [
             [
-                ['text' => '🏆 Peshqadamlar jadvali', 'url' => 'https://lingo.vexa.uz/leaderboard'],
+                ['text' => '🏆 Peşqadamlar jadvali', 'url' => 'https://lingo.vexa.uz/leaderboard'],
             ],
         ],
     ];
@@ -1470,8 +1455,8 @@ function telegram_notify_system_alert(string $title, string $details, string $le
     $now = (new \DateTime('now', new \DateTimeZone('Asia/Tashkent')))->format('Y-m-d H:i');
     $badge = match ($level) {
         'error', 'danger' => '🚨 <b>KRITIK XATO</b>',
-        'warning' => '⚠️ <b>OGOHLANTIRISH</b>',
-        default => 'ℹ️ <b>TIZIM BILDIRISHNOMASI</b>',
+        'warning' => '⚠️ <b>OGOHLANTIRIŞ</b>',
+        default => 'ℹ️ <b>TIZIM BILDIRIŞNOMASI</b>',
     };
 
     $lines = [
@@ -1517,27 +1502,27 @@ function telegram_notify_dev_daily_summary(string $period = 'evening'): bool
         $lines = [
             "☀️ <b>Xayrli tong! LingoUz Kunlik Brifing</b>",
             "",
-            "📊 <b>Platforma ko‘rsatkichlari:</b>",
-            "👥 Jami o‘quvchilar: <b>{$totalStudents}</b> kishi",
-            "🤖 Telegram botga ulangan: <b>{$tgLinked}</b> kishi",
+            "📊 <b>Platforma körsatkiçlari:</b>",
+            "👥 Jami öquvçilar: <b>{$totalStudents}</b> kişi",
+            "🤖 Telegram botga ulangan: <b>{$tgLinked}</b> kişi",
             "🕒 Sana: <b>{$todayDate}</b>",
             "",
-            "🎯 Bugun barcha o‘quvchilarga kunlik so‘z va testlar o‘z vaqtida yetkaziladi.",
+            "🎯 Bugun barça öquvçilarga kunlik söz va testlar öz vaqtida yetkaziladi.",
         ];
     } else {
         $lines = [
             "🌙 <b>LingoUz: Kun yakuniy hisoboti</b>",
             "",
             "📊 <b>Bugungi faollik ({$todayDate}):</b>",
-            "👥 Jami o‘quvchilar: <b>{$totalStudents}</b> kishi",
-            "🆕 Bugun qo‘shilganlar: <b>{$newStudentsToday}</b> kishi",
-            "📝 Bajarilgan test va mashqlar: <b>{$quizzesToday}</b> ta",
-            "🤖 Telegram faol o‘quvchilar: <b>{$tgLinked}</b> kishi",
+            "👥 Jami öquvçilar: <b>{$totalStudents}</b> kişi",
+            "🆕 Bugun qöşilganlar: <b>{$newStudentsToday}</b> kişi",
+            "📝 Bajarilgan test va maşqlar: <b>{$quizzesToday}</b> ta",
+            "🤖 Telegram faol öquvçilar: <b>{$tgLinked}</b> kişi",
         ];
 
         if (!empty($topLines)) {
             $lines[] = "";
-            $lines[] = "🏆 <b>Eng yuqori natijador o‘quvchilar:</b>";
+            $lines[] = "🏆 <b>Eng yuqori natijador öquvçilar:</b>";
             foreach ($topLines as $tl) {
                 $lines[] = $tl;
             }
@@ -1545,12 +1530,12 @@ function telegram_notify_dev_daily_summary(string $period = 'evening'): bool
     }
 
     $lines[] = "";
-    $lines[] = "🌐 <a href=\"https://lingo.vexa.uz/admin\">Admin boshqaruv paneliga o‘tish</a>";
+    $lines[] = "🌐 <a href=\"https://lingo.vexa.uz/admin\">Admin boşqaruv paneliga ötiş</a>";
 
     $keyboard = [
         'inline_keyboard' => [
             [
-                ['text' => '📊 To‘liq statistika', 'url' => 'https://lingo.vexa.uz/admin/stats'],
+                ['text' => '📊 Töliq statistika', 'url' => 'https://lingo.vexa.uz/admin/stats'],
                 ['text' => '🏆 Reyting', 'url' => 'https://lingo.vexa.uz/leaderboard'],
             ],
         ],

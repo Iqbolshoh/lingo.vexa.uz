@@ -4,11 +4,11 @@
         <!-- Top Nav -->
         <div class="story-header-nav">
             <a href="/stories" class="btn btn-outline btn-sm">
-                <?= icon('arrow-left', '', 14) ?> <?= t('Barcha ertaklarga qaytish') ?>
+                <?= icon('arrow-left', '', 14) ?> <?= t('Barça ertaklarga qaytiş') ?>
             </a>
             <div style="display: flex; gap: 8px;">
                 <button type="button" class="btn btn-outline btn-sm ps-toggle-en" id="btnToggleLang" onclick="toggleTranslation()">
-                    <?= icon('globe', 'ui-ico', 16) ?> <span id="langToggleText"><?= t('Inglizcha tarjimani ko‘rsatish') ?></span>
+                    <?= icon('globe', 'ui-ico', 16) ?> <span id="langToggleText"><?= t('Inglizça tarjimani körsatiş') ?></span>
                 </button>
             </div>
         </div>
@@ -37,7 +37,7 @@
             <div class="story-paragraphs-list">
                 <?php foreach ($story['paragraphs'] as $idx => $p): ?>
                     <div class="story-paragraph-item">
-                        <button type="button" class="btn-story-audio" onclick="speakText(<?= htmlspecialchars(json_encode($p['uz']), ENT_QUOTES, 'UTF-8') ?>, this)" title="<?= t('Ovozli eshitish') ?>">
+                        <button type="button" class="btn-story-audio" onclick="speakText(<?= htmlspecialchars(json_encode($p['uz']), ENT_QUOTES, 'UTF-8') ?>, this)" title="<?= t('Ovozli eşitiş') ?>">
                             <?= icon('volume', '', 20) ?>
                         </button>
                         <div style="flex: 1;">
@@ -65,7 +65,7 @@
         <!-- Story Comprehension Mini-Quiz -->
         <div class="card story-quiz-card" id="storyQuizBox">
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-                <span class="tag tag-emerald"><?= icon('target', 'ui-ico', 14) ?> <?= t('Ertakni tushunish testi') ?></span>
+                <span class="tag tag-emerald"><?= icon('target', 'ui-ico', 14) ?> <?= t('Ertakni tuşuniş testi') ?></span>
                 <span style="font-size: 13px; color: var(--ink-soft); font-weight: 700;">+20 XP</span>
             </div>
             <h3 style="font-size: 20px; font-weight: 800; color: var(--ink); margin: 0 0 16px;">
@@ -99,13 +99,13 @@ function toggleTranslation() {
     });
     var btnText = document.getElementById('langToggleText');
     if (btnText) {
-        btnText.innerText = showEn ? '<?= t("Inglizcha tarjimani yashirish") ?>' : '<?= t("Inglizcha tarjimani ko‘rsatish") ?>';
+        btnText.innerText = showEn ? '<?= t("Inglizça tarjimani yaşiriş") ?>' : '<?= t("Inglizça tarjimani körsatiş") ?>';
     }
 }
 
 function speakText(text, btn) {
     if (!('speechSynthesis' in window)) {
-        alert('Brauzeringiz ovozli talaffuzni qo‘llab-quvvatlamaydi.');
+        alert('Brauzeringiz ovozli talaffuzni qöllab-quvvatlamaydi.');
         return;
     }
     window.speechSynthesis.cancel();

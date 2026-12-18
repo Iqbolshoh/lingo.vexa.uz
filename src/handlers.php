@@ -53,7 +53,7 @@ function page_home(): void
     });
 
     render('home', [
-        'title' => t('LingoUz — O‘zbek tilini hamma uchun onlayn o‘rganish | Learn Uzbek online'),
+        'title' => t('LingoUz — Özbek tilini hamma uçun onlayn örganiş | Learn Uzbek online'),
         'courses' => $cachedData['courses'],
         'sampleVocab' => $cachedData['sampleVocab'],
         'culture' => $cachedData['culture'],
@@ -75,11 +75,11 @@ function action_enroll(): void
     $password = (string) ($_POST['password'] ?? '');
 
     if ($parentName === '' || $childName === '' || !filter_var($parentEmail, FILTER_VALIDATE_EMAIL)) {
-        flash('error', t('Iltimos, ota-ona ismi, to‘g‘ri email va bola ismini kiriting.'));
+        flash('error', t('Iltimos, ota-ona ismi, töğri email va bola ismini kiriting.'));
         app_redirect('/register');
     }
     if ($createAccount && mb_strlen($password) < 6) {
-        flash('error', t('Akkaunt uchun parol kamida 6 ta belgidan iborat bo‘lishi kerak.'));
+        flash('error', t('Akkaunt uçun parol kamida 6 ta belgidan iborat bölişi kerak.'));
         app_redirect('/register');
     }
 
@@ -112,20 +112,20 @@ function action_enroll(): void
                 VALUES (\'student\', ?, ?, ?, ?, ?, ?)
             ')->execute([mb_substr($childName, 0, 80), $parentEmail, password_hash($password, PASSWORD_DEFAULT), $childAge, $languageLevel, $timezone]);
             login_user(['id' => (int) $pdo->lastInsertId()]);
-            flash('success', t('Arizangiz qabul qilindi va o‘quvchi profili yaratildi! Keling, tanishaylik.'));
+            flash('success', t('Arizangiz qabul qilindi va öquvçi profili yaratildi! Keling, tanişaylik.'));
             app_redirect('/onboarding');
         }
-        flash('info', t('Ariza qabul qilindi. Bu email bilan akkaunt allaqachon bor — tizimga kiring.'));
+        flash('info', t('Ariza qabul qilindi. Bu email bilan akkaunt allaqaçon bor — tizimga kiring.'));
         app_redirect('/login');
     }
 
-    flash('success', t('Rahmat! Arizangiz qabul qilindi. Tez orada mentorlarimiz siz bilan bog‘lanishadi.'));
+    flash('success', t('Rahmat! Arizangiz qabul qilindi. Tez orada mentorlarimiz siz bilan boğlanişadi.'));
     app_redirect('/');
 }
 
 function page_login(): void
 {
-    render('login', ['title' => t('Tizimga kirish — LingoUz'), 'currentUser' => auth_user()]);
+    render('login', ['title' => t('Tizimga kiriş — LingoUz'), 'currentUser' => auth_user()]);
 }
 
 function action_login(): void
@@ -135,7 +135,7 @@ function action_login(): void
     $ip = client_ip();
 
     if (login_throttled($ip)) {
-        flash('error', t('Juda ko‘p noto‘g‘ri urinish. 15 daqiqadan so‘ng qayta urinib ko‘ring.'));
+        flash('error', t('Juda köp notöğri uriniş. 15 daqiqadan söng qayta urinib köring.'));
         app_redirect('/login');
     }
     if ($identifier === '' || $password === '') {
@@ -150,20 +150,20 @@ function action_login(): void
 
     if (!$user || !password_verify($password, $user['password_hash'])) {
         record_login_failure($ip, $identifier);
-        flash('error', t('Login yoki parol noto‘g‘ri kiritildi.'));
+        flash('error', t('Login yoki parol notöğri kiritildi.'));
         app_redirect('/login');
     }
 
     clear_login_failures($ip);
     login_user($user);
-    flash('success', t('Xush kelibsiz, :name!', ['name' => $user['display_name']], false));
+    flash('success', t('Xuş kelibsiz, :name!', ['name' => $user['display_name']], false));
     app_redirect(in_array($user['role'], ['admin', 'viewer'], true) ? '/admin' : '/dashboard');
 }
 
 function action_logout(): void
 {
     logout_user();
-    flash('info', t('Tizimdan muvaffaqiyatli chiqdingiz.'));
+    flash('info', t('Tizimdan muvaffaqiyatli çiqdingiz.'));
     app_redirect('/login');
 }
 
@@ -172,7 +172,7 @@ function page_register(): void
     if (auth_check()) {
         app_redirect('/dashboard');
     }
-    render('register', ['title' => t('O‘quvchini ro‘yxatdan o‘tkazish — LingoUz')]);
+    render('register', ['title' => t('Öquvçini röyxatdan ötkaziş — LingoUz')]);
 }
 
 function action_register(): void
@@ -185,7 +185,7 @@ function action_register(): void
     $timezone = normalize_timezone($_POST['timezone'] ?? '');
 
     if ($displayName === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($password) < 6) {
-        flash('error', t('Ism, to‘g‘ri email va kamida 6 belgili parol kiriting.'));
+        flash('error', t('Ism, töğri email va kamida 6 belgili parol kiriting.'));
         app_redirect('/register');
     }
 
@@ -193,7 +193,7 @@ function action_register(): void
     $check = $pdo->prepare('SELECT id FROM users WHERE email = ?');
     $check->execute([$email]);
     if ($check->fetch()) {
-        flash('error', t('Bu email orqali allaqachon ro‘yxatdan o‘tilgan. Tizimga kiring.'));
+        flash('error', t('Bu email orqali allaqaçon röyxatdan ötilgan. Tizimga kiring.'));
         app_redirect('/login');
     }
 
@@ -215,7 +215,7 @@ function action_register(): void
         ]);
     } catch (\Throwable $e) {}
 
-    flash('success', t('Xush kelibsiz! Keling, avval bir-birimizni yaxshiroq tanib olaylik.'));
+    flash('success', t('Xuş kelibsiz! Keling, avval bir-birimizni yaxşiroq tanib olaylik.'));
     app_redirect('/onboarding');
 }
 
@@ -246,8 +246,8 @@ function page_profile(): void
         'user' => $targetUser,
         'currentUser' => $currentUser,
         'stats' => $stats->fetch(),
-        'ogTitle' => $targetUser['display_name'] . ' — LingoUz O‘quvchi Profili',
-        'ogDescription' => "{$targetUser['xp']} XP  |  {$targetUser['streak_days']} kunlik streak. LingoUz orqali o‘zbek tilini o‘rganing!",
+        'ogTitle' => $targetUser['display_name'] . ' — LingoUz Öquvçi Profili',
+        'ogDescription' => "{$targetUser['xp']} XP  |  {$targetUser['streak_days']} kunlik streak. LingoUz orqali özbek tilini örganing!",
         'ogImage' => "https://lingo.vexa.uz/og/profile/{$targetUser['id']}.png?v=" . time(),
         'ogUrl' => "https://lingo.vexa.uz/profile?u={$targetUser['id']}",
     ]);
@@ -264,11 +264,11 @@ function action_update_profile(): void
     $newPassword = (string) ($_POST['new_password'] ?? '');
 
     if ($displayName === '' || mb_strlen($displayName) > 80) {
-        flash('error', t('Ism 1–80 belgidan iborat bo‘lishi kerak.'));
+        flash('error', t('Ism 1–80 belgidan iborat bölişi kerak.'));
         app_redirect('/profile');
     }
     if ($newPassword !== '' && mb_strlen($newPassword) < 6) {
-        flash('error', t('Yangi parol kamida 6 ta belgidan iborat bo‘lishi kerak.'));
+        flash('error', t('Yangi parol kamida 6 ta belgidan iborat bölişi kerak.'));
         app_redirect('/profile');
     }
 
@@ -288,7 +288,7 @@ function action_update_profile(): void
 
 function page_dashboard(): void
 {
-    $user = require_login(t('Iltimos, avval tizimga kiring yoki demo akkaunt orqali sinab ko‘ring.'));
+    $user = require_login(t('Iltimos, avval tizimga kiring yoki demo akkaunt orqali sinab köring.'));
     if ($user['role'] === 'student' && empty($user['onboarded_at'])) {
         app_redirect('/onboarding');
     }
@@ -352,7 +352,7 @@ function page_dashboard(): void
     }
 
     render('dashboard', [
-        'title' => t('O‘quvchi Paneli — ') . $user['display_name'],
+        'title' => t('Öquvçi Paneli — ') . $user['display_name'],
         'user' => $user,
         'courseStates' => $courseStates,
         'continue' => $continue,
@@ -410,7 +410,7 @@ function accessible_lesson(int $lessonId, array $user): ?array
     $state = lesson_state_for_user($lesson, (int) $user['id'], is_admin());
     if ($state['user_status'] === 'locked') {
         $prev = $state['prev_lesson'];
-        flash('error', t('Bu dars hali qulflangan. Avval «:title» testidan kamida :score% to‘plang.', ['title' => $prev ? loc($prev, 'title') : t('oldingi dars'), 'score' => $prev['passing_score'] ?? 80], false));
+        flash('error', t('Bu dars hali qulflangan. Avval «:title» testidan kamida :score% töplang.', ['title' => $prev ? loc($prev, 'title') : t('oldingi dars'), 'score' => $prev['passing_score'] ?? 80], false));
         app_redirect('/courses/' . $lesson['course_id']);
     }
     return $state;
@@ -418,7 +418,7 @@ function accessible_lesson(int $lessonId, array $user): ?array
 
 function page_lesson(int $lessonId): void
 {
-    $user = require_login(t('Darsni ko‘rish uchun avval tizimga kiring.'));
+    $user = require_login(t('Darsni köriş uçun avval tizimga kiring.'));
     $lesson = accessible_lesson($lessonId, $user);
     if (!$lesson) {
         return;
@@ -453,7 +453,7 @@ function action_submit_quiz(int $lessonId): void
     $quiz = lesson_quiz($lessonId);
     $questions = lesson_questions($lessonId);
     if (!$questions) {
-        flash('error', t('Bu darsda hali test savollari yo‘q.'));
+        flash('error', t('Bu darsda hali test savollari yöq.'));
         app_redirect('/lessons/' . $lessonId);
     }
 
@@ -607,7 +607,7 @@ function page_quiz_result(int $lessonId): void
 
 function page_live(): void
 {
-    $user = require_login(t('Jonli muloqot xonasiga kirish uchun avval tizimga kiring.'));
+    $user = require_login(t('Jonli muloqot xonasiga kiriş uçun avval tizimga kiring.'));
     $sessions = cache_remember('live:list', 60, fn () => db()->query("
         SELECT * FROM live_sessions WHERE status = 'scheduled' AND starts_at >= datetime('now', '-1 hour')
         ORDER BY starts_at LIMIT 8
@@ -628,7 +628,7 @@ function page_privacy(): void
 
 function page_certificate(): void
 {
-    $user = require_login(t('Diplomni ko‘rish uchun avval tizimga kiring.'));
+    $user = require_login(t('Diplomni köriş uçun avval tizimga kiring.'));
     $courseId = (int) ($_GET['course'] ?? 1);
     $course = find_course($courseId);
     if (!$course) {
@@ -660,7 +660,7 @@ function page_certificate(): void
 
 function page_parent_tips(): void
 {
-    render('parent_tips', ['title' => t('Samarali o‘rganish qo‘llanmasi — LingoUz')]);
+    render('parent_tips', ['title' => t('Samarali örganiş qöllanmasi — LingoUz')]);
 }
 
 function page_leaderboard(): void
@@ -703,7 +703,7 @@ function page_leaderboard(): void
     }
 
     render('leaderboard', [
-        'title' => t('O‘quvchilar Reytingi va Ligasi — LingoUz'),
+        'title' => t('Öquvçilar Reytingi va Ligasi — LingoUz'),
         'leaders' => $leaders,
         'myRank' => $myRank,
         'currentUser' => $user,
@@ -753,7 +753,7 @@ function page_flashcards(): void
     $words = array_slice($pool, 0, 40);
 
     render('flashcards', [
-        'title' => t('Aqlli Flashcards: So‘zlarni takrorlash — LingoUz'),
+        'title' => t('Aqlli Flashcards: Sözlarni takrorlaş — LingoUz'),
         'words' => $words,
         'courses' => $courses,
         'selectedCourse' => $courseId,
@@ -869,10 +869,10 @@ function page_verify_certificate(string $code): void
     // Pattern: LU-{courseId}-{studentId}
     if (!preg_match('/^LU-(\d+)-(\d+)$/', $code, $matches)) {
         render('verify_certificate', [
-            'title' => t('Sertifikatni tekshirish — LingoUz'),
+            'title' => t('Sertifikatni tekşiriş — LingoUz'),
             'isValid' => false,
             'code' => $code,
-            'error' => t('Sertifikat raqami noto‘g‘ri formatda kiritildi.'),
+            'error' => t('Sertifikat raqami notöğri formatda kiritildi.'),
         ]);
         return;
     }
@@ -887,7 +887,7 @@ function page_verify_certificate(string $code): void
 
     if (!$course || !$student) {
         render('verify_certificate', [
-            'title' => t('Sertifikatni tekshirish — LingoUz'),
+            'title' => t('Sertifikatni tekşiriş — LingoUz'),
             'isValid' => false,
             'code' => $code,
             'error' => t('Bunday identifikatsiya raqamiga ega sertifikat topilmadi.'),
@@ -914,7 +914,7 @@ function page_verify_certificate(string $code): void
         'state' => $state,
         'completedAt' => $date ?: date('Y-m-d'),
         'ogTitle' => 'Rasmiy Sertifikat: ' . $student['display_name'] . ' — LingoUz',
-        'ogDescription' => "Ushbu sertifikat «{$course['title']}» kursi muvaffaqiyatli tamomlanganligini tasdiqlaydi.",
+        'ogDescription' => "Uşbu sertifikat «{$course['title']}» kursi muvaffaqiyatli tamomlanganligini tasdiqlaydi.",
     ]);
 }
 
@@ -933,8 +933,8 @@ function page_stories(): void
         'title' => t('Ovozli Ertaklar va Madaniy Hikoyalar — LingoUz'),
         'stories' => $stories,
         'user' => $user,
-        'ogTitle' => 'O‘zbek Xalq Ertaklari va Ovozli Hikoyalar — LingoUz',
-        'ogDescription' => 'Zumrad va Qimmat, Susambil, Oltin Tarvuz va Afandi latifalari. Audio talaffuz va interaktiv o‘rganish!',
+        'ogTitle' => 'Özbek Xalq Ertaklari va Ovozli Hikoyalar — LingoUz',
+        'ogDescription' => 'Zumrad va Qimmat, Susambil, Oltin Tarvuz va Afandi latifalari. Audio talaffuz va interaktiv örganiş!',
     ]);
 }
 
@@ -950,7 +950,7 @@ function page_story(string $id): void
         'title' => (is_en() ? $story['title_en'] : $story['title_uz']) . ' — LingoUz',
         'story' => $story,
         'user' => $user,
-        'ogTitle' => (is_en() ? $story['title_en'] : $story['title_uz']) . ' — Ovozli O‘zbek Xalq Ertagi',
+        'ogTitle' => (is_en() ? $story['title_en'] : $story['title_uz']) . ' — Ovozli Özbek Xalq Ertagi',
         'ogDescription' => is_en() ? $story['subtitle_en'] : $story['subtitle_uz'],
     ]);
 }

@@ -134,7 +134,7 @@ function safe_intended(?string $path): ?string
 function page_auth_google(): void
 {
     if (!google_configured()) {
-        flash('error', t('Google orqali kirish hozircha sozlanmagan. Email va parol bilan kiring.'));
+        flash('error', t('Google orqali kiriş hozirça sozlanmagan. Email va parol bilan kiring.'));
         app_redirect('/login');
     }
     if (auth_check()) {
@@ -193,11 +193,11 @@ function page_auth_google_callback(): void
         app_redirect('/dashboard');
     }
     if (isset($_GET['error']) || empty($_GET['code'])) {
-        flash('error', t('Google orqali kirish bekor qilindi.'));
+        flash('error', t('Google orqali kiriş bekor qilindi.'));
         app_redirect('/login');
     }
     if ($expected === '' || !hash_equals($expected, (string) ($_GET['state'] ?? ''))) {
-        flash('error', t('Google orqali kirib bo‘lmadi. Qaytadan urinib ko‘ring.'));
+        flash('error', t('Google orqali kirib bölmadi. Qaytadan urinib köring.'));
         app_redirect('/login');
     }
 
@@ -214,7 +214,7 @@ function page_auth_google_callback(): void
     $googleId = (string) ($info['sub'] ?? '');
     $email = mb_strtolower(trim((string) ($info['email'] ?? '')));
     if ($googleId === '' || $email === '' || empty($info['email_verified'])) {
-        flash('error', t('Google orqali kirib bo‘lmadi. Qaytadan urinib ko‘ring.'));
+        flash('error', t('Google orqali kirib bölmadi. Qaytadan urinib köring.'));
         app_redirect('/login');
     }
     $name = mb_substr(trim((string) preg_replace('/\s+/', ' ', (string) ($info['name'] ?? ''))), 0, 80);
@@ -259,10 +259,10 @@ function page_auth_google_callback(): void
     $intended = safe_intended($_SESSION['auth_intended'] ?? null);
     unset($_SESSION['auth_intended']);
     if ($isNew) {
-        flash('success', t('Xush kelibsiz! Keling, avval bir-birimizni yaxshiroq tanib olaylik.'));
+        flash('success', t('Xuş kelibsiz! Keling, avval bir-birimizni yaxşiroq tanib olaylik.'));
         app_redirect('/onboarding');
     }
-    flash('success', t('Xush kelibsiz, :name!', ['name' => (string) ($user['display_name'] ?? '')], false));
+    flash('success', t('Xuş kelibsiz, :name!', ['name' => (string) ($user['display_name'] ?? '')], false));
     app_redirect($intended ?? (($user['role'] ?? '') === 'admin' ? '/admin' : '/dashboard'));
 }
 

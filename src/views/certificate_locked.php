@@ -5,7 +5,7 @@
             <?= mascot('encourage', 110) ?><br>
             <span class="hero-chip"><?= icon('award', '', 14) ?> <?= t('Kurs diplomi') ?></span>
             <h1><?= t('Diplom hali yopiq') ?></h1>
-            <p style="margin:0 auto"><?= t('«:course» kursining barcha darslarini kamida 80% bilan tugatganingizda diplom avtomatik ochiladi.', ['course' => loc($c, 'title')]) ?></p>
+            <p style="margin:0 auto"><?= t('«:course» kursining barça darslarini kamida 80% bilan tugatganingizda diplom avtomatik oçiladi.', ['course' => loc($c, 'title')]) ?></p>
             <div class="ring" style="--p: <?= $state['percent'] ?>; margin:20px auto 0">
                 <div><strong><?= $state['completed'] ?>/<?= $state['total'] ?></strong><span><?= t('dars tugatildi') ?></span></div>
             </div>
@@ -22,7 +22,7 @@
                 <?php endforeach; ?>
             </ul>
             <div class="form-foot">
-                <a href="/courses/<?= (int) $c['id'] ?>" class="btn btn-primary"><?= icon('play', '', 16) ?> <?= t('Darslarni davom ettirish') ?></a>
+                <a href="/courses/<?= (int) $c['id'] ?>" class="btn btn-primary"><?= icon('play', '', 16) ?> <?= t('Darslarni davom ettiriş') ?></a>
             </div>
         </div>
     </div>

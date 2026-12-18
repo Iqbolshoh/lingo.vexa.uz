@@ -87,11 +87,11 @@ function page_course_test(int $courseId, string $kind): void
     }
     $state = course_state($course, (int) $user['id'], is_admin());
     if ($kind === 'post' && $state['completed'] < $state['total'] && !is_admin()) {
-        flash('info', t('Yakuniy test kursdagi hamma darslar tugagach ochiladi.'));
+        flash('info', t('Yakuniy test kursdagi hamma darslar tugagaç oçiladi.'));
         app_redirect('/courses/' . $courseId);
     }
     if (course_test_result((int) $user['id'], $courseId, $kind)) {
-        flash('info', t('Bu testni allaqachon topshirgansiz.'));
+        flash('info', t('Bu testni allaqaçon topşirgansiz.'));
         app_redirect('/courses/' . $courseId);
     }
     $questions = course_test_questions($courseId);
@@ -99,7 +99,7 @@ function page_course_test(int $courseId, string $kind): void
         app_redirect('/courses/' . $courseId);
     }
     render('course_test', [
-        'title' => ($kind === 'pre' ? t('Kurs boshidagi test') : t('Yakuniy test')) . ' — ' . loc($course, 'title'),
+        'title' => ($kind === 'pre' ? t('Kurs boşidagi test') : t('Yakuniy test')) . ' — ' . loc($course, 'title'),
         'course' => $course,
         'kind' => $kind,
         'questions' => $questions,
@@ -135,11 +135,11 @@ function action_course_test(int $courseId, string $kind): void
         ->execute([$user['id'], $courseId, $kind, $score, $correct, $total, json_encode($answers)]);
 
     if ($kind === 'pre') {
-        flash('success', t('Rahmat! Boshlang‘ich natijangiz: :score%. Kurs oxirida shu testni yana topshirib, qancha o‘sganingizni ko‘rasiz.', ['score' => $score], false));
+        flash('success', t('Rahmat! Boşlanğiç natijangiz: :score%. Kurs oxirida şu testni yana topşirib, qança ösganingizni körasiz.', ['score' => $score], false));
     } else {
         $pre = course_test_result((int) $user['id'], $courseId, 'pre');
         $msg = $pre
-            ? t('Yakuniy natija: :score% (kurs boshida :pre% edi, o‘sish: :delta ball).', ['score' => $score, 'pre' => (int) $pre['score'], 'delta' => sprintf('%+d', $score - (int) $pre['score'])], false)
+            ? t('Yakuniy natija: :score% (kurs boşida :pre% edi, ösiş: :delta ball).', ['score' => $score, 'pre' => (int) $pre['score'], 'delta' => sprintf('%+d', $score - (int) $pre['score'])], false)
             : t('Yakuniy natija: :score%.', ['score' => $score], false);
         flash('success', $msg);
     }

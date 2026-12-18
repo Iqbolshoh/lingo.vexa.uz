@@ -7,7 +7,7 @@
             <div class="ex-body">
                 <?php foreach ($questions as $i => $q): ?>
                     <div class="q-step <?= $i === 0 ? 'is-active' : '' ?>" data-type="choice">
-                        <span class="ex-kind"><?= icon('target', '', 13) ?> <?= $kind === 'pre' ? t('Kurs boshidagi test · bilmasangiz, taxmin qilmang') : t('Yakuniy test · bilmasangiz, taxmin qilmang') ?></span>
+                        <span class="ex-kind"><?= icon('target', '', 13) ?> <?= $kind === 'pre' ? t('Kurs boşidagi test · bilmasangiz, taxmin qilmang') : t('Yakuniy test · bilmasangiz, taxmin qilmang') ?></span>
                         <h3 class="ex-prompt"><?= t('«:word» — nima degani?', ['word' => $q['word']]) ?></h3>
                         <?php if (!is_en()): ?><p class="ex-sub"><?= is_ru() ? 'Что это значит?' : 'What does it mean?' ?></p><?php endif; ?>
                         <div class="ex-options">
@@ -22,10 +22,10 @@
             <div class="ex-foot">
                 <button type="button" class="btn btn-ghost" data-act="prev"><?= icon('arrow-left', '', 16) ?> <?= t('Orqaga') ?></button>
                 <button type="button" class="btn btn-primary" data-act="next"><?= t('Keyingisi') ?> <?= icon('arrow-right', '', 16) ?></button>
-                <button type="submit" class="btn btn-check" data-act="submit" hidden><?= icon('check-circle', '', 18) ?> <?= t('Natijani ko‘rish') ?></button>
+                <button type="submit" class="btn btn-check" data-act="submit" hidden><?= icon('check-circle', '', 18) ?> <?= t('Natijani köriş') ?></button>
             </div>
         </form>
-        <p class="small muted" style="text-align:center;margin-top:12px"><?= t('Test baholanmaydi: kurs boshida va oxirida bir xil savollar beriladi, shunda qancha o‘sganingiz ko‘rinadi.') ?></p>
+        <p class="small muted" style="text-align:center;margin-top:12px"><?= t('Test baholanmaydi: kurs boşida va oxirida bir xil savollar beriladi, şunda qança ösganingiz körinadi.') ?></p>
     </div>
 </div>
 <script src="/assets/lesson.js?v=<?= filemtime(__DIR__ . '/../../public/assets/lesson.js') ?>" defer></script>

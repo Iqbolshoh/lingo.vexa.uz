@@ -3,33 +3,15 @@
  */
 
 // Global Audio Context for zero-latency Sound FX
-/**
- * New Latin alphabet (ö, ğ, ş, ç) for the Uzbek text scripts put on the page (owner 2026-11-29),
- * the same rule as to_new_latin() in src/i18n.php. Text is stored in standard Latin; uzShow() is
- * for display only (never for data-* values, answers or speech).
- */
-const NEW_LATIN_KEEP = new Set(['chrome', 'speech', 'english', 'push', 'shop', 'teacher', 'church', 'watch', 'chat', 'check', 'match', 'search', 'flashcard', 'flashcards', 'dashboard', 'shadowing']);
-function toNewLatin(text) {
-    return String(text).replace(/(:[A-Za-z_]+)|([\p{L}'‘’ʻʼ`]+)/gu, (m, param, word) => {
-        if (param) return m;
-        if (/\p{Ll}\p{Lu}/u.test(word) || NEW_LATIN_KEEP.has(word.toLowerCase())) return word;
-        return word
-            .replace(/O['‘’ʻʼ`]/g, 'Ö').replace(/o['‘’ʻʼ`]/g, 'ö')
-            .replace(/G['‘’ʻʼ`]/g, 'Ğ').replace(/g['‘’ʻʼ`]/g, 'ğ')
-            .replace(/CH(?=\p{Lu}|$)/gu, 'Ç').replace(/SH(?=\p{Lu}|$)/gu, 'Ş')
-            .replace(/Ch/g, 'Ç').replace(/ch/g, 'ç').replace(/Sh/g, 'Ş').replace(/sh/g, 'ş');
-    });
-}
-/** New Latin back to the stored spelling (for speech and matching). */
+/** The new Latin letters back to the standard spelling (ö → o‘, ş → sh): voices read that spelling. */
 function toStdLatin(text) {
     return String(text)
         .replace(/Ö/g, 'O‘').replace(/ö/g, 'o‘').replace(/Ğ/g, 'G‘').replace(/ğ/g, 'g‘')
         .replace(/Ş(?=\p{Lu})/gu, 'SH').replace(/Ç(?=\p{Lu})/gu, 'CH')
         .replace(/Ş/g, 'Sh').replace(/ş/g, 'sh').replace(/Ç/g, 'Ch').replace(/ç/g, 'ch');
 }
-const USES_NEW_LATIN = document.documentElement.lang !== 'en';
-const uzShow = (text) => (USES_NEW_LATIN ? toNewLatin(text) : String(text));
-window.toNewLatin = toNewLatin;
+// Uzbek is written in the new alphabet at the source (owner 12-18): shown as it is.
+const uzShow = (text) => String(text);
 window.toStdLatin = toStdLatin;
 window.uzShow = uzShow;
 
@@ -519,7 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
             heroMascotWrap.classList.add('is-bouncing');
             if (window.Owl && owl) Owl.play(owl, 'celebrate', 2200);
             if (typeof SoundFX !== 'undefined') SoundFX.correct();
-            speakUzbek('Assalomu alaykum! Men Lingo — sizning o‘zbek tili do‘stingizman. Birga o‘rganamiz!');
+            speakUzbek('Assalomu alaykum! Men Lingo — sizning özbek tili döstingizman. Birga örganamiz!');
         });
     }
 
@@ -1002,7 +984,7 @@ class SpeechChecker {
 
     start({ onStart, onResult, onError, onEnd, lang = 'uz-UZ' } = {}) {
         if (!this.isSupported) {
-            onError && onError({ error: 'not_supported', message: 'Brauzeringiz ovoz tanishni qo‘llab-quvvatlamaydi' });
+            onError && onError({ error: 'not_supported', message: 'Brauzeringiz ovoz tanişni qöllab-quvvatlamaydi' });
             return null;
         }
         if (this.activeRecognition) {
@@ -1117,7 +1099,7 @@ document.addEventListener('click', (e) => {
                 const owl = document.querySelector('[data-owl]');
                 if (window.Owl && owl) Owl.play(owl, 'celebrate', 1500);
             } else {
-                showSpeechToast(`<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> <strong>${res.score}%</strong>. Eshitildi: «${res.recognized}». Qayta urinib ko‘ring!`, 'retry', 3500);
+                showSpeechToast(`<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> <strong>${res.score}%</strong>. Eşitildi: «${res.recognized}». Qayta urinib köring!`, 'retry', 3500);
                 if (typeof SoundFX !== 'undefined') SoundFX.wrong();
                 if (typeof window.shakeElement === 'function') window.shakeElement(btn);
                 const owl = document.querySelector('[data-owl]');
@@ -1127,11 +1109,11 @@ document.addEventListener('click', (e) => {
         onError: (err) => {
             btn.classList.remove('is-recording');
             if (err.error === 'no-speech') {
-                showSpeechToast('Ovoz eshitilmadi. Qayta urinib ko‘ring.', 'retry', 2500);
+                showSpeechToast('Ovoz eşitilmadi. Qayta urinib köring.', 'retry', 2500);
             } else if (err.error === 'not-allowed') {
                 showSpeechToast('<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Mikrofonga ruxsat berilmadi. Iltimos, brauzerda mikrofonni yoqing.', 'retry', 3500);
             } else {
-                showSpeechToast('Xatolik yuz berdi. Qayta urinib ko‘ring.', 'retry', 2500);
+                showSpeechToast('Xatolik yuz berdi. Qayta urinib köring.', 'retry', 2500);
             }
         },
         onEnd: () => {
@@ -1159,7 +1141,7 @@ document.addEventListener('click', (e) => {
         const sync = () => {
             const shown = input.type === 'text';
             btn.innerHTML = shown ? EYE_OFF : EYE;
-            btn.setAttribute('aria-label', L(shown ? 'Parolni yashirish' : 'Parolni ko‘rsatish'));
+            btn.setAttribute('aria-label', L(shown ? 'Parolni yaşiriş' : 'Parolni körsatiş'));
             btn.setAttribute('aria-pressed', shown ? 'true' : 'false');
             btn.title = btn.getAttribute('aria-label');
         };

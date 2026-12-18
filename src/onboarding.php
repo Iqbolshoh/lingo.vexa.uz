@@ -10,10 +10,10 @@ declare(strict_types=1);
 
 /** Learning tracks from the methodology plan; each maps to the course built for it (courses.track). */
 const ONB_TRACKS = [
-    'travel' => ['Sayohatchi yoki xalqaro talaba', 'O‘zbekistonga keldim yoki kelaman: bozor, taksi, choyxona', 'map-pin'],
-    'diaspora' => ['O‘zbek oilasi farzandi', 'Chet elda yashayman, oilam bilan o‘zbekcha gaplashmoqchiman', 'users'],
-    'ru' => ['Rus tilida so‘zlashaman', 'O‘zbek tilini ruscha izohlar bilan boshlamoqchiman', 'book-open'],
-    'culture' => ['Madaniyatga qiziqaman', 'Osh, Navro‘z, Samarqand — til orqali madaniyat', 'registon'],
+    'travel' => ['Sayohatçi yoki xalqaro talaba', 'Özbekistonga keldim yoki kelaman: bozor, taksi, çoyxona', 'map-pin'],
+    'diaspora' => ['Özbek oilasi farzandi', 'Çet elda yaşayman, oilam bilan özbekça gaplaşmoqçiman', 'users'],
+    'ru' => ['Rus tilida sözlaşaman', 'Özbek tilini rusça izohlar bilan boşlamoqçiman', 'book-open'],
+    'culture' => ['Madaniyatga qiziqaman', 'Oş, Navröz, Samarqand — til orqali madaniyat', 'registon'],
 ];
 
 /** The learner's track, or null before they pick one. */
@@ -36,52 +36,52 @@ function courses_for_user(?array $user): array
 }
 
 const ONB_MOTIVES = [
-    'family' => ['Oila va ildizlar', 'Bobo-buvim, qarindoshlarim bilan gaplashish', 'users'],
-    'travel' => ['Sayohat', 'O‘zbekistonga borib, o‘zim gaplashish', 'map-pin'],
-    'work' => ['Ish va biznes', 'Hamkorlar, mijozlar bilan muloqot', 'target'],
-    'culture' => ['Madaniyat va tarix', 'Ipak yo‘li, me’morchilik, urf-odatlar', 'registon'],
-    'friends' => ['Do‘stlar va yaqinlar', 'Do‘stim yoki turmush o‘rtog‘im o‘zbek', 'heart'],
-    'study' => ['O‘qish va maktab', 'Maktab, universitet yoki imtihon uchun', 'book-open'],
-    'growth' => ['O‘zimni rivojlantirish', 'Yangi til — miyaga mashq', 'sparkles'],
+    'family' => ['Oila va ildizlar', 'Bobo-buvim, qarindoşlarim bilan gaplaşiş', 'users'],
+    'travel' => ['Sayohat', 'Özbekistonga borib, özim gaplaşiş', 'map-pin'],
+    'work' => ['Iş va biznes', 'Hamkorlar, mijozlar bilan muloqot', 'target'],
+    'culture' => ['Madaniyat va tarix', 'Ipak yöli, me’morçilik, urf-odatlar', 'registon'],
+    'friends' => ['Döstlar va yaqinlar', 'Döstim yoki turmuş örtoğim özbek', 'heart'],
+    'study' => ['Öqiş va maktab', 'Maktab, universitet yoki imtihon uçun', 'book-open'],
+    'growth' => ['Özimni rivojlantiriş', 'Yangi til — miyaga maşq', 'sparkles'],
 ];
 
 const ONB_PLACES = [
-    'tashkent' => ['Toshkent', 'Poytaxt, metro, Chorsu bozori'],
-    'samarkand' => ['Samarqand', 'Registon, Shohi Zinda, Go‘ri Amir'],
+    'tashkent' => ['Toşkent', 'Poytaxt, metro, Çorsu bozori'],
+    'samarkand' => ['Samarqand', 'Registon, Şohi Zinda, Göri Amir'],
     'bukhara' => ['Buxoro', 'Minorai Kalon, Ark, Lyabi Hovuz'],
-    'khiva' => ['Xiva', 'Ichan qal’a — ochiq osmon ostidagi muzey'],
-    'fergana' => ['Farg‘ona vodiysi', 'Marg‘ilon atlasi, Rishton kulolchiligi'],
-    'shahrisabz' => ['Shahrisabz', 'Amir Temur vatani, Oqsaroy'],
-    'mountains' => ['Chimyon va Chorvoq', 'Tog‘lar, ko‘l, chang‘i'],
-    'karakalpak' => ['Qoraqalpog‘iston', 'Nukus Savitskiy muzeyi, Orol'],
-    'notsure' => ['Hali bilmayman', 'Avval tilni o‘rganib olay'],
+    'khiva' => ['Xiva', 'Içan qal’a — oçiq osmon ostidagi muzey'],
+    'fergana' => ['Farğona vodiysi', 'Marğilon atlasi, Rişton kulolçiligi'],
+    'shahrisabz' => ['Şahrisabz', 'Amir Temur vatani, Oqsaroy'],
+    'mountains' => ['Çimyon va Çorvoq', 'Toğlar, köl, çanği'],
+    'karakalpak' => ['Qoraqalpoğiston', 'Nukus Savitskiy muzeyi, Orol'],
+    'notsure' => ['Hali bilmayman', 'Avval tilni örganib olay'],
 ];
 
 const ONB_INTERESTS = [
-    'crafts' => ['Hunarmandchilik', 'Kulolchilik, atlas, zardo‘zlik, o‘ymakorlik', 'palette'],
-    'food' => ['Milliy taomlar', 'Osh, somsa, non, choy', 'heart'],
+    'crafts' => ['Hunarmandçilik', 'Kulolçilik, atlas, zardözlik, öymakorlik', 'palette'],
+    'food' => ['Milliy taomlar', 'Oş, somsa, non, çoy', 'heart'],
     'music' => ['Musiqa va raqs', 'Doira, maqom, lazgi', 'volume-2'],
-    'history' => ['Tarix va me’morchilik', 'Temuriylar, madrasalar, gumbazlar', 'registon'],
-    'nature' => ['Tabiat va tog‘lar', 'Tog‘lar, cho‘l, ko‘llar', 'map-pin'],
-    'holidays' => ['Bayram va urf-odatlar', 'Navro‘z, to‘ylar, mehmondo‘stlik', 'sparkles'],
+    'history' => ['Tarix va me’morçilik', 'Temuriylar, madrasalar, gumbazlar', 'registon'],
+    'nature' => ['Tabiat va toğlar', 'Toğlar, çöl, köllar', 'map-pin'],
+    'holidays' => ['Bayram va urf-odatlar', 'Navröz, töylar, mehmondöstlik', 'sparkles'],
     'literature' => ['Adabiyot va ertaklar', 'Navoiy, Nasriddin Afandi', 'book-open'],
-    'sport' => ['Sport', 'Kurash, futbol, uloq', 'trophy'],
-    'trade' => ['Bozor va savdo', 'Savdolashish, ziravorlar, mevalar', 'coins'],
-    'cinema' => ['Kino va multfilmlar', 'O‘zbek filmlari, qo‘shiqlar', 'video'],
+    'sport' => ['Sport', 'Kuraş, futbol, uloq', 'trophy'],
+    'trade' => ['Bozor va savdo', 'Savdolaşiş, ziravorlar, mevalar', 'coins'],
+    'cinema' => ['Kino va multfilmlar', 'Özbek filmlari, qöşiqlar', 'video'],
 ];
 
 const ONB_LEVELS = [
-    'none' => ['Umuman bilmayman', 'Noldan boshlayman', 'A0'],
-    'words' => ['Bir nechta so‘z bilaman', '«Salom», «rahmat» kabi', 'A0'],
-    'basic' => ['Oddiy suhbat qila olaman', 'Tushunaman, lekin gapirishda qiynalaman', 'A1'],
-    'good' => ['Yaxshi gapiraman', 'O‘qish va yozishni mustahkamlamoqchiman', 'A2'],
+    'none' => ['Umuman bilmayman', 'Noldan boşlayman', 'A0'],
+    'words' => ['Bir neçta söz bilaman', '«Salom», «rahmat» kabi', 'A0'],
+    'basic' => ['Oddiy suhbat qila olaman', 'Tuşunaman, lekin gapirişda qiynalaman', 'A1'],
+    'good' => ['Yaxşi gapiraman', 'Öqiş va yozişni mustahkamlamoqçiman', 'A2'],
 ];
 
 const ONB_GOALS = [
     20 => ['5 daqiqa', 'Yengil', '20 XP'],
     50 => ['10 daqiqa', 'Odatiy', '50 XP'],
     80 => ['15 daqiqa', 'Jiddiy', '80 XP'],
-    120 => ['20 daqiqa', 'Kuchli', '120 XP'],
+    120 => ['20 daqiqa', 'Kuçli', '120 XP'],
 ];
 
 function decode_list(?string $json, array $allowed): array
@@ -165,7 +165,7 @@ function page_onboarding(): void
 {
     $user = require_student_login();
     render('onboarding', [
-        'title' => t('Keling, tanishaylik — LingoUz'),
+        'title' => t('Keling, tanişaylik — LingoUz'),
         'user' => $user,
         'motives' => decode_list($user['motives_json'], ONB_MOTIVES),
         'places' => decode_list($user['places_json'], ONB_PLACES),

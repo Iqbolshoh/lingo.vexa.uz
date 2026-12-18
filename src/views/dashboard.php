@@ -12,13 +12,13 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
         <section class="pg-hero">
             <div class="hero-split">
                 <div>
-                    <span class="hero-chip"><?= icon('registon', '', 14) ?> <?= t('O‘quvchi fazosi') ?></span>
+                    <span class="hero-chip"><?= icon('registon', '', 14) ?> <?= t('Öquvçi fazosi') ?></span>
                     <h1><?= t('Assalomu alaykum') ?>, <span style="color:#fde68a"><?= e($user['display_name']) ?></span>!</h1>
                     <p>
                         <?php if ($continue): ?>
-                            <?= t('Bugun «:title» darsini davom ettiramiz. Har kuni 5 daqiqa — va o‘zbek tili sizniki!', ['title' => loc($continue, 'title')]) ?>
+                            <?= t('Bugun «:title» darsini davom ettiramiz. Har kuni 5 daqiqa — va özbek tili sizniki!', ['title' => loc($continue, 'title')]) ?>
                         <?php else: ?>
-                            <?= t('Barcha ochiq darslarni tugatdingiz. Ajoyib! Diplomingizni yuklab oling yoki darslarni takrorlang.') ?>
+                            <?= t('Barça oçiq darslarni tugatdingiz. Ajoyib! Diplomingizni yuklab oling yoki darslarni takrorlang.') ?>
                         <?php endif; ?>
                     </p>
                     <div class="xp-strip">
@@ -28,17 +28,17 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                     </div>
                     <div class="dashboard-cta-row" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
                         <?php if ($continue): ?>
-                            <a href="/lessons/<?= (int) $continue['id'] ?>" class="btn btn-gold btn-lg"><?= icon('play', '', 18) ?> <?= t('Darsni davom ettirish') ?></a>
+                            <a href="/lessons/<?= (int) $continue['id'] ?>" class="btn btn-gold btn-lg"><?= icon('play', '', 18) ?> <?= t('Darsni davom ettiriş') ?></a>
                         <?php endif; ?>
                         <a href="/flashcards" class="btn btn-primary btn-lg"><?= icon('layers', '', 18) ?> <?= t('Aqlli Flashcards') ?></a>
                         <a href="/leaderboard" class="btn btn-glass btn-lg"><?= icon('trophy', '', 18) ?> <?= t('Reyting va Liga') ?></a>
-                        <a href="/courses" class="btn btn-ghost btn-lg" style="color:#fff;border-color:rgba(255,255,255,.2)"><?= icon('book-open', '', 18) ?> <?= t('Barcha kurslar') ?></a>
+                        <a href="/courses" class="btn btn-ghost btn-lg" style="color:#fff;border-color:rgba(255,255,255,.2)"><?= icon('book-open', '', 18) ?> <?= t('Barça kurslar') ?></a>
                     </div>
                 </div>
                 <div class="hero-owl-ring">
                     <?= mascot($continue ? 'welcome' : 'celebrate', 110) ?>
                     <div class="ring" style="--p: <?= $overall ?>">
-                        <div><strong><?= $overall ?>%</strong><span><?= t('umumiy yo‘l') ?></span></div>
+                        <div><strong><?= $overall ?>%</strong><span><?= t('umumiy yöl') ?></span></div>
                     </div>
                 </div>
             </div>
@@ -56,16 +56,16 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                             <span class="tg-conn-dot"></span>
                             <strong><?= t('Telegram bot ulangan') ?>:</strong> <span class="tg-conn-handle">@<?= e($telegramUsername ?: $telegramFirstName) ?></span>
                         </div>
-                        <div class="tg-conn-desc"><?= t('Har kuni 1 ta yangi so‘z, mini-viktorina va streak eslatmalari avtomatik yuboriladi.') ?></div>
+                        <div class="tg-conn-desc"><?= t('Har kuni 1 ta yangi söz, mini-viktorina va streak eslatmalari avtomatik yuboriladi.') ?></div>
                     </div>
                 </div>
                 <div class="tg-conn-actions">
                     <a href="https://t.me/<?= telegram_bot_username() ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-tg btn-sm">
-                        <?= t('Botni ochish') ?> <?= icon('external-link', 'ui-ico', 14) ?>
+                        <?= t('Botni oçiş') ?> <?= icon('external-link', 'ui-ico', 14) ?>
                     </a>
-                    <form method="POST" action="/api/telegram/unlink" style="display:inline" onsubmit="return confirm('<?= t('Rostdan ham Telegram botni hisobingizdan uzmoqchimisiz?') ?>')">
+                    <form method="POST" action="/api/telegram/unlink" style="display:inline" onsubmit="return confirm('<?= t('Rostdan ham Telegram botni hisobingizdan uzmoqçimisiz?') ?>')">
                         <?= lingo_csrf_field() ?>
-                        <button type="submit" class="btn btn-ghost btn-sm tg-unlink-btn"><?= t('Uzish') ?></button>
+                        <button type="submit" class="btn btn-ghost btn-sm tg-unlink-btn"><?= t('Uziş') ?></button>
                     </form>
                 </div>
             </div>
@@ -79,25 +79,25 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" fill="#ffffff"/></svg>
                             <span><?= t('Rasmiy Telegram Bot') ?></span>
                         </span>
-                        <span class="tg-chip-bonus"><?= icon('gift', 'ui-ico', 14) ?> <?= t('+20 XP va 5 tanga sovg‘a!') ?></span>
+                        <span class="tg-chip-bonus"><?= icon('gift', 'ui-ico', 14) ?> <?= t('+20 XP va 5 tanga sovğa!') ?></span>
                     </div>
                     <div class="tg-banner-body">
                         <div class="tg-banner-text">
-                            <h2><?= t('Telegram botimizga ulaning va har kuni 1 ta yangi so‘z o‘rganing!') ?></h2>
-                            <p><?= t('Darslarni tashlab qo‘ymaslik uchun kundalik streak eslatmalari, mini-viktorinalar va ovozli yangi so‘zlar to‘g‘ridan-to‘g‘ri Telegramingizga keladi.') ?></p>
+                            <h2><?= t('Telegram botimizga ulaning va har kuni 1 ta yangi söz örganing!') ?></h2>
+                            <p><?= t('Darslarni taşlab qöymaslik uçun kundalik streak eslatmalari, mini-viktorinalar va ovozli yangi sözlar töğridan-töğri Telegramingizga keladi.') ?></p>
                             <div class="tg-features">
                                 <span class="tg-feat-item"><?= icon('flame', 'ui-ico', 14) ?> <strong><?= t('Streak eslatmasi') ?></strong></span>
-                                <span class="tg-feat-item"><?= icon('book-open', 'ui-ico', 14) ?> <strong><?= t('Kunlik 1 ta yangi so‘z') ?></strong></span>
+                                <span class="tg-feat-item"><?= icon('book-open', 'ui-ico', 14) ?> <strong><?= t('Kunlik 1 ta yangi söz') ?></strong></span>
                                 <span class="tg-feat-item"><?= icon('target', 'ui-ico', 14) ?> <strong><?= t('Interaktiv mini-testlar') ?></strong></span>
-                                <span class="tg-feat-item"><?= icon('zap', 'ui-ico', 14) ?> <strong><?= t('1 bosishda ulanish') ?></strong></span>
+                                <span class="tg-feat-item"><?= icon('zap', 'ui-ico', 14) ?> <strong><?= t('1 bosişda ulaniş') ?></strong></span>
                             </div>
                         </div>
                         <div class="tg-banner-action">
                             <a href="<?= e($telegramLinkUrl) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-telegram-cta" id="btnTgConnect">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" fill="#0284c7"/></svg>
-                                <span><?= t('Botni ulash (1 bosishda)') ?></span> <?= icon('external-link', 'ui-ico', 14) ?>
+                                <span><?= t('Botni ulaş (1 bosişda)') ?></span> <?= icon('external-link', 'ui-ico', 14) ?>
                             </a>
-                            <div class="tg-btn-subtext"><?= t('Telegram ochiladi va «Start»ni bosish kifoya') ?></div>
+                            <div class="tg-btn-subtext"><?= t('Telegram oçiladi va «Start»ni bosiş kifoya') ?></div>
                         </div>
                     </div>
                 </div>
@@ -157,11 +157,11 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
         <div class="stat-grid">
             <div class="stat-tile tone-lapis">
                 <span class="stat-ico"><?= icon('check-circle', '', 22) ?></span>
-                <div><strong><?= $totalDone ?> / <?= $totalLessons ?></strong><span><?= t('o‘zlashtirilgan darslar') ?></span></div>
+                <div><strong><?= $totalDone ?> / <?= $totalLessons ?></strong><span><?= t('özlaştirilgan darslar') ?></span></div>
             </div>
             <div class="stat-tile tone-emerald">
                 <span class="stat-ico"><?= icon('book-open', '', 22) ?></span>
-                <div><strong><?= $wordsLearned ?></strong><span><?= t('o‘rganilgan so‘zlar') ?></span></div>
+                <div><strong><?= $wordsLearned ?></strong><span><?= t('örganilgan sözlar') ?></span></div>
             </div>
             <div class="stat-tile tone-gold">
                 <span class="stat-ico"><?= icon('star', '', 22) ?></span>
@@ -170,7 +170,7 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                     <div class="bar bar-gold"><i style="width: <?= $level['percent'] ?>%"></i></div>
                 </div>
             </div>
-            <div class="stat-tile tone-ruby" id="streakStatTile" style="cursor:pointer" title="<?= t('Streak quvvatini his qilish uchun bosing!') ?>" onclick="if(typeof SoundFX!=='undefined'){SoundFX.streak();}if(typeof showFloatingXP==='function'){showFloatingXP(this, '<?= (int)$user['streak_days'] ?> kun streak!');}">
+            <div class="stat-tile tone-ruby" id="streakStatTile" style="cursor:pointer" title="<?= t('Streak quvvatini his qiliş uçun bosing!') ?>" onclick="if(typeof SoundFX!=='undefined'){SoundFX.streak();}if(typeof showFloatingXP==='function'){showFloatingXP(this, '<?= (int)$user['streak_days'] ?> kun streak!');}">
                 <span class="stat-ico flame-spark"><?= icon('flame', '', 22) ?></span>
                 <div style="flex:1">
                     <strong><?= $todayXp ?> / <?= $goalXp ?> XP</strong><span><?= $goalPct >= 100 ? t('Bugungi maqsad bajarildi!') : t('bugungi maqsad') ?></span>
@@ -185,15 +185,15 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                     <div class="card for-you tone-gold">
                         <?= mascot('learning', 72, 'owl--mini') ?>
                         <div style="flex:1;min-width:200px">
-                            <div class="small" style="font-weight:800;letter-spacing:.6px;color:#b45309;text-transform:uppercase"><?= t('Siz uchun tavsiya') ?></div>
+                            <div class="small" style="font-weight:800;letter-spacing:.6px;color:#b45309;text-transform:uppercase"><?= t('Siz uçun tavsiya') ?></div>
                             <strong style="font-family:var(--font-heading);font-size:20px;color:var(--ink)"><?= e(loc($recommended, 'title')) ?></strong>
                             <?php if ($interests): ?>
                                 <div class="chip-cloud" style="margin-top:6px"><?php foreach (array_slice($interests, 0, 4) as $k): ?><span class="tag tag-gold"><?= t(ONB_INTERESTS[$k][0]) ?></span><?php endforeach; ?></div>
                             <?php endif; ?>
                         </div>
                         <div class="adm-actions">
-                            <a href="/courses/<?= (int) $recommended['id'] ?>" class="btn btn-primary btn-sm"><?= icon('play', '', 14) ?> <?= t('Ochish') ?></a>
-                            <a href="/onboarding" class="btn btn-ghost btn-sm"><?= t('Qiziqishlarim') ?></a>
+                            <a href="/courses/<?= (int) $recommended['id'] ?>" class="btn btn-primary btn-sm"><?= icon('play', '', 14) ?> <?= t('Oçiş') ?></a>
+                            <a href="/onboarding" class="btn btn-ghost btn-sm"><?= t('Qiziqişlarim') ?></a>
                         </div>
                     </div>
                 <?php endif; ?>
@@ -202,7 +202,7 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                     <div style="flex:1;min-width:220px">
                         <div class="small" style="font-weight:800;letter-spacing:.6px;color:#b45309;text-transform:uppercase"><?= t('Tez orada') ?></div>
                         <strong style="font-family:var(--font-heading);font-size:18px;color:var(--ink)"><?= t('LingoUz Premium') ?></strong>
-                        <p class="small muted" style="margin:4px 0 0"><?= t('Asosiy darslar bepul qoladi. Qiziq bo‘lsa, belgilang — ishga tushganda birinchi bo‘lib xabar beramiz.') ?></p>
+                        <p class="small muted" style="margin:4px 0 0"><?= t('Asosiy darslar bepul qoladi. Qiziq bölsa, belgilang — işga tuşganda birinçi bölib xabar beramiz.') ?></p>
                     </div>
                     <?php foreach (PREMIUM_PLANS as $plan => [$name, $price, $desc]): ?>
                         <form method="POST" action="/premium/interest" class="premium-plan">
@@ -216,19 +216,19 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                         </form>
                     <?php endforeach; ?>
                 </div>
-                <h2 class="section-h"><?= icon('layers', '', 24) ?> <?= t('Mening kurslarim') ?> <small><?= t('Keyingi dars uchun testdan 80%+ kerak') ?></small></h2>
+                <h2 class="section-h"><?= icon('layers', '', 24) ?> <?= t('Mening kurslarim') ?> <small><?= t('Keyingi dars uçun testdan 80%+ kerak') ?></small></h2>
                 <div class="course-grid">
                     <?php foreach ($courseStates as $cs): $c = $cs['course']; ?>
                         <?php require __DIR__ . '/partials/course_card.php'; ?>
                     <?php endforeach; ?>
                 </div>
 
-                <h2 class="section-h"><?= icon('target', '', 24) ?> <?= t('So‘nggi natijalar') ?></h2>
+                <h2 class="section-h"><?= icon('target', '', 24) ?> <?= t('Sönggi natijalar') ?></h2>
                 <div class="card">
                     <?php if (!$recent && ($user['placement_score'] === null)): ?>
                         <div class="empty">
                             <?= mascot('sleeping', 90) ?>
-                            <?= t('Hali test topshirilmagan. Birinchi darsni boshlang — natijalar shu yerda ko‘rinadi!') ?>
+                            <?= t('Hali test topşirilmagan. Birinçi darsni boşlang — natijalar şu yerda körinadi!') ?>
                         </div>
                     <?php else: ?>
                         <div class="review-list">
@@ -249,8 +249,8 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                                     <span class="mark"><?= icon('check-circle', '', 18) ?></span>
                                     <div class="row-between">
                                         <div>
-                                            <h4><?= t('Darajani aniqlash testi') ?> <span class="tag tag-gold" style="margin-left:6px;font-size:11px;"><?= e($user['language_level']) ?></span></h4>
-                                            <div class="small muted"><?= t('Boshlang‘ich daraja testi') ?> · +20 XP</div>
+                                            <h4><?= t('Darajani aniqlaş testi') ?> <span class="tag tag-gold" style="margin-left:6px;font-size:11px;"><?= e($user['language_level']) ?></span></h4>
+                                            <div class="small muted"><?= t('Boşlanğiç daraja testi') ?> · +20 XP</div>
                                         </div>
                                         <span class="heat heat-<?= mastery_label((int) $user['placement_score'])[1] ?>"><?= (int) $user['placement_score'] ?>%</span>
                                     </div>
@@ -266,7 +266,7 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                 <div class="card tone-gold leaderboard-widget">
                     <div class="row-between" style="align-items:center;margin-bottom:12px">
                         <h3 class="card-title" style="margin:0"><span class="icon-wrap"><?= icon('trophy', '', 20) ?></span> <?= t('Haftalik Liga (Top 5)') ?></h3>
-                        <a href="/leaderboard" class="small" style="font-weight:700;color:var(--gold-dark);"><?= t('Barchasi →') ?></a>
+                        <a href="/leaderboard" class="small" style="font-weight:700;color:var(--gold-dark);"><?= t('Barçasi →') ?></a>
                     </div>
                     <?php if (!empty($topLeaders)): ?>
                         <div class="mini-leader-list">
@@ -288,7 +288,7 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                         </div>
                     <?php endif; ?>
                     <div class="widget-user-rank" style="margin-top:12px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.1);display:flex;justify-content:space-between;align-items:center;">
-                        <span class="small muted"><?= t('Sizning o‘rningiz:') ?> <strong>#<?= $myRank ?></strong></span>
+                        <span class="small muted"><?= t('Sizning örningiz:') ?> <strong>#<?= $myRank ?></strong></span>
                         <a href="/leaderboard" class="btn btn-primary btn-xs"><?= t('Reyting jadvali') ?></a>
                     </div>
                 </div>
@@ -299,16 +299,16 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                         <?= mascot('smart', 54, 'owl--mini') ?>
                         <div>
                             <strong style="display:block;color:#0f766e;font-size:16px"><?= t('Aqlli Flashcards') ?></strong>
-                            <p class="small" style="color:#115e59;margin:2px 0 0"><?= t('So‘zlarni 3D kartochkalarda tezkor takrorlang va +2 XP to‘plang!') ?></p>
+                            <p class="small" style="color:#115e59;margin:2px 0 0"><?= t('Sözlarni 3D kartoçkalarda tezkor takrorlang va +2 XP töplang!') ?></p>
                         </div>
                     </div>
                     <a href="/flashcards" class="btn btn-emerald btn-sm btn-block" style="margin-top:12px;background:#0d9488;border-color:#0f766e;color:#fff">
-                        <?= icon('layers', '', 16) ?> <?= t('Mashqni boshlash') ?>
+                        <?= icon('layers', '', 16) ?> <?= t('Maşqni boşlaş') ?>
                     </a>
                 </div>
 
                 <div class="card tone-gold">
-                    <h3 class="card-title"><span class="icon-wrap"><?= icon('trophy', '', 20) ?></span> <?= t('Nishonlar') ?></h3>
+                    <h3 class="card-title"><span class="icon-wrap"><?= icon('trophy', '', 20) ?></span> <?= t('Nişonlar') ?></h3>
                     <div class="bdg-grid">
                         <?php foreach ($badges as $b): ?>
                             <div class="bdg-item <?= $b['earned_at'] ? '' : 'is-off' ?>" title="<?= e(t($b['description'])) ?>">
@@ -329,16 +329,16 @@ $goalPct = min(100, (int) round($todayXp / $goalXp * 100));
                                 <span class="tag tag-lapis"><?= e($time) ?> <?= e($zone) ?></span>
                             <?php endforeach; ?>
                         </div>
-                        <a href="/live" class="btn btn-primary btn-sm btn-block"><?= icon('video', '', 16) ?> <?= t('Xonaga o‘tish') ?></a>
+                        <a href="/live" class="btn btn-primary btn-sm btn-block"><?= icon('video', '', 16) ?> <?= t('Xonaga ötiş') ?></a>
                     <?php else: ?>
-                        <p class="small muted"><?= t('Yaqin kunlarda jonli dars rejalashtirilmagan. Ustoz yangi vaqt e’lon qilganda shu yerda ko‘rinadi.') ?></p>
+                        <p class="small muted"><?= t('Yaqin kunlarda jonli dars rejalaştirilmagan. Ustoz yangi vaqt e’lon qilganda şu yerda körinadi.') ?></p>
                     <?php endif; ?>
                 </div>
 
                 <div class="card tone-emerald">
                     <h3 class="card-title"><span class="icon-wrap"><?= icon('heart', '', 20) ?></span> <?= t('Kunlik maslahat') ?></h3>
-                    <p class="small muted"><?= t('Har kuni 5 daqiqa yetarli: o‘qish bo‘limidagi gaplarni baland ovozda takrorlang. Farzandingiz bilan o‘qisangiz — navbatma-navbat ayting.') ?></p>
-                    <a href="/parent-tips" class="btn btn-ghost btn-sm btn-block" style="margin-top:10px"><?= t('Samarali o‘rganish qo‘llanmasi') ?></a>
+                    <p class="small muted"><?= t('Har kuni 5 daqiqa yetarli: öqiş bölimidagi gaplarni baland ovozda takrorlang. Farzandingiz bilan öqisangiz — navbatma-navbat ayting.') ?></p>
+                    <a href="/parent-tips" class="btn btn-ghost btn-sm btn-block" style="margin-top:10px"><?= t('Samarali örganiş qöllanmasi') ?></a>
                 </div>
             </aside>
         </div>

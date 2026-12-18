@@ -7,9 +7,9 @@
             <div class="pp-404-owl"><?= mascot('mistake', 140) ?></div>
             <h1><?= t('Sahifa topilmadi (404)') ?></h1>
             <p>
-                <?= t('Lingo ham bu sahifani topa olmadi. U mavjud emas yoki boshqa manzilga ko‘chirilgan bo‘lishi mumkin.') ?>
+                <?= t('Lingo ham bu sahifani topa olmadi. U mavjud emas yoki boşqa manzilga köçirilgan bölişi mumkin.') ?>
             </p>
-            <a href="/" class="btn btn-primary btn-lg"><?= icon('registon', '', 18) ?> <?= t('Bosh sahifaga qaytish') ?></a>
+            <a href="/" class="btn btn-primary btn-lg"><?= icon('registon', '', 18) ?> <?= t('Boş sahifaga qaytiş') ?></a>
         </div>
     </div>
 </div>

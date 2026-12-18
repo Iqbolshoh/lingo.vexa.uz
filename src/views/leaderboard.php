@@ -40,18 +40,18 @@ foreach ([1 => 'silver', 0 => 'gold', 2 => 'bronze'] as $i => $metal) {
             <div class="lb-hero-grid">
                 <div class="lb-hero-text">
                     <div class="crumbs">
-                        <a href="/"><?= t('Bosh sahifa') ?></a> <span>/</span>
+                        <a href="/"><?= t('Boş sahifa') ?></a> <span>/</span>
                         <?php if ($currentUser): ?><a href="/dashboard"><?= t('Mening sahifam') ?></a> <span>/</span><?php endif; ?>
                         <span><?= t('Reyting va Liga') ?></span>
                     </div>
-                    <h1><?= icon('trophy', 'lb-h1-ico', 32) ?> <?= t('O‘quvchilar Reytingi va Haftalik Liga') ?></h1>
-                    <p><?= t('Darslarni bajaring, yangi so‘zlar o‘rganing va XP to‘plab yetakchilar safidan joy oling!') ?></p>
+                    <h1><?= icon('trophy', 'lb-h1-ico', 32) ?> <?= t('Öquvçilar Reytingi va Haftalik Liga') ?></h1>
+                    <p><?= t('Darslarni bajaring, yangi sözlar örganing va XP töplab yetakçilar safidan joy oling!') ?></p>
                 </div>
 
                 <?php if ($currentUser && $myRank !== null): ?>
                     <div class="lb-me-card">
                         <div class="lb-me-rank">
-                            <span class="lb-me-label"><?= t('Sizning o‘rningiz:') ?></span>
+                            <span class="lb-me-label"><?= t('Sizning örningiz:') ?></span>
                             <strong>#<?= (int) $myRank ?></strong>
                         </div>
                         <div class="lb-me-stats">
@@ -59,9 +59,9 @@ foreach ([1 => 'silver', 0 => 'gold', 2 => 'bronze'] as $i => $metal) {
                             <span class="lb-me-stat"><?= icon('flame', 'lb-ico-flame', 16) ?> <?= t(':n kunlik streak', ['n' => (int) $currentUser['streak_days']]) ?></span>
                         </div>
                         <?php if ($lbGap !== null): ?>
-                            <div class="lb-me-gap"><?= icon('target', '', 15) ?> <?= t('Keyingi o‘ringacha :n XP qoldi', ['n' => $lbGap]) ?></div>
+                            <div class="lb-me-gap"><?= icon('target', '', 15) ?> <?= t('Keyingi öringaça :n XP qoldi', ['n' => $lbGap]) ?></div>
                         <?php elseif ((int) $myRank === 1): ?>
-                            <div class="lb-me-gap is-top"><?= icon('crown', '', 15) ?> <?= t('Siz yetakchisiz!') ?></div>
+                            <div class="lb-me-gap is-top"><?= icon('crown', '', 15) ?> <?= t('Siz yetakçisiz!') ?></div>
                         <?php endif; ?>
                     </div>
                 <?php else: ?>
@@ -75,7 +75,7 @@ foreach ([1 => 'silver', 0 => 'gold', 2 => 'bronze'] as $i => $metal) {
         <!-- Top 3 Podium -->
         <?php if (!empty($podium)): ?>
             <section class="lb-podium-section">
-                <h2 class="lb-section-title"><?= icon('trophy', '', 22) ?> <?= t('Haftalik Shohsupa (Top 3)') ?></h2>
+                <h2 class="lb-section-title"><?= icon('trophy', '', 22) ?> <?= t('Haftalik Şohsupa (Top 3)') ?></h2>
                 <div class="lb-podium">
                     <?php foreach ($podium as $p):
                         $r = $p['row'];
@@ -111,16 +111,16 @@ foreach ([1 => 'silver', 0 => 'gold', 2 => 'bronze'] as $i => $metal) {
         <!-- Ranking Table -->
         <section class="lb-board">
             <div class="lb-board-head">
-                <h2 class="lb-section-title"><?= icon('users', '', 22) ?> <?= t('To‘liq reyting jadvali') ?></h2>
-                <span class="lb-count"><?= t('Jami :n nafar o‘quvchi', ['n' => count($leaders)]) ?></span>
+                <h2 class="lb-section-title"><?= icon('users', '', 22) ?> <?= t('Töliq reyting jadvali') ?></h2>
+                <span class="lb-count"><?= t('Jami :n nafar öquvçi', ['n' => count($leaders)]) ?></span>
             </div>
 
             <div class="lb-table-wrap">
                 <table class="lb-table">
                     <thead>
                         <tr>
-                            <th class="lb-c-rank"><?= t('O‘rin') ?></th>
-                            <th class="lb-c-user"><?= t('O‘quvchi') ?></th>
+                            <th class="lb-c-rank"><?= t('Örin') ?></th>
+                            <th class="lb-c-user"><?= t('Öquvçi') ?></th>
                             <th class="lb-c-level"><?= t('Darajasi') ?></th>
                             <th class="lb-c-streak"><?= t('Ketma-ketlik') ?></th>
                             <th class="lb-c-lessons"><?= t('Tugatilgan darslar') ?></th>
@@ -176,13 +176,13 @@ foreach ([1 => 'silver', 0 => 'gold', 2 => 'bronze'] as $i => $metal) {
             <div class="lb-tip">
                 <div class="lb-tip-owl"><?= mascot('thinking', 64) ?></div>
                 <div class="lb-tip-content">
-                    <h4><?= t('Qanday qilib reytingda yuqoriga ko‘tarilish mumkin?') ?></h4>
-                    <p><?= t('Har bir darsni tugatish, testlardan 80%+ olish, Flashcards orqali so‘z takrorlash va har kuni kirib streak saqlash sizga qo‘shimcha XP beradi!') ?></p>
+                    <h4><?= t('Qanday qilib reytingda yuqoriga kötariliş mumkin?') ?></h4>
+                    <p><?= t('Har bir darsni tugatiş, testlardan 80%+ oliş, Flashcards orqali söz takrorlaş va har kuni kirib streak saqlaş sizga qöşimça XP beradi!') ?></p>
                 </div>
                 <?php if ($currentUser): ?>
-                    <a href="/courses" class="btn btn-gold btn-sm"><?= icon('play', '', 16) ?> <?= t('Dars boshlash') ?></a>
+                    <a href="/courses" class="btn btn-gold btn-sm"><?= icon('play', '', 16) ?> <?= t('Dars boşlaş') ?></a>
                 <?php else: ?>
-                    <a href="/register" class="btn btn-gold btn-sm"><?= icon('arrow-right', '', 16) ?> <?= t('Ro‘yxatdan o‘tish') ?></a>
+                    <a href="/register" class="btn btn-gold btn-sm"><?= icon('arrow-right', '', 16) ?> <?= t('Röyxatdan ötiş') ?></a>
                 <?php endif; ?>
             </div>
         </section>

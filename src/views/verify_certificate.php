@@ -16,13 +16,13 @@
                     <?= t('Haqiqiy Diplom / Sertifikat') ?>
                 </h1>
                 <p class="verify-card-desc">
-                    <?= t('Ushbu sertifikat LingoUz Onlayn Ta’lim Akademiyasi ma’lumotlar bazasida ro‘yxatdan o‘tgan va haqiqiyligi to‘liq tasdiqlanadi.') ?>
+                    <?= t('Uşbu sertifikat LingoUz Onlayn Ta’lim Akademiyasi ma’lumotlar bazasida röyxatdan ötgan va haqiqiyligi töliq tasdiqlanadi.') ?>
                 </p>
 
                 <div class="cert-verify-details">
                     <div class="cert-detail-grid">
                         <div class="cert-detail-item">
-                            <span class="cert-detail-label"><?= t('O‘quvchi (Egasi)') ?></span>
+                            <span class="cert-detail-label"><?= t('Öquvçi (Egasi)') ?></span>
                             <div class="cert-detail-val">
                                 <?= e($student['display_name']) ?>
                             </div>
@@ -46,7 +46,7 @@
                             </div>
                         </div>
                         <div class="cert-detail-item">
-                            <span class="cert-detail-label"><?= t('O‘zlashtirish ko‘rsatkichi') ?></span>
+                            <span class="cert-detail-label"><?= t('Özlaştiriş körsatkiçi') ?></span>
                             <div class="cert-detail-val success">
                                 <?= (int) ($state['mastery'] ?? 100) ?>% (<?= (int) $state['completed'] ?> / <?= (int) $state['total'] ?> <?= t('dars') ?>)
                             </div>
@@ -62,10 +62,10 @@
 
                 <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
                     <a href="/certificate?course=<?= (int) $course['id'] ?>" class="btn btn-primary btn-lg">
-                        <?= icon('award', '', 18) ?> <?= t('Diplomni to‘liq ko‘rish / Chop etish') ?>
+                        <?= icon('award', '', 18) ?> <?= t('Diplomni töliq köriş / Çop etiş') ?>
                     </a>
                     <a href="/courses" class="btn btn-outline btn-lg">
-                        <?= icon('book-open', '', 18) ?> <?= t('Barcha kurslar') ?>
+                        <?= icon('book-open', '', 18) ?> <?= t('Barça kurslar') ?>
                     </a>
                 </div>
             </div>
@@ -84,7 +84,7 @@
                     <?= t('Sertifikat topilmadi yoki hali yopiq') ?>
                 </h1>
                 <p class="verify-card-desc">
-                    <?= e($error ?? t('Kiritilgan identifikatsiya raqamiga mos sertifikat mavjud emas yoki o‘quvchi kurs darslarini hali to‘liq yakunlamagan.')) ?>
+                    <?= e($error ?? t('Kiritilgan identifikatsiya raqamiga mos sertifikat mavjud emas yoki öquvçi kurs darslarini hali töliq yakunlamagan.')) ?>
                 </p>
 
                 <div style="display: inline-block; background: var(--sunken); border: 1px solid var(--line); padding: 8px 20px; border-radius: 8px; font-family: monospace; font-size: 16px; font-weight: 700; color: var(--ink-soft); margin-bottom: 28px;">
@@ -93,7 +93,7 @@
 
                 <div>
                     <a href="/courses" class="btn btn-primary btn-lg">
-                        <?= icon('arrow-left', '', 18) ?> <?= t('Kurslar katalogiga o‘tish') ?>
+                        <?= icon('arrow-left', '', 18) ?> <?= t('Kurslar katalogiga ötiş') ?>
                     </a>
                 </div>
             </div>

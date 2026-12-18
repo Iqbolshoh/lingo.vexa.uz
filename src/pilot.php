@@ -10,13 +10,13 @@ declare(strict_types=1);
 
 const PILOT_GROUPS = [
     'travel' => 'Turist / xalqaro talaba',
-    'ru' => 'Rus tilidagi boshlang‘ichlar',
+    'ru' => 'Rus tilidagi boşlanğiçlar',
     'diaspora' => 'Diaspora oilasi farzandlari',
 ];
 
 const PREMIUM_PLANS = [
-    'premium' => ['Premium', '49 000 so‘m / oy', 'To‘liq kurslar, audio, progress va takrorlash'],
-    'family' => ['Family', '99 000 so‘m / oy', 'Bir obuna — oiladagi bir nechta o‘quvchi'],
+    'premium' => ['Premium', '49 000 söm / oy', 'Töliq kurslar, audio, progress va takrorlaş'],
+    'family' => ['Family', '99 000 söm / oy', 'Bir obuna — oiladagi bir neçta öquvçi'],
 ];
 
 // ---------------------------------------------------------------- learner side
@@ -37,7 +37,7 @@ function action_lesson_feedback(int $lessonId): void
     }
     $rating = (int) ($_POST['rating'] ?? 0);
     if ($rating < 1 || $rating > 5) {
-        flash('error', t('Iltimos, 1 dan 5 gacha yulduzcha tanlang.'));
+        flash('error', t('Iltimos, 1 dan 5 gaça yulduzça tanlang.'));
         app_redirect("/lessons/{$lessonId}/result");
     }
     $comment = mb_substr(trim((string) ($_POST['comment'] ?? '')), 0, 500);
@@ -45,7 +45,7 @@ function action_lesson_feedback(int $lessonId): void
         INSERT INTO lesson_feedback (user_id, lesson_id, rating, comment, created_at) VALUES (?, ?, ?, ?, NOW())
         ON DUPLICATE KEY UPDATE rating = VALUES(rating), comment = VALUES(comment), created_at = NOW()
     ')->execute([$user['id'], $lessonId, $rating, $comment !== '' ? $comment : null]);
-    flash('success', t('Rahmat! Fikringiz darslarni yaxshilashga yordam beradi.'));
+    flash('success', t('Rahmat! Fikringiz darslarni yaxşilaşga yordam beradi.'));
     app_redirect("/lessons/{$lessonId}/result");
 }
 
@@ -67,7 +67,7 @@ function action_premium_interest(): void
         db()->prepare('INSERT INTO premium_interest (user_id, plan, source, created_at) VALUES (?, ?, ?, NOW())')
             ->execute([$user['id'], $plan, mb_substr((string) ($_POST['source'] ?? 'dashboard'), 0, 40)]);
     }
-    flash('success', t('Rahmat! :plan ishga tushganda sizga birinchi bo‘lib xabar beramiz.', ['plan' => PREMIUM_PLANS[$plan][0]], false));
+    flash('success', t('Rahmat! :plan işga tuşganda sizga birinçi bölib xabar beramiz.', ['plan' => PREMIUM_PLANS[$plan][0]], false));
     app_redirect('/dashboard#premium');
 }
 
@@ -200,7 +200,7 @@ function page_admin_pilot_data(string $scope): array
         $segments[$k] = ['label' => $label] + pilot_metrics(array_values(array_filter($users, fn ($u) => ($u[$key] ?? '') === $k)), $agg);
     }
     if ($scope === 'all') {
-        $segments[''] = ['label' => 'Yo‘nalish tanlanmagan'] + pilot_metrics(array_values(array_filter($users, fn ($u) => !isset($labels[$u['track'] ?? '']))), $agg);
+        $segments[''] = ['label' => 'Yönaliş tanlanmagan'] + pilot_metrics(array_values(array_filter($users, fn ($u) => !isset($labels[$u['track'] ?? '']))), $agg);
     }
     $total = ['label' => 'Jami'] + pilot_metrics($users, $agg);
 

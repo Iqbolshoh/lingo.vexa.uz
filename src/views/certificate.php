@@ -1,9 +1,9 @@
 <link rel="stylesheet" href="/assets/pages-student.css?v=<?= filemtime(__DIR__ . '/../../public/assets/pages-student.css') ?>">
 <div class="certificate-page ps-cert">
     <div class="container text-center print-hide ps-cert-toolbar">
-        <a href="/dashboard" class="btn btn-outline btn-sm" onclick="if(typeof SoundFX!=='undefined')SoundFX.click()"><?= t('← O‘quvchi paneliga qaytish') ?></a>
+        <a href="/dashboard" class="btn btn-outline btn-sm" onclick="if(typeof SoundFX!=='undefined')SoundFX.click()"><?= t('← Öquvçi paneliga qaytiş') ?></a>
         <button onclick="if(typeof SoundFX!=='undefined')SoundFX.click();window.print()" class="btn btn-primary btn-sm">
-            <?= icon('download', '', 16) ?> <?= t('Sertifikatni Chop Etish / PDF Saqlash') ?>
+            <?= icon('download', '', 16) ?> <?= t('Sertifikatni Çop Etiş / PDF Saqlaş') ?>
         </button>
     </div>
 
@@ -30,19 +30,19 @@
 
                 <div class="cert-header">
                     <div class="cert-institution">GULOMOV’S ACADEMY • LINGOUZ</div>
-                    <div class="cert-subtitle"><?= t('O‘ZBEK TILI ONLAYN AKADEMIYASI') ?></div>
+                    <div class="cert-subtitle"><?= t('ÖZBEK TILI ONLAYN AKADEMIYASI') ?></div>
                 </div>
 
                 <div class="cert-title-wrap">
                     <h1 class="cert-main-title"><?= t('DIPLOM') ?></h1>
-                    <div class="cert-award-tag"><?= icon('award', '', 16) ?> <?= t('O‘ZBEK TILI BILIMDONI') ?></div>
+                    <div class="cert-award-tag"><?= icon('award', '', 16) ?> <?= t('ÖZBEK TILI BILIMDONI') ?></div>
                 </div>
 
                 <div class="cert-body">
-                    <p class="cert-presentation"><?= t('Ushbu diplom faxr bilan topshiriladi:') ?></p>
+                    <p class="cert-presentation"><?= t('Uşbu diplom faxr bilan topşiriladi:') ?></p>
                     <div class="cert-student-name"><?= e($student['display_name']) ?></div>
                     <p class="cert-description">
-                        <?= t('O‘zbek tilini mehr bilan o‘rgangani, <strong>«:course»</strong> kursining :n ta darsini, interaktiv mashqlar va testlarni muvaffaqiyatli topshirib, o‘rtacha <strong>:mastery%</strong> natija bilan tamomlagani uchun!', ['course' => loc($course, 'title'), 'n' => (int) $state['total'], 'mastery' => (int) $state['mastery']]) ?>
+                        <?= t('Özbek tilini mehr bilan örgangani, <strong>«:course»</strong> kursining :n ta darsini, interaktiv maşqlar va testlarni muvaffaqiyatli topşirib, örtaça <strong>:mastery%</strong> natija bilan tamomlagani uçun!', ['course' => loc($course, 'title'), 'n' => (int) $state['total'], 'mastery' => (int) $state['mastery']]) ?>
                     </p>
                 </div>
 
@@ -66,7 +66,7 @@
                         ?>
                         <div class="cert-qr-wrap">
                             <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=2&data=<?= urlencode($verifyUrl) ?>" alt="QR Code" width="68" height="68" class="cert-qr-img">
-                            <a href="/verify/<?= $certCode ?>" target="_blank" class="cert-qr-subtext"><?= t('Tekshirish') ?> <?= icon('external-link', 'ui-ico', 14) ?></a>
+                            <a href="/verify/<?= $certCode ?>" target="_blank" class="cert-qr-subtext"><?= t('Tekşiriş') ?> <?= icon('external-link', 'ui-ico', 14) ?></a>
                         </div>
                     </div>
 

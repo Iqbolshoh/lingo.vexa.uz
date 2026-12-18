@@ -8,13 +8,13 @@ declare(strict_types=1);
  */
 
 const QUESTION_TYPES = [
-    'choice' => 'Variant tanlash',
-    'listen' => 'Tinglab topish',
-    'build' => 'Gap tuzish (so‘z bloklari)',
-    'fill' => 'So‘zni yozish',
+    'choice' => 'Variant tanlaş',
+    'listen' => 'Tinglab topiş',
+    'build' => 'Gap tuziş (söz bloklari)',
+    'fill' => 'Sözni yoziş',
 ];
 
-const COURSE_THEMES = ['lapis' => 'Lojuvard (ko‘k)', 'gold' => 'Oltin', 'emerald' => 'Zumrad', 'ruby' => 'Yoqut'];
+const COURSE_THEMES = ['lapis' => 'Lojuvard (kök)', 'gold' => 'Oltin', 'emerald' => 'Zumrad', 'ruby' => 'Yoqut'];
 
 const LESSON_ICONS = ['book-open', 'message-square', 'users', 'hash', 'palette', 'apple', 'heart', 'sparkles', 'registon', 'coins', 'star', 'map-pin', 'video', 'target', 'trophy'];
 
@@ -315,10 +315,10 @@ function mastery_label(int $percent): array
 {
     [$label, $tone] = match (true) {
         $percent >= 90 => ['A’lo', 'excellent'],
-        $percent >= 80 => ['O‘zlashtirildi', 'good'],
+        $percent >= 80 => ['Özlaştirildi', 'good'],
         $percent >= 50 => ['Rivojlanmoqda', 'mid'],
-        $percent > 0 => ['Qayta ishlash kerak', 'low'],
-        default => ['Boshlanmagan', 'none'],
+        $percent > 0 => ['Qayta işlaş kerak', 'low'],
+        default => ['Boşlanmagan', 'none'],
     };
     return [t($label), $tone];
 }
@@ -326,7 +326,7 @@ function mastery_label(int $percent): array
 /** Zones every live session is shown in: Uzbekistan, Europe and the US. */
 function live_timezones(): array
 {
-    return ['Asia/Tashkent' => 'Toshkent', 'Europe/London' => 'London', 'America/New_York' => 'ET', 'America/Chicago' => 'CT', 'America/Los_Angeles' => 'PT'];
+    return ['Asia/Tashkent' => 'Toşkent', 'Europe/London' => 'London', 'America/New_York' => 'ET', 'America/Chicago' => 'CT', 'America/Los_Angeles' => 'PT'];
 }
 
 /** starts_at is stored in UTC; returns "Sat, Nov 22 · 11:00 ET" style labels for the US zones. */
@@ -380,18 +380,18 @@ function clear_login_failures(string $ip): void
 }
 
 const AGE_BANDS = ['7-8', '9-10', '11', '12-17', '18+'];
-const AGE_LABELS = ['7-8' => '7–8 yosh', '9-10' => '9–10 yosh', '11' => '11 yosh', '12-17' => '12–17 yosh', '18+' => 'Kattalar (18+)'];
+const AGE_LABELS = ['7-8' => '7–8 yoş', '9-10' => '9–10 yoş', '11' => '11 yoş', '12-17' => '12–17 yoş', '18+' => 'Kattalar (18+)'];
 const LEVELS = ['A0', 'A1', 'A2'];
 const TIMEZONES = [
-    'Asia/Tashkent' => 'Toshkent (UZT)',
+    'Asia/Tashkent' => 'Toşkent (UZT)',
     'Europe/London' => 'London (GMT/BST)',
     'Europe/Berlin' => 'Markaziy Yevropa (CET)',
     'Europe/Moscow' => 'Moskva (MSK)',
     'Asia/Seoul' => 'Seul / Tokio (KST)',
-    'America/New_York' => 'AQSh Sharqiy (ET) — Nyu-York',
-    'America/Chicago' => 'AQSh Markaziy (CT) — Chikago',
-    'America/Denver' => 'AQSh Tog‘li (MT) — Denver',
-    'America/Los_Angeles' => 'AQSh Tinch okeani (PT) — Los-Anjeles',
+    'America/New_York' => 'AQŞ Şarqiy (ET) — Nyu-York',
+    'America/Chicago' => 'AQŞ Markaziy (CT) — Çikago',
+    'America/Denver' => 'AQŞ Toğli (MT) — Denver',
+    'America/Los_Angeles' => 'AQŞ Tinç okeani (PT) — Los-Anjeles',
 ];
 
 /** Old rows hold labels like "America/New_York (EST)"; map them to a known key. */

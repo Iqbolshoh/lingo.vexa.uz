@@ -361,7 +361,7 @@ function require_csrf_or_bounce(): void
     if ($wantsJson) {
         json_response(['ok' => false, 'error' => 'csrf'], 419);
     }
-    flash('error', t('Sahifa eskirib qolgan edi. Iltimos, qaytadan urinib ko‘ring.'));
+    flash('error', t('Sahifa eskirib qolgan edi. Iltimos, qaytadan urinib köring.'));
     $back = (string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH);
     app_redirect($back !== '' && str_starts_with($back, '/') && !str_starts_with($back, '//') ? $back : '/');
 }
@@ -533,14 +533,8 @@ function render(string $view, array $data = []): void
         ob_start();
         require $layoutPath;
         $html = ob_get_clean();
-        if (locale() !== 'en') {
-            $html = to_new_latin_html($html);
-        }
-        echo $html;
+        echo $html;   // Uzbek is written in the new alphabet at the source: nothing converts on the way out (owner 12-18)
     } else {
-        if (locale() !== 'en') {
-            $content = to_new_latin_html($content);
-        }
         echo $content;
     }
     exit;

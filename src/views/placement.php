@@ -22,10 +22,10 @@
             <div class="ex-foot">
                 <button type="button" class="btn btn-ghost" data-act="prev"><?= icon('arrow-left', '', 16) ?> <?= t('Orqaga') ?></button>
                 <button type="button" class="btn btn-primary" data-act="next"><?= t('Keyingisi') ?> <?= icon('arrow-right', '', 16) ?></button>
-                <button type="submit" class="btn btn-check" data-act="submit" hidden><?= icon('check-circle', '', 18) ?> <?= t('Natijani ko‘rish') ?></button>
+                <button type="submit" class="btn btn-check" data-act="submit" hidden><?= icon('check-circle', '', 18) ?> <?= t('Natijani köriş') ?></button>
             </div>
         </form>
-        <p class="small muted" style="text-align:center;margin-top:12px"><?= t('Test baholanmaydi — u faqat qaysi darsdan boshlashingizni aniqlaydi.') ?></p>
+        <p class="small muted" style="text-align:center;margin-top:12px"><?= t('Test baholanmaydi — u faqat qaysi darsdan boşlaşingizni aniqlaydi.') ?></p>
     </div>
 </div>
 <script src="/assets/lesson.js?v=<?= filemtime(__DIR__ . '/../../public/assets/lesson.js') ?>" defer></script>

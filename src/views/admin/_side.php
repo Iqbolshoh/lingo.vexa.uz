@@ -1,9 +1,9 @@
 <?php
 $pendingCount = admin_pending_count();
 $items = [
-    ['overview', '/admin', 'layers', 'Umumiy ko‘rinish'],
+    ['overview', '/admin', 'layers', 'Umumiy köriniş'],
     ['courses', '/admin/courses', 'book-open', 'Kurslar va darslar'],
-    ['students', '/admin/students', 'users', 'O‘quvchilar'],
+    ['students', '/admin/students', 'users', 'Öquvçilar'],
     ['stats', '/admin/stats', 'star', 'Statistika'],
     ['pilot', '/admin/pilot', 'trending-up', 'Pilot hisoboti'],
     ['gradebook', '/admin/gradebook', 'target', 'Baholar jurnali'],
@@ -16,7 +16,7 @@ $items = [
 <aside class="adm-side">
     <div class="adm-brand">
         <img src="/assets/mascot-owl.svg" alt="" width="38" height="44">
-        <div><strong>Boshqaruv</strong><span>LingoUz ustoz paneli</span></div>
+        <div><strong>Boşqaruv</strong><span>LingoUz ustoz paneli</span></div>
     </div>
     <div class="adm-label">Menyu</div>
     <nav class="adm-nav">
@@ -26,7 +26,7 @@ $items = [
                 <?php if ($key === 'enrollments' && $pendingCount > 0): ?><span class="cnt"><?= $pendingCount ?></span><?php endif; ?>
             </a>
         <?php endforeach; ?>
-        <a href="/dashboard"><?= icon('arrow-left', '', 18) ?> O‘quvchi ko‘rinishi</a>
+        <a href="/dashboard"><?= icon('arrow-left', '', 18) ?> Öquvçi körinişi</a>
     </nav>
 </aside>
 <script>

@@ -12,7 +12,7 @@ declare(strict_types=1);
  * view with its translation line, which holds Russian in the Russian-speakers course.
  */
 
-const LOCALES = ['uz' => 'O‘zbekcha', 'en' => 'English', 'ru' => 'Русский'];
+const LOCALES = ['uz' => 'Özbekça', 'en' => 'English', 'ru' => 'Русский'];
 
 /**
  * New Latin back to the standard alphabet (ö -> o‘, ş -> sh ...): stored text is standard, so
@@ -205,9 +205,7 @@ function t(string $uz, array $params = [], bool $escape = true): string
             ? (require __DIR__ . '/lang/en.php') + (require __DIR__ . '/lang/en_extra.php')
             : (is_file(__DIR__ . '/lang/ru.php') ? require __DIR__ . '/lang/ru.php' : []);
         $dict = $dicts[$lang];
-        $text = $dict[$uz] ?? $dict[to_std_latin($uz)] ?? to_std_latin($uz);
-    } else {
-        $text = to_std_latin($text);
+        $text = $dict[$uz] ?? $uz;
     }
     foreach ($params as $k => $v) {
         $text = str_replace(':' . $k, $escape ? e((string) $v) : (string) $v, $text);
@@ -221,7 +219,7 @@ function loc(array $row, string $field): string
     if (is_en() && !empty($row[$field . '_en'])) {
         return (string) $row[$field . '_en'];
     }
-    return to_std_latin((string) ($row[$field] ?? ''));
+    return (string) ($row[$field] ?? '');   // stored in the new alphabet (owner 12-18)
 }
 
 /** The same URL with ?lang= switched, for the language toggle. */
@@ -235,13 +233,30 @@ function lang_url(string $lang): string
 
 /** Strings used by public/assets/*.js; sent as window.I18N in English and Russian mode. */
 const JS_STRINGS = [
-    'Parolni ko‘rsatish', 'Parolni yashirish', 'Inglizcha:', 'Ruscha:', 'Ruscha ma’nosini tanlang',
-    'Tarjimani yashirish', 'Tarjimani ko‘rsatish', '+:n tanga hisobingizga qo‘shildi! Jami: :total.',
-    'Zo‘r takrorlash! Tangalar bu dars uchun avval berilgan.', 'Ba’zi savollarga javob berilmagan. Baribir yakunlaysizmi?',
-    'Tekshirish', 'Tinglang', 'Nima deyildi?', 'Tinglash', 'Tarjima qiling', '«:word» — bu nima?', 'Inglizcha ma’nosini tanlang',
-    'O‘zbekcha toping', 'O‘zbekcha qanday bo‘ladi?', 'Yozing', 'O‘zbekcha yozing', 'Javob…', 'Barakalla!', 'Yaxshi harakat!',
-    ':score / :total to‘g‘ri', 'Endi yakuniy testga tayyorsiz!', 'Lug‘atni yana bir ko‘rib, qayta urinib ko‘ring.', 'Yana mashq qilish',
-    'Barakalla! To‘g‘ri.', 'To‘g‘ri javob:', 'Davom etish', 'Mashq uchun kamida 2 ta so‘z kerak.',
+    'Parolni körsatiş', 'Parolni yaşiriş', 'Inglizça:', 'Rusça:', 'Rusça ma’nosini tanlang',
+    'Tarjimani yaşiriş', 'Tarjimani körsatiş', '+:n tanga hisobingizga qöşildi! Jami: :total.',
+    'Zör takrorlaş! Tangalar bu dars uçun avval berilgan.', 'Ba’zi savollarga javob berilmagan. Baribir yakunlaysizmi?',
+    'Tekşiriş', 'Tinglang', 'Nima deyildi?', 'Tinglaş', 'Tarjima qiling', '«:word» — bu nima?', 'Inglizça ma’nosini tanlang',
+    'Özbekça toping', 'Özbekça qanday böladi?', 'Yozing', 'Özbekça yozing', 'Javob…', 'Barakalla!', 'Yaxşi harakat!',
+    ':score / :total töğri', 'Endi yakuniy testga tayyorsiz!', 'Luğatni yana bir körib, qayta urinib köring.', 'Yana maşq qiliş',
+    'Barakalla! Töğri.', 'Töğri javob:', 'Davom etiş', 'Maşq uçun kamida 2 ta söz kerak.',
+    'Mikrofon',
+    'Mikrofonni bosing va gapiring',
+    'Brauzeringiz ovoz tanişni qöllab-quvvatlamaydi. Yozib topşirişingiz mumkin:',
+    'Sözni yozing…',
+    'Tinglanmoqda... Marhamat, gapiring!',
+    'Eşitildi:',
+    'moslik',
+    'Ajoyib!',
+    'Qayta urinib köring',
+    'Javobingiz qabul qilindi!',
+    'Qayta aytiş uçun mikrofonni yana bosing',
+    'Ovoz eşitilmadi. Mikrofonni bosib qayta gapiring.',
+    'Xatolik yuz berdi. Qayta urinib köring.',
+    'Tinglaş',
+    'Talaffuz qiling',
+    '«:word» — baland ovozda ayting',
+    'Töğri talaffuzni eşitiş',
 ];
 
 function js_translations(): array

@@ -5,15 +5,16 @@
 
 ---
 
-## 📌 QAT’IY QOIDA: o‘zbekcha matn YANGI lotin yozuvida ko‘rsatiladi (ö, ğ, ş, ç)
+## 📌 QAT’IY QOIDA: saytning o‘z o‘zbekcha matni YANGI alifboda YOZILADI va SAQLANADI (ö, ğ, ş, ç)
 
 > [!IMPORTANT]
-> 2026-11-29 egasining qarori (11-28 dagi bekor qilish qaytarildi): o‘zbekcha matnlar algor.uz dagi kabi **ö, ğ, ş, ç** bilan ko‘rsatiladi. Bazada matn oddiy lotin yozuvida (o‘, g‘, sh, ch) saqlanadi, yangi yozuvga faqat chiqishda o‘tkaziladi.
+> 2026-12-18 egasining yakuniy qarori: "o‘girmasin, 1 marta to‘liq o‘giraylik". Saytning o‘z matni (kod, lug‘at kalitlari, bot, bazadagi kurs/dars/lug‘at/savol/nishon/jonli dars matnlari) BIR MARTA yangi alifboga o‘tkazildi. Chiqishda hech narsa o‘girilmaydi. Foydalanuvchi kiritgan ma’lumotga (ism, xabar, javob) TEGILMAYDI.
 
-- `to_new_latin()` / `to_new_latin_html()` (src/i18n.php): sahifa (render()), bot matni va tugmalari, OG kartalar; JS da `uzShow()` (app.js). Inglizcha so‘zlar `src/lang/english_guard.php` bilan himoyalangan.
-- `to_std_latin()`: teskari yo‘nalish, faqat solishtirish uchun (lug‘at kalitlari, botga kelgan tugma matni, ovoz).
-- Javoblar ikkala yozuvda ham qabul qilinadi (`normalize_answer`, lesson.js `norm`). Ovoz doim oddiy yozuvni o‘qiydi.
-- Commit 98a800e; batafsil: pastdagi "2026-11-29: new Latin alphabet is back".
+- Yangi o‘zbekcha matn kodga va lug‘atga darhol yangi alifboda yoziladi (`t('Kursni boşlaş')`). en.php/en_extra.php/ru.php kalitlari ham yangi alifboda.
+- Admin kiritgan o‘zbekcha kontent `uz_input()` (src/admin.php) orqali yangi alifboda saqlanadi; `_en` maydonlar, talaffuz, mentor ismi o‘zgarmaydi.
+- `render()`, `t()`, `loc()`, bot xabarlari, OG kartalar va JS `uzShow()` endi hech narsani o‘girmaydi. Botga kelgan matn `to_new_latin()` bilan solishtiriladi (eski "so‘z" ham tushuniladi).
+- `to_std_latin()` faqat ovoz uchun (speech oddiy yozuvni o‘qiydi). Javoblar ikkala yozuvda ham qabul qilinadi (`normalize_answer`, lesson.js `norm`).
+- Batafsil: pastdagi "2026-12-18: one-time conversion".
 
 ## 2026-12-01: qishki qor (hamma sahifada)
 
@@ -152,7 +153,13 @@ php tools/i18n/check_t.php /var/www/startups/lingo
 php artisan status
 ```
 
-## 2026-11-29: new Latin alphabet is back (owner)
+## 2026-12-18: one-time conversion to the new alphabet (owner, final)
+- Source: views, src/*.php copy, bot, JS literals and the en/ru dictionary keys rewritten with lingo's own to_new_latin()/to_new_latin_html() (English text, pronunciation guides, SQL/identifiers left as they were). Content-file keys (lesson titles the seeders match on) too.
+- DB (backup /root/backups/lingo-alphabet-2026-12-18/db-before.sql.gz): courses, lessons (incl. reading_uz, culture, video_subtitles[].uz), vocabulary word_uz/example, questions prompt/options/answer/audio/explanation, quizzes, badges, live_sessions — 599 distinct words; users' data untouched.
+- Output conversion removed everywhere; 17 JS strings that never reached window.I18N got en/ru translations.
+- Guest pages in uz/ru/en were snapshotted before and after: the only differences are the intended ones (meta tags and two JS templates now in the new alphabet too).
+
+## 2026-11-29: new Latin alphabet is back (owner) — SUPERSEDED by 2026-12-18
 - The owner reversed the 11-28 revert: Uzbek is shown in ö/ğ/ş/ç, like algor.uz (commit 98a800e).
 - Storage stays standard Latin. Output conversion: render() → to_new_latin_html() on uz/ru pages; bot texts and keyboard labels; OG cards; JS uzShow() in app.js (lesson practice, toasts).
 - English words with sh/ch are protected by src/lang/english_guard.php (tools/i18n/build_english_guard.php). Also protected: URLs, :placeholders, value/data-* attributes, script/textarea. Uzbek words that also exist in English (mash, bosh, tosh…) are in NEW_LATIN_UZBEK_WORDS.

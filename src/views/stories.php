@@ -4,14 +4,14 @@
         <section class="pg-hero theme-teal" style="margin-bottom: 32px;">
             <div class="hero-split">
                 <div>
-                    <span class="hero-chip"><?= icon('book-open', '', 14) ?> <?= t('O‘zbek Xalq Ertaklari') ?></span>
+                    <span class="hero-chip"><?= icon('book-open', '', 14) ?> <?= t('Özbek Xalq Ertaklari') ?></span>
                     <h1><?= t('Ovozli Ertaklar va Madaniy Hikoyalar') ?></h1>
                     <p>
-                        <?= t('O‘zbek xalqining boy madaniyati, donoligi va qadriyatlarini aks ettiruvchi ertaklar. Har bir gapni ovozli eshiting, yangi so‘zlarni bosing va yakunda test orqali +20 XP ball to‘plang!') ?>
+                        <?= t('Özbek xalqining boy madaniyati, donoligi va qadriyatlarini aks ettiruvçi ertaklar. Har bir gapni ovozli eşiting, yangi sözlarni bosing va yakunda test orqali +20 XP ball töplang!') ?>
                     </p>
                     <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
-                        <span class="tag tag-emerald"><?= icon('headphones', 'ui-ico', 14) ?> <?= t('Gapma-gap audio o‘qish') ?></span>
-                        <span class="tag tag-gold"><?= icon('sparkles', 'ui-ico', 14) ?> <?= t('Bosiluvchi lug‘at') ?></span>
+                        <span class="tag tag-emerald"><?= icon('headphones', 'ui-ico', 14) ?> <?= t('Gapma-gap audio öqiş') ?></span>
+                        <span class="tag tag-gold"><?= icon('sparkles', 'ui-ico', 14) ?> <?= t('Bosiluvçi luğat') ?></span>
                         <span class="tag tag-lapis"><?= icon('target', 'ui-ico', 14) ?> <?= t('Viktorina va XP mukofoti') ?></span>
                     </div>
                 </div>
@@ -54,7 +54,7 @@
                         </div>
 
                         <a href="/stories/<?= e($story['id']) ?>" class="btn btn-primary btn-block" style="justify-content: center; font-weight: 700;">
-                            <?= icon('play', '', 16) ?> <?= t('Ertakni o‘qish va tinglash') ?>
+                            <?= icon('play', '', 16) ?> <?= t('Ertakni öqiş va tinglaş') ?>
                         </a>
                     </div>
                 </div>
